@@ -1,13 +1,14 @@
 #!/usr/bin/env python3
 """
-SF2 Bundle Workshop - "Crimson Dojo" UI theme patch.
+SF2 Bundle Workshop - "Crimson Dojo" UI theme + minimal layout patch.
 
 Applies a visual-only reskin to an apktool-decoded copy of the APK
 (the decoded folder is passed as the first argument).
 
 What it changes
   * colour palette (dark + light), pill buttons, larger card radii
-  * emblem / chip row / hatched energy bar in the header, emblem on splash
+  * minimal layout: compact header, floating bottom navbar (Open / Create / Help),
+    hatched divider, emblem on splash
   * coral tint for progress bars, seek bars and check boxes
   * launcher icon
 
@@ -122,16 +123,46 @@ src = sub_once(
     '    move-result-object v0\n\n    const-string v2, "SF2 / Bundle Workshop"\n',
     f'    move-result-object v0\n\n    invoke-virtual {{v6, v0}}, {PKG}->sfEmblem(Landroid/widget/LinearLayout;)V\n\n'
     '    const-string v2, "SF2 / Bundle Workshop"\n', "title emblem")
-anchor = ('    iget-object v2, v6, ' + PKG + '->E:Landroid/widget/LinearLayout;\n\n'
-          '    invoke-virtual {v6, v2, v0}, ' + PKG + '->a(Landroid/widget/LinearLayout;Landroid/view/View;)V\n\n'
-          '    invoke-virtual/range {p0 .. p0}, ' + PKG + '->l0()Landroid/widget/LinearLayout;\n\n'
-          '    move-result-object v0\n\n    const-string v2, "\\u0410\\u0448\\u0443"\n')
+# 5b) minimal layout: help button leaves the title row (it becomes a bottom-nav tab)
 src = sub_once(
-    src, anchor,
-    anchor.replace('    invoke-virtual/range {p0 .. p0}, ' + PKG + '->l0()',
-                   f'    invoke-virtual {{v6, v2}}, {PKG}->sfHeaderExtras(Landroid/widget/LinearLayout;)V\n\n'
-                   '    invoke-virtual/range {p0 .. p0}, ' + PKG + '->l0()'),
-    "header extras")
+    src,
+    "    const/16 v13, 0x2a\n\n    invoke-virtual {v6, v0, v2, v13}, " + PKG + "->E(Landroid/widget/LinearLayout;Landroid/view/View;I)V\n",
+    "    const/16 v13, 0x2a\n", "title help button")
+
+# 5c) the Open / Create mode row is no longer added to the page; it becomes the bottom navbar
+src = sub_once(
+    src,
+    "    invoke-virtual {v6, v0, v3}, " + PKG + "->D0(Landroid/widget/LinearLayout;Landroid/view/View;)V\n\n"
+    "    iget-object v2, v6, " + PKG + "->E:Landroid/widget/LinearLayout;\n\n"
+    "    invoke-virtual {v6, v2, v0}, " + PKG + "->a(Landroid/widget/LinearLayout;Landroid/view/View;)V\n",
+    "    invoke-virtual {v6, v0, v3}, " + PKG + "->D0(Landroid/widget/LinearLayout;Landroid/view/View;)V\n\n"
+    "    invoke-virtual {v6, v0}, " + PKG + "->sfNavRow(Landroid/widget/LinearLayout;)V\n", "mode row -> navbar")
+
+# 5d) airier page padding
+src = sub_once(
+    src,
+    "    invoke-virtual {v0, v2, v3, v4, v5}, Landroid/view/View;->setPadding(IIII)V\n\n"
+    "    iget-object v0, v6, " + PKG + "->E:Landroid/widget/LinearLayout;\n",
+    "    invoke-virtual {v0, v2, v3, v4, v5}, Landroid/view/View;->setPadding(IIII)V\n\n"
+    "    invoke-virtual {v6, v0}, " + PKG + "->sfPad(Landroid/view/View;)V\n\n"
+    "    iget-object v0, v6, " + PKG + "->E:Landroid/widget/LinearLayout;\n", "page padding")
+
+# 5e) a few more dp between rows
+src = patch_in_method(src, ".method public final a(Landroid/widget/LinearLayout;Landroid/view/View;)V",
+                      "const/4 v1, 0x6", "const/16 v1, 0x8", "row spacing")
+
+# 5f) every page of f() goes through the navbar shell
+s0_, e0_ = method_span(src, ".method public final f()V")
+body = src[s0_:e0_]
+old_sc = "    invoke-virtual {v6, v0}, Landroid/app/Activity;->setContentView(Landroid/view/View;)V\n"
+if body.count(old_sc) != 2:
+    sys.exit(f"[abort] expected 2 setContentView in f(), found {body.count(old_sc)}")
+body = body.replace(old_sc, "    invoke-virtual {v6, v0}, " + PKG + "->sfSetContent(Landroid/view/View;)V\n")
+src = src[:s0_] + body + src[e0_:]
+
+# 5g) new field that carries the nav row from f() to the shell
+src = sub_once(src, ".field public E:Landroid/widget/LinearLayout;\n",
+               ".field public E:Landroid/widget/LinearLayout;\n\n.field public sfNav:Landroid/widget/LinearLayout;\n", "field sfNav")
 
 # 6) progress / seek / check box tint
 src = sub_once(

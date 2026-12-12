@@ -19,10 +19,18 @@ Layar Credits, tautan, dan atribusi pembuat tidak diubah.
 | Tanda tangan | Hanya ditampilkan di layar Credits (SHA-256), tidak dipakai sebagai pemeriksaan integritas |
 
 ## Yang diubah
-* Palet baru dari referensi: panel gelap arang / panel terang biru-abu, aksen **coral**, chip **mint**
-* Kartu dan kolom input lebih membulat (radius ×2), tombol berbentuk pil, tombol aktif berwarna coral
-* Elemen SF2: emblem perisai dengan dua katana bersilang (judul, splash, ikon launcher), baris chip *Offline / Shadow Fight 2 / versi*, bar "energi" bergaris diagonal seperti slider referensi
+**Tampilan**
+* Palet baru dari referensi: panel gelap arang / panel terang biru-abu, aksen **coral**
+* Kartu dan kolom input lebih membulat (radius ×2), tombol berbentuk pil, tab aktif berwarna coral
+* Elemen SF2: emblem perisai dengan dua katana bersilang (judul, splash, ikon launcher), garis tipis bergaris diagonal seperti slider referensi
 * Progress bar, seek bar audio, dan checkbox berwarna coral
+
+**Tata letak (minimalis)**
+* Header ringkas: emblem, judul (ketuk = Credits), pilihan bahasa
+* **Navbar bawah** berbentuk pil: *Open · Create · Help*. Tombol-tombolnya memakai handler yang sama dengan sebelumnya
+* Tombol "?" pindah dari header ke navbar; baris mode Open/Create pindah dari atas ke navbar
+* Padding halaman dan jarak antar baris dilonggarkan
+* Baris aksi bawah (⋯, ekspor ZIP, Build), pencarian, filter, kategori, daftar, dan dialog tidak dihapus
 
 Tidak ada logika parsing, build, impor/ekspor, audio, XML, maupun handler klik yang disentuh.
 
@@ -36,10 +44,10 @@ APK hasil patch tidak bisa menimpa instalasi asli karena tanda tangannya berbeda
 ## Struktur
 ```
 patch/apply_theme.py   skrip patch (setiap penggantian harus cocok tepat 1 kali, jika tidak berhenti)
-patch/helpers.smali    metode tampilan baru (emblem, chip, bar, tint)
+patch/helpers.smali    metode tampilan baru (emblem, navbar, bar, tint)
 patch/res/             vector emblem, bar energi, pola garis, ikon launcher
 design/icon_preview.png
 ```
 
 ## Status pengujian
-Smali berhasil dirakit dan resource berhasil dikompilasi. **Belum diuji di perangkat/emulator**; periksa tampilan setelah dipasang.
+Smali berhasil dirakit, APK ditandatangani dan diverifikasi (v2/v3), ID resource cocok setelah build. **Belum diuji di perangkat/emulator**; periksa tampilan setelah dipasang.
