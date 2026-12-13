@@ -40,11 +40,17 @@
 
 # virtual methods
 .method public pick(I)V
-    .locals 1
+    .locals 2
 
     iget-object v0, p0, Lcom/skyport/bundleworkshop/SfUi$4;->val$a:Lcom/skyport/bundleworkshop/MainActivity;
 
-    invoke-static {v0, p1}, Lcom/skyport/bundleworkshop/SfUi;->access$200(Lcom/skyport/bundleworkshop/MainActivity;I)V
+    invoke-static {}, Lcom/skyport/bundleworkshop/SfUi;->access$300()[I
+
+    move-result-object v1
+
+    aget p1, v1, p1
+
+    invoke-static {v0, p1}, Lcom/skyport/bundleworkshop/SfUi;->access$400(Lcom/skyport/bundleworkshop/MainActivity;I)V
 
     return-void
 .end method

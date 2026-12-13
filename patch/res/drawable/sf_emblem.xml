@@ -1,32 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- SF2 emblem: coral shield with two crossed katanas (original artwork). -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
-    android:width="48dp"
-    android:height="48dp"
-    android:viewportWidth="48"
-    android:viewportHeight="48">
-    <path
-        android:fillColor="#DFFD3B"
-        android:pathData="M24,3 L41,9 L41,23 C41,34 34,41 24,45 C14,41 7,34 7,23 L7,9 Z" />
-    <path
-        android:fillColor="#00000000"
-        android:strokeColor="#0A0A0A"
-        android:strokeWidth="2.2"
-        android:strokeLineCap="round"
-        android:pathData="M15,14 L31,30 M33,14 L17,30" />
-    <path
-        android:fillColor="#00000000"
-        android:strokeColor="#0A0A0A"
-        android:strokeWidth="3.4"
-        android:strokeLineCap="round"
-        android:pathData="M29.5,28.5 L34,33 M18.5,28.5 L14,33" />
-    <path
-        android:fillColor="#00000000"
-        android:strokeColor="#0A0A0A"
-        android:strokeWidth="2"
-        android:strokeLineCap="round"
-        android:pathData="M25.6,29.4 L30.4,24.6 M22.4,29.4 L17.6,24.6" />
-    <path
-        android:fillColor="#0A0A0A"
-        android:pathData="M24,36.5 L26,39 L24,41.5 L22,39 Z" />
+    android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108">
+    <path android:fillColor="#DFFD3B" android:pathData="M25,0H83A25,25 0 0 1 108,25V83A25,25 0 0 1 83,108H25A25,25 0 0 1 0,83V25A25,25 0 0 1 25,0Z"/>
+    <path android:fillColor="#0A0A0A" android:pathData="M33.89,72.76A32,32 0 0 1 84.32,33.36L73.29,41.98A18,18 0 0 0 44.92,64.14ZM74.11,35.24A32,32 0 0 1 23.68,74.64L34.71,66.02A18,18 0 0 0 63.08,43.86ZM50.4,54a3.6,3.6 0 1 0 7.2,0a3.6,3.6 0 1 0 -7.2,0Z"/>
 </vector>

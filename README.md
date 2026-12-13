@@ -27,8 +27,8 @@ Navbar bawah (glass): Home · Settings · About
 
 ## Nama, ikon, splash, bahasa
 * **Nama**: label launcher, notifikasi, dialog dan header laporan memakai `SF2 TOOLS` (paket `com.skyport.bundleworkshop` tidak diubah).
-* **Ikon**: dibuat dari gambar rune hijau yang kamu kirim (di-crop/resize, tidak digambar ulang): adaptive icon (`mipmap-anydpi-v26`) + PNG biasa semua densitas. Pratinjau: `design/icon_preview.png`.
-* **Splash** (`SfSplash.java`), mengikuti video referensi: layar lime + wordmark; huruf "O" pertama di TOOLS menjadi cincin yang membesar (circular reveal) dan membuka Beranda. Teks kredit "TEAM_SKYPORT present" tidak lagi ada di splash. Durasi tetap 2 detik (timer asli). Audio dari video tidak dipakai.
+* **Logo** (orisinal, dibuat oleh `patch/tools/make_logo.py`): cincin "O" dari TOOLS yang terbelah satu tebasan diagonal sehingga membentuk huruf S, hitam `#0A0A0A` di atas lime `#DFFD3B` (warna UI). Dipakai sebagai ikon launcher (adaptive + PNG semua densitas) dan ikon di dalam aplikasi (`sf_emblem`, vektor). Pratinjau: `design/icon_preview.png`.
+* **Splash**: dihapus. Aplikasi langsung masuk ke Beranda (timer awal 0 ms; dialog "aplikasi gratis" tetap berjalan seperti semula). Status bar dan navigasi tidak disembunyikan.
 * **Bahasa Indonesia**: `w0()` di slot ke-3 sekarang mencari teks Inggris di `assets/i18n/id.tsv` (185 kalimat; tidak ketemu → Inggris). Panduan: `assets/guide/id.txt` menggantikan `kz.txt`.
 
 ## Tampilan

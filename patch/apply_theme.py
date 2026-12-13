@@ -32,7 +32,7 @@ def c(argb: int) -> str:
 DARK_BG, LIGHT_BG = 0xFF0A0A0A, 0xFFEDEDED
 DARK_SURFACE, LIGHT_SURFACE = 0xFF222222, 0xFFF4F4F4
 LIME_PRESSED = 0xFFB9D81C
-SPLASH_BG = 0xFFDFFD3B  # lime, same as SfSplash
+SPLASH_BG = 0xFF0A0A0A
 
 ICON_NAMES = ["sf_emblem", "ic_home", "ic_tune", "ic_info", "ic_folder", "ic_add",
               "ic_arrow", "ic_book", "ic_refresh", "ic_people", "ic_chevron", "ic_back"]
@@ -137,7 +137,8 @@ src, n_cb = cb_re.subn(
 if n_cb != 3:
     sys.exit(f"[abort] expected 3 CheckBox sites, found {n_cb}")
 
-# 6) splash: lime background; SfUi.splash swaps the credit-text splash for the animated SfSplash
+# 6) splash removed: SfUi.splash hides the credit-text splash view and the start-up timer is set to 0 ms,
+#    so the app goes straight to Home (the 'free application' notice that follows is kept)
 src = sub_once(
     src, "    const v1, -0xefece7\n\n    invoke-virtual {p1, v1}, Landroid/view/View;->setBackgroundColor(I)V\n",
     f"    const v1, {c(SPLASH_BG)}\n\n    invoke-virtual {{p1, v1}}, Landroid/view/View;->setBackgroundColor(I)V\n\n"
@@ -149,6 +150,8 @@ src = patch_in_method(
     f"    iget-boolean v0, p0, {PKG}->k:Z\n",
     f"    invoke-static {{p0}}, {UI}->onBack({PKG})Z\n\n    move-result v0\n\n    if-eqz v0, :sf_back\n\n    return-void\n\n"
     f"    :sf_back\n    iget-boolean v0, p0, {PKG}->k:Z\n", "back key")
+
+src = sub_once(src, "    const-wide/16 v1, 0x7d0\n", "    const-wide/16 v1, 0x0\n", "splash delay")
 
 # 8) languages: slot 0 = English, 1 = Russian, 2 = Indonesian (was Kazakh)
 src = patch_in_method(
@@ -198,7 +201,7 @@ for f in (HERE / "res/drawable").iterdir():
     shutil.copy(f, res / "drawable" / f.name)
 for dens in ("mdpi", "hdpi", "xhdpi", "xxhdpi", "xxxhdpi"):
     shutil.copy(HERE / "res/icons" / f"ic_launcher_{dens}.png", res / f"mipmap-{dens}" / "ic_launcher.png")
-# adaptive launcher icon (minSdk 26): foreground = the supplied rune image, background = its edge colour
+# adaptive launcher icon (minSdk 26): foreground = the supplied rune image, background = lime
 shutil.copy(HERE / "res/icons/ic_launcher_foreground.png", res / "mipmap-xxxhdpi" / "ic_launcher_foreground.png")
 (res / "mipmap-anydpi-v26").mkdir(exist_ok=True)
 write(res / "mipmap-anydpi-v26/ic_launcher.xml",
@@ -206,9 +209,7 @@ write(res / "mipmap-anydpi-v26/ic_launcher.xml",
       '    <background android:drawable="@color/sf_icon_bg"/>\n'
       '    <foreground android:drawable="@mipmap/ic_launcher_foreground"/>\n</adaptive-icon>\n')
 write(res / "values/sf_colors.xml",
-      '<?xml version="1.0" encoding="utf-8"?>\n<resources>\n    <color name="sf_icon_bg">#ff14231a</color>\n</resources>\n')
-(res / "drawable-nodpi").mkdir(exist_ok=True)
-shutil.copy(HERE / "res/drawable-nodpi/sf_logo.png", res / "drawable-nodpi" / "sf_logo.png")
+      '<?xml version="1.0" encoding="utf-8"?>\n<resources>\n    <color name="sf_icon_bg">#ffdffd3b</color>\n</resources>\n')
 # assets: Indonesian guide + string table (replaces the Kazakh guide)
 assets = OUT / "assets"
 (assets / "i18n").mkdir(parents=True, exist_ok=True)

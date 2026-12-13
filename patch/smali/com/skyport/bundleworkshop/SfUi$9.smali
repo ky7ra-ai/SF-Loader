@@ -3,12 +3,12 @@
 .source "SfUi.java"
 
 # interfaces
-.implements Landroid/view/View$OnClickListener;
+.implements Landroid/view/View$OnTouchListener;
 
 
 # annotations
 .annotation system Ldalvik/annotation/EnclosingMethod;
-    value = Lcom/skyport/bundleworkshop/SfUi;->nav(Lcom/skyport/bundleworkshop/MainActivity;)Landroid/view/View;
+    value = Lcom/skyport/bundleworkshop/SfUi;->press(Landroid/view/View;)V
 .end annotation
 
 .annotation system Ldalvik/annotation/InnerClass;
@@ -17,24 +17,9 @@
 .end annotation
 
 
-# instance fields
-.field final synthetic val$a:Lcom/skyport/bundleworkshop/MainActivity;
-
-.field final synthetic val$index:I
-
-
 # direct methods
-.method constructor <init>(ILcom/skyport/bundleworkshop/MainActivity;)V
+.method constructor <init>()V
     .locals 0
-    .annotation system Ldalvik/annotation/Signature;
-        value = {
-            "()V"
-        }
-    .end annotation
-
-    iput p1, p0, Lcom/skyport/bundleworkshop/SfUi$9;->val$index:I
-
-    iput-object p2, p0, Lcom/skyport/bundleworkshop/SfUi$9;->val$a:Lcom/skyport/bundleworkshop/MainActivity;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
@@ -43,31 +28,74 @@
 
 
 # virtual methods
-.method public onClick(Landroid/view/View;)V
-    .locals 1
+.method public onTouch(Landroid/view/View;Landroid/view/MotionEvent;)Z
+    .locals 2
 
-    invoke-static {}, Lcom/skyport/bundleworkshop/SfUi;->access$500()I
+    invoke-virtual {p2}, Landroid/view/MotionEvent;->getActionMasked()I
 
-    move-result p1
+    move-result p2
 
-    iget v0, p0, Lcom/skyport/bundleworkshop/SfUi$9;->val$index:I
+    if-nez p2, :cond_0
 
-    if-eq p1, v0, :cond_0
+    invoke-virtual {p1}, Landroid/view/View;->animate()Landroid/view/ViewPropertyAnimator;
 
-    iget p1, p0, Lcom/skyport/bundleworkshop/SfUi$9;->val$index:I
+    move-result-object p1
 
-    invoke-static {p1}, Lcom/skyport/bundleworkshop/SfUi;->access$502(I)I
+    const p2, 0x3f7851ec    # 0.97f
 
-    iget-object p1, p0, Lcom/skyport/bundleworkshop/SfUi$9;->val$a:Lcom/skyport/bundleworkshop/MainActivity;
+    invoke-virtual {p1, p2}, Landroid/view/ViewPropertyAnimator;->scaleX(F)Landroid/view/ViewPropertyAnimator;
 
-    iget-object v0, p0, Lcom/skyport/bundleworkshop/SfUi$9;->val$a:Lcom/skyport/bundleworkshop/MainActivity;
+    move-result-object p1
 
-    invoke-static {v0}, Lcom/skyport/bundleworkshop/SfUi;->access$600(Lcom/skyport/bundleworkshop/MainActivity;)Landroid/view/View;
+    invoke-virtual {p1, p2}, Landroid/view/ViewPropertyAnimator;->scaleY(F)Landroid/view/ViewPropertyAnimator;
 
-    move-result-object v0
+    move-result-object p1
 
-    invoke-virtual {p1, v0}, Lcom/skyport/bundleworkshop/MainActivity;->setContentView(Landroid/view/View;)V
+    const-wide/16 v0, 0x5a
+
+    invoke-virtual {p1, v0, v1}, Landroid/view/ViewPropertyAnimator;->setDuration(J)Landroid/view/ViewPropertyAnimator;
+
+    move-result-object p1
+
+    invoke-virtual {p1}, Landroid/view/ViewPropertyAnimator;->start()V
+
+    goto :goto_0
 
     :cond_0
-    return-void
+    const/4 v0, 0x1
+
+    if-eq p2, v0, :cond_1
+
+    const/4 v0, 0x3
+
+    if-ne p2, v0, :cond_2
+
+    :cond_1
+    invoke-virtual {p1}, Landroid/view/View;->animate()Landroid/view/ViewPropertyAnimator;
+
+    move-result-object p1
+
+    const/high16 p2, 0x3f800000    # 1.0f
+
+    invoke-virtual {p1, p2}, Landroid/view/ViewPropertyAnimator;->scaleX(F)Landroid/view/ViewPropertyAnimator;
+
+    move-result-object p1
+
+    invoke-virtual {p1, p2}, Landroid/view/ViewPropertyAnimator;->scaleY(F)Landroid/view/ViewPropertyAnimator;
+
+    move-result-object p1
+
+    const-wide/16 v0, 0x8c
+
+    invoke-virtual {p1, v0, v1}, Landroid/view/ViewPropertyAnimator;->setDuration(J)Landroid/view/ViewPropertyAnimator;
+
+    move-result-object p1
+
+    invoke-virtual {p1}, Landroid/view/ViewPropertyAnimator;->start()V
+
+    :cond_2
+    :goto_0
+    const/4 p1, 0x0
+
+    return p1
 .end method

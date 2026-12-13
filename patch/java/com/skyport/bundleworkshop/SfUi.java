@@ -95,6 +95,7 @@ public final class SfUi {
         }
         a.A0 = LIME;
         a.B0 = INK;
+        a.getWindow().setBackgroundDrawable(new android.graphics.drawable.ColorDrawable(a.u0));
     }
 
     private static void chrome(MainActivity a) {
@@ -182,24 +183,12 @@ public final class SfUi {
     }
 
     /**
-     * Hook in onCreate: the original splash (credit text on a dark LinearLayout) is replaced one
-     * message later by the animated SF2 TOOLS splash; MainActivity's own 2 s timer still swaps in Home.
+     * Hook in onCreate. The original splash (credit text on a dark LinearLayout) is no longer shown:
+     * the view is hidden and the window background already carries the app colour, so the first
+     * frame is simply the app background until Home is built (start-up delay patched to 0).
      */
-    public static void splash(final MainActivity a, LinearLayout l) {
-        l.post(new Runnable() {
-            @Override
-            public void run() {
-                if (a.isFinishing() || a.isDestroyed()) {
-                    return;
-                }
-                int id = a.getResources().getIdentifier("sf_logo", "drawable", a.getPackageName());
-                android.graphics.drawable.Drawable logo = id != 0 ? a.getDrawable(id) : null;
-                if (logo == null) {
-                    logo = a.getDrawable(IC_EMBLEM);
-                }
-                a.setContentView(new SfSplash(a, logo.mutate()));
-            }
-        });
+    public static void splash(MainActivity a, LinearLayout l) {
+        l.setVisibility(View.INVISIBLE);
     }
 
     public static void progress(MainActivity a, ProgressBar p) {

@@ -241,9 +241,9 @@
 
     move-result-object v10
 
-    new-instance v11, Lcom/skyport/bundleworkshop/SfUi$7;
+    new-instance v11, Lcom/skyport/bundleworkshop/SfUi$6;
 
-    invoke-direct {v11, p0}, Lcom/skyport/bundleworkshop/SfUi$7;-><init>(Lcom/skyport/bundleworkshop/MainActivity;)V
+    invoke-direct {v11, p0}, Lcom/skyport/bundleworkshop/SfUi$6;-><init>(Lcom/skyport/bundleworkshop/MainActivity;)V
 
     const v7, 0x7f01000a
 
@@ -279,9 +279,9 @@
 
     move-result-object v10
 
-    new-instance v11, Lcom/skyport/bundleworkshop/SfUi$8;
+    new-instance v11, Lcom/skyport/bundleworkshop/SfUi$7;
 
-    invoke-direct {v11, p0}, Lcom/skyport/bundleworkshop/SfUi$8;-><init>(Lcom/skyport/bundleworkshop/MainActivity;)V
+    invoke-direct {v11, p0}, Lcom/skyport/bundleworkshop/SfUi$7;-><init>(Lcom/skyport/bundleworkshop/MainActivity;)V
 
     const v7, 0x7f01000b
 
@@ -817,11 +817,11 @@
 
     invoke-virtual {v2, v10}, Landroid/widget/FrameLayout;->setClickable(Z)V
 
-    new-instance v1, Lcom/skyport/bundleworkshop/SfUi$3;
+    new-instance v1, Lcom/skyport/bundleworkshop/SfUi$2;
 
     move/from16 v3, p5
 
-    invoke-direct {v1, p0, v3}, Lcom/skyport/bundleworkshop/SfUi$3;-><init>(Lcom/skyport/bundleworkshop/MainActivity;I)V
+    invoke-direct {v1, p0, v3}, Lcom/skyport/bundleworkshop/SfUi$2;-><init>(Lcom/skyport/bundleworkshop/MainActivity;I)V
 
     invoke-virtual {v2, v1}, Landroid/widget/FrameLayout;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
@@ -1915,9 +1915,9 @@
 
     invoke-virtual {v8, v7}, Landroid/widget/LinearLayout;->setClickable(Z)V
 
-    new-instance v7, Lcom/skyport/bundleworkshop/SfUi$9;
+    new-instance v7, Lcom/skyport/bundleworkshop/SfUi$8;
 
-    invoke-direct {v7, v5, p0}, Lcom/skyport/bundleworkshop/SfUi$9;-><init>(ILcom/skyport/bundleworkshop/MainActivity;)V
+    invoke-direct {v7, v5, p0}, Lcom/skyport/bundleworkshop/SfUi$8;-><init>(ILcom/skyport/bundleworkshop/MainActivity;)V
 
     invoke-virtual {v8, v7}, Landroid/widget/LinearLayout;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
@@ -2293,15 +2293,27 @@
 
     iput v1, p0, Lcom/skyport/bundleworkshop/MainActivity;->B0:I
 
+    invoke-virtual {p0}, Lcom/skyport/bundleworkshop/MainActivity;->getWindow()Landroid/view/Window;
+
+    move-result-object v0
+
+    new-instance v1, Landroid/graphics/drawable/ColorDrawable;
+
+    iget p0, p0, Lcom/skyport/bundleworkshop/MainActivity;->u0:I
+
+    invoke-direct {v1, p0}, Landroid/graphics/drawable/ColorDrawable;-><init>(I)V
+
+    invoke-virtual {v0, v1}, Landroid/view/Window;->setBackgroundDrawable(Landroid/graphics/drawable/Drawable;)V
+
     return-void
 .end method
 
 .method private static press(Landroid/view/View;)V
     .locals 1
 
-    new-instance v0, Lcom/skyport/bundleworkshop/SfUi$10;
+    new-instance v0, Lcom/skyport/bundleworkshop/SfUi$9;
 
-    invoke-direct {v0}, Lcom/skyport/bundleworkshop/SfUi$10;-><init>()V
+    invoke-direct {v0}, Lcom/skyport/bundleworkshop/SfUi$9;-><init>()V
 
     invoke-virtual {p0, v0}, Landroid/view/View;->setOnTouchListener(Landroid/view/View$OnTouchListener;)V
 
@@ -2529,9 +2541,9 @@
     :cond_2
     invoke-virtual {v5, v2}, Landroid/widget/TextView;->setClickable(Z)V
 
-    new-instance v2, Lcom/skyport/bundleworkshop/SfUi$6;
+    new-instance v2, Lcom/skyport/bundleworkshop/SfUi$5;
 
-    invoke-direct {v2, p3, v1}, Lcom/skyport/bundleworkshop/SfUi$6;-><init>(Lcom/skyport/bundleworkshop/SfUi$Pick;I)V
+    invoke-direct {v2, p3, v1}, Lcom/skyport/bundleworkshop/SfUi$5;-><init>(Lcom/skyport/bundleworkshop/SfUi$Pick;I)V
 
     invoke-virtual {v5, v2}, Landroid/widget/TextView;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
@@ -2688,9 +2700,9 @@
 
     move-result v3
 
-    new-instance v4, Lcom/skyport/bundleworkshop/SfUi$4;
+    new-instance v4, Lcom/skyport/bundleworkshop/SfUi$3;
 
-    invoke-direct {v4, p0}, Lcom/skyport/bundleworkshop/SfUi$4;-><init>(Lcom/skyport/bundleworkshop/MainActivity;)V
+    invoke-direct {v4, p0}, Lcom/skyport/bundleworkshop/SfUi$3;-><init>(Lcom/skyport/bundleworkshop/MainActivity;)V
 
     invoke-static {p0, v1, v3, v4}, Lcom/skyport/bundleworkshop/SfUi;->segmented(Lcom/skyport/bundleworkshop/MainActivity;[Ljava/lang/String;ILcom/skyport/bundleworkshop/SfUi$Pick;)Landroid/view/View;
 
@@ -2745,9 +2757,9 @@
     move-result v2
 
     :cond_0
-    new-instance v3, Lcom/skyport/bundleworkshop/SfUi$5;
+    new-instance v3, Lcom/skyport/bundleworkshop/SfUi$4;
 
-    invoke-direct {v3, p0}, Lcom/skyport/bundleworkshop/SfUi$5;-><init>(Lcom/skyport/bundleworkshop/MainActivity;)V
+    invoke-direct {v3, p0}, Lcom/skyport/bundleworkshop/SfUi$4;-><init>(Lcom/skyport/bundleworkshop/MainActivity;)V
 
     invoke-static {p0, v1, v2, v3}, Lcom/skyport/bundleworkshop/SfUi;->segmented(Lcom/skyport/bundleworkshop/MainActivity;[Ljava/lang/String;ILcom/skyport/bundleworkshop/SfUi$Pick;)Landroid/view/View;
 
@@ -2792,13 +2804,11 @@
 .end method
 
 .method public static splash(Lcom/skyport/bundleworkshop/MainActivity;Landroid/widget/LinearLayout;)V
-    .locals 1
+    .locals 0
 
-    new-instance v0, Lcom/skyport/bundleworkshop/SfUi$2;
+    const/4 p0, 0x4
 
-    invoke-direct {v0, p0}, Lcom/skyport/bundleworkshop/SfUi$2;-><init>(Lcom/skyport/bundleworkshop/MainActivity;)V
-
-    invoke-virtual {p1, v0}, Landroid/widget/LinearLayout;->post(Ljava/lang/Runnable;)Z
+    invoke-virtual {p1, p0}, Landroid/widget/LinearLayout;->setVisibility(I)V
 
     return-void
 .end method
