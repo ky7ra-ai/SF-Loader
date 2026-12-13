@@ -1,0 +1,185 @@
+Memproses…
+Data biner
+Membaca UnityFS
+Mengindeks resource
+Pemutaran tidak tersedia: 
+Kredit
+SF2 TOOLS · 3 anggota tim
+Perwakilan utama tim
+Pembuat Bundle Workshop · Anggota tim
+Anonim
+Anggota tim
+SHA-256 sertifikat penandatanganan: 
+Alat gratis tidak resmi. Tidak berafiliasi dengan Nekki.
+Bantuan
+Buka
+Buat
+Buka bundle
+Bundle baru
+Perbarui
+Atur ulang
+Semua bundle
+Bundle ZIP
+Batalkan operasi
+Impor resource
+File
+Bersihkan
+Folder gambar
+Folder audio
+Folder XML / file
+ZIP memakai path-nya sendiri
+Format tekstur
+Buat Sprite
+Otomatis
+Otomatis: lokasi/efek 1, UI/Users 100. Metadata PPU asli diprioritaskan.
+Enkripsi XML baru
+Ganti resource yang cocok
+Tambahkan ke bundle
+Resource bundle
+Cari resource
+Filter
+Semua folder
+Nama
+Ukuran ↓ (perkiraan)
+Tipe
+Path
+Semua
+Sprite
+Tekstur
+Audio
+Lainnya
+Pilih
+Hapus
+Laporan
+Urungkan
+Bangun
+Aksi lainnya
+Kosong
+Tidak ada bundle
+Bundle terbuka: 
+ terurai
+Resource: 
+ dipilih
+Ukuran terurai: 
+File asli: 
+Kompresi asli: 
+Operasi yang bisa diurungkan: 
+Ikhtisar
+Perubahan
+Log
+Hanya galat
+Simpan laporan · TXT
+Membatalkan…
+XML eksternal (tidak didekripsi di sini)
+Encoding model SF2 tidak didukung (434FC00F). Byte asli tetap dipertahankan. Pratinjau XML dan 3D memerlukan dekoder yang kompatibel.
+ · pratinjau diperkecil
+Penyimpanan sementara
+Peringatan memori
+Perkiraan memori yang dibutuhkan: 
+Java heap tersedia: 
+Ruang kerja ditutup. Buka bundle lagi.
+Mengekspor
+Bundle lama: hanya ekspor
+Bangun ulang
+Cari nama atau path
+Ukuran ↓
+Ukuran ↑
+Buka bundle lain? Perubahan yang belum disimpan akan hilang.
+Tutup arsip
+Pilih file UnityFS atau ZIP berisi bundle di subfolder mana pun. Beberapa file dibuka bersamaan untuk dijelajahi; ekspor ZIP dilakukan manual. Kosongkan versi untuk deteksi otomatis.
+Versi Unity yang tepat adalah penimpaan pembaca, bukan konversi format. SerializedFile lama v17–21: hanya ekspor.
+Buka bundle / ZIP
+Pilih file
+Panduan Workshop
+Sebelumnya
+Berikutnya
+Daftar isi
+Memuat resource…
+Model
+Depan
+Samping
+Atas
+Lapisan
+Atur ulang tampilan
+Belum terselesaikan: 
+−
+Pas
+Pratinjau tidak tersedia
+Pratinjau audio tidak tersedia. File asli dapat disimpan di mode Buka.
+Putar
+Ulang
+Lampirkan XML yang sudah didekode
+Hapus resource
+Unduh
+Ganti
+Menyalin file input
+Hapus resource yang dipilih? 
+Pratinjau tidak tersedia: 
+File dipilih: 
+Mulai cepat
+Pelajari cara membuka dan membuat bundle SF2? Panduan juga tersedia di Tentang → Panduan Workshop.
+Nanti
+Mulai
+Memori tidak cukup
+Tahan untuk melihat path lengkap
+Detail
+Byte asli
+Dibuka: 
+Pilih resource ZIP
+Impor
+Ekspor ZIP: dilewati 
+; audio mentah: 
+. Lihat laporan.
+File ZIP tersimpan: 
+\nBundle gagal: 
+\nResource dilewati: 
+\nStream audio asli: 
+Membuka
+Mengompresi
+Memeriksa byte
+Mengimpor
+Memulihkan grup atlas
+Memeriksa resource yang diimpor
+Memindai folder ZIP
+Membuka bundle 
+Mengekstrak bundle yang dipilih
+Membaca ZIP
+XML eksternal
+Pilih XML yang sudah didekode untuk resource ini. Ini hanya asosiasi pratinjau baca-saja, bukan dekripsi otomatis. Byte bundle asli tidak berubah.
+Belum ada
+Pelajari langkah demi langkah, atau pilih topik. Panduan ini tidak mengubah file apa pun.
+Menyiapkan
+Memeriksa atlas lokasi
+Memeriksa referensi
+Grid
+Face
+Wire
+Edge
+Edge serangan
+Skeleton
+Node
+Profil tersimpan. Buka ulang bundle untuk memperbarui klasifikasi.
+PPU harus berupa angka positif atau kosong untuk Otomatis
+Tidak ada resource yang dipilih
+Ekspor ZIP
+Sertakan file .toml (PPU)
+Ekspor
+Ekspor bundle yang terbuka
+Pilih folder tujuan
+Membangun bundle
+Simpan
+Bundle ini berisi alias atlas UI parsial lama yang dapat menyembunyikan sprite lain. Buat ulang bundle mandiri dari gambar sumber:\n
+Urungkan perubahan terakhir
+Pilih resource
+Profil dekoder XML
+Pembaruan / kanal resmi
+Panduan / Bantuan
+Target: Unity 2022.3.62f2 (SF2). Versi game yang lebih lama memerlukan template yang sesuai; mengubah header bukan konversi.
+Nama bundle
+Atur ulang ruang kerja?
+Edit yang belum disimpan, pilihan, dan riwayat urungkan akan dihapus. File asli dan yang sudah disimpan tidak berubah.
+Aplikasi gratis
+SF2 TOOLS gratis. Jika kamu membayar untuk aplikasi ini, kamu telah tertipu.
+Bundle tersimpan
+Kunci lokal opsional. Satu profil per baris: nama|AES-CBC/RC4/XOR|keyhex|ivhex. Kosongkan IV untuk RC4/XOR. Kunci game yang tidak dikenal tidak disertakan. Hapus semua baris untuk menghapus profil.
+Menyimpan file

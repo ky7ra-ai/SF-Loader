@@ -1,0 +1,185 @@
+Working…	Memproses…
+Binary data	Data biner
+Reading UnityFS	Membaca UnityFS
+Indexing resources	Mengindeks resource
+Playback unavailable: 	Pemutaran tidak tersedia: 
+Credits	Kredit
+SF2 TOOLS · 3 team members	SF2 TOOLS · 3 anggota tim
+Main team representative	Perwakilan utama tim
+Creator of Bundle Workshop · Team member	Pembuat Bundle Workshop · Anggota tim
+Anonymous	Anonim
+Team member	Anggota tim
+Signing certificate SHA-256: 	SHA-256 sertifikat penandatanganan: 
+Free, unofficial tool. Not affiliated with Nekki.	Alat gratis tidak resmi. Tidak berafiliasi dengan Nekki.
+Help	Bantuan
+Open	Buka
+Create	Buat
+Open bundles	Buka bundle
+New bundle	Bundle baru
+Update	Perbarui
+Reset	Atur ulang
+All bundles	Semua bundle
+ZIP bundles	Bundle ZIP
+Cancel operation	Batalkan operasi
+Import resources	Impor resource
+Files	File
+Clear	Bersihkan
+Image folder	Folder gambar
+Audio folder	Folder audio
+XML / files folder	Folder XML / file
+ZIP uses its own paths	ZIP memakai path-nya sendiri
+Texture format	Format tekstur
+Create Sprite	Buat Sprite
+Auto	Otomatis
+Auto: locations/effects 1, UI/Users 100. Original PPU metadata takes priority.	Otomatis: lokasi/efek 1, UI/Users 100. Metadata PPU asli diprioritaskan.
+Encrypt new XML	Enkripsi XML baru
+Replace matching resources	Ganti resource yang cocok
+Add to bundle	Tambahkan ke bundle
+Bundle resources	Resource bundle
+Search resources	Cari resource
+Filters	Filter
+All folders	Semua folder
+Name	Nama
+Size ↓ (estimate)	Ukuran ↓ (perkiraan)
+Type	Tipe
+Path	Path
+All	Semua
+Sprites	Sprite
+Textures	Tekstur
+Audio	Audio
+Other	Lainnya
+Select	Pilih
+Delete	Hapus
+Report	Laporan
+Undo	Urungkan
+Build	Bangun
+More actions	Aksi lainnya
+Empty	Kosong
+No bundle	Tidak ada bundle
+Open bundles: 	Bundle terbuka: 
+ unpacked	 terurai
+Resources: 	Resource: 
+ selected	 dipilih
+Unpacked: 	Ukuran terurai: 
+Original file: 	File asli: 
+Original compression: 	Kompresi asli: 
+Undo operations: 	Operasi yang bisa diurungkan: 
+Overview	Ikhtisar
+Changes	Perubahan
+Log	Log
+Errors only	Hanya galat
+Save report · TXT	Simpan laporan · TXT
+Cancelling…	Membatalkan…
+External XML (not decrypted here)	XML eksternal (tidak didekripsi di sini)
+Unsupported SF2 model encoding (434FC00F). The original bytes are preserved. XML and 3D preview require a compatible decoder.	Encoding model SF2 tidak didukung (434FC00F). Byte asli tetap dipertahankan. Pratinjau XML dan 3D memerlukan dekoder yang kompatibel.
+ · reduced preview	 · pratinjau diperkecil
+Temporary storage	Penyimpanan sementara
+Memory warning	Peringatan memori
+Estimated memory required: 	Perkiraan memori yang dibutuhkan: 
+Available Java heap: 	Java heap tersedia: 
+Workspace was closed. Open the bundles again.	Ruang kerja ditutup. Buka bundle lagi.
+Exporting	Mengekspor
+Legacy bundle: export only	Bundle lama: hanya ekspor
+Build again	Bangun ulang
+Search name or path	Cari nama atau path
+Size ↓	Ukuran ↓
+Size ↑	Ukuran ↑
+Open another bundle? Unsaved changes will be lost.	Buka bundle lain? Perubahan yang belum disimpan akan hilang.
+Close archive	Tutup arsip
+Choose UnityFS files or a ZIP with bundles in any subfolder. Multiple files open together for browsing; ZIP export is manual. Leave version blank for automatic detection.	Pilih file UnityFS atau ZIP berisi bundle di subfolder mana pun. Beberapa file dibuka bersamaan untuk dijelajahi; ekspor ZIP dilakukan manual. Kosongkan versi untuk deteksi otomatis.
+Exact Unity version is a reader override, not a format conversion. Legacy SerializedFile v17–21: export only.	Versi Unity yang tepat adalah penimpaan pembaca, bukan konversi format. SerializedFile lama v17–21: hanya ekspor.
+Open bundle / ZIP	Buka bundle / ZIP
+Choose file	Pilih file
+Workshop guide	Panduan Workshop
+Previous	Sebelumnya
+Next	Berikutnya
+Contents	Daftar isi
+Loading resource…	Memuat resource…
+Model	Model
+Front	Depan
+Side	Samping
+Top	Atas
+Layers	Lapisan
+Reset view	Atur ulang tampilan
+Unresolved: 	Belum terselesaikan: 
+−	−
+Fit	Pas
+Preview unavailable	Pratinjau tidak tersedia
+Audio preview unavailable. Original file can be saved in Open mode.	Pratinjau audio tidak tersedia. File asli dapat disimpan di mode Buka.
+Play	Putar
+Restart	Ulang
+Attach decoded XML	Lampirkan XML yang sudah didekode
+Delete resource	Hapus resource
+Download	Unduh
+Replace	Ganti
+Copying input file	Menyalin file input
+Delete selected resources? 	Hapus resource yang dipilih? 
+Preview unavailable: 	Pratinjau tidak tersedia: 
+Selected files: 	File dipilih: 
+Quick start	Mulai cepat
+Learn how to open and create SF2 bundles? You can reopen this guide with ?.	Pelajari cara membuka dan membuat bundle SF2? Panduan ini dapat dibuka lagi dengan ?.
+Later	Nanti
+Start	Mulai
+Not enough memory	Memori tidak cukup
+Hold for full path	Tahan untuk melihat path lengkap
+Details	Detail
+Original bytes	Byte asli
+Opened: 	Dibuka: 
+Choose ZIP resources	Pilih resource ZIP
+Import	Impor
+ZIP export: skipped 	Ekspor ZIP: dilewati 
+; raw audio: 	; audio mentah: 
+. See report.	. Lihat laporan.
+ZIP files saved: 	File ZIP tersimpan: 
+\nFailed bundles: 	\nBundle gagal: 
+\nSkipped resources: 	\nResource dilewati: 
+\nOriginal audio streams: 	\nStream audio asli: 
+Opening	Membuka
+Compressing	Mengompresi
+Checking bytes	Memeriksa byte
+Importing	Mengimpor
+Restoring atlas groups	Memulihkan grup atlas
+Checking imported resources	Memeriksa resource yang diimpor
+Scanning ZIP folders	Memindai folder ZIP
+Opening bundle 	Membuka bundle 
+Extracting selected bundle	Mengekstrak bundle yang dipilih
+Reading ZIP	Membaca ZIP
+External XML	XML eksternal
+Choose the already decoded XML for this exact resource. This is a read-only preview association, not automatic decryption. Original bundle bytes stay unchanged.	Pilih XML yang sudah didekode untuk resource ini. Ini hanya asosiasi pratinjau baca-saja, bukan dekripsi otomatis. Byte bundle asli tidak berubah.
+Nothing yet	Belum ada
+Learn step by step, or choose a topic. No files are changed by this guide.	Pelajari langkah demi langkah, atau pilih topik. Panduan ini tidak mengubah file apa pun.
+Preparing	Menyiapkan
+Checking location atlases	Memeriksa atlas lokasi
+Checking references	Memeriksa referensi
+Grid	Grid
+Faces	Face
+Wire	Wire
+Edges	Edge
+Attack edges	Edge serangan
+Skeleton	Skeleton
+Nodes	Node
+Profiles saved. Reopen a bundle to refresh classification.	Profil tersimpan. Buka ulang bundle untuk memperbarui klasifikasi.
+PPU must be a positive number or blank for Auto	PPU harus berupa angka positif atau kosong untuk Otomatis
+No selected resources	Tidak ada resource yang dipilih
+Export ZIP	Ekspor ZIP
+Include .toml files (PPU)	Sertakan file .toml (PPU)
+Export	Ekspor
+Export opened bundles	Ekspor bundle yang terbuka
+Choose output folder	Pilih folder tujuan
+Build bundle	Membangun bundle
+Save	Simpan
+This bundle contains old partial UI atlas aliases that can hide other sprites. Recreate the standalone bundle from the source images:\n	Bundle ini berisi alias atlas UI parsial lama yang dapat menyembunyikan sprite lain. Buat ulang bundle mandiri dari gambar sumber:\n
+Undo last change	Urungkan perubahan terakhir
+Select resources	Pilih resource
+XML decoder profiles	Profil dekoder XML
+Updates / official channel	Pembaruan / kanal resmi
+Guide / Help	Panduan / Bantuan
+Target: Unity 2022.3.62f2 (SF2). Older game versions require a matching template; changing the header is not conversion.	Target: Unity 2022.3.62f2 (SF2). Versi game yang lebih lama memerlukan template yang sesuai; mengubah header bukan konversi.
+Bundle name	Nama bundle
+Reset workspace?	Atur ulang ruang kerja?
+Unsaved edits, selection and undo history will be cleared. Original and saved files are not changed.	Edit yang belum disimpan, pilihan, dan riwayat urungkan akan dihapus. File asli dan yang sudah disimpan tidak berubah.
+Free application	Aplikasi gratis
+SF2 TOOLS is free. If you paid for this app, you were scammed.	SF2 TOOLS gratis. Jika kamu membayar untuk aplikasi ini, kamu telah tertipu.
+Bundle saved	Bundle tersimpan
+Optional local keys. One profile per line: name|AES-CBC/RC4/XOR|keyhex|ivhex. Leave IV empty for RC4/XOR. Unknown game keys are not included. Clear all lines to remove profiles.	Kunci lokal opsional. Satu profil per baris: nama|AES-CBC/RC4/XOR|keyhex|ivhex. Kosongkan IV untuk RC4/XOR. Kunci game yang tidak dikenal tidak disertakan. Hapus semua baris untuk menghapus profil.
+Saving file	Menyimpan file

@@ -1,6 +1,6 @@
-# SF Loader – tema "Lime Glass" untuk SF2 Bundle Workshop
+# SF Loader – SF2 TOOLS (tema "Lime Glass")
 
-Patch **tampilan** untuk *SF2 Bundle Workshop* v0.16.13-rc (`com.skyport.bundleworkshop`), editor offline bundle UnityFS Shadow Fight 2.
+Patch **tampilan** untuk *SF2 Bundle Workshop* v0.16.13-rc (kini bernama **SF2 TOOLS**) (`com.skyport.bundleworkshop`), editor offline bundle UnityFS Shadow Fight 2.
 Repo ini tidak menyimpan APK asli maupun kode hasil dekompilasi; skrip menerapkan perubahan ke salinan APK milikmu.
 
 ## Hasil analisis singkat APK
@@ -9,21 +9,27 @@ Repo ini tidak menyimpan APK asli maupun kode hasil dekompilasi; skrip menerapka
 | Paket / versi | `com.skyport.bundleworkshop`, 0.16.13-rc (code 42), min SDK 26, target 34 |
 | Izin | `FOREGROUND_SERVICE(_DATA_SYNC)`, `POST_NOTIFICATIONS`, `WAKE_LOCK`. Tidak ada INTERNET: semua proses lokal |
 | Komponen | `MainActivity` (seluruh UI, dibangun lewat kode, tanpa layout XML) dan `BundleJobService` (foreground service build/ekspor) |
-| Fungsi | Buka UnityFS / ZIP, ekspor PNG/XML/model/audio, ganti atau tambah resource, TPSheet/atlas, bangun bundle (Raw/LZ4/HC), dekripsi XML SF2, preview model dan audio, bahasa EN/RU/KZ |
+| Fungsi | Buka UnityFS / ZIP, ekspor PNG/XML/model/audio, ganti atau tambah resource, TPSheet/atlas, bangun bundle (Raw/LZ4/HC), dekripsi XML SF2, preview model dan audio, bahasa EN/RU (+ Indonesia setelah patch; slot Kazakh diganti) |
 | Tema | 8 field warna terpusat (`u0..B0`) + helper `p0` (bentuk), `t0` (tombol) |
 
 ## Struktur aplikasi setelah patch
 ```
 Home (menu awal)  ── Open  ──► layar kerja Open (lama, hanya ganti warna + tombol Back)
                   └─ Create ─► layar kerja Create (lama)
-Settings          ── Tema: System / Light / Dark   ── Bahasa: English / Русский / Қазақша
-About             ── Tentang aplikasi · Workshop Guide · Cek update · Pengembang · versi aplikasi
+Settings          ── Tema: System / Light / Dark   ── Bahasa: English / Indonesia / Русский
+About             ── Tentang aplikasi · Workshop Guide · Cek update · versi aplikasi (tanpa baris Pengembang)
 Navbar bawah (glass): Home · Settings · About
 ```
 * Tombol Back / tombol sistem dari layar kerja kembali ke Home. Selama ada proses berjalan, kembali ke Home ditahan.
-* **Workshop Guide** memanggil dialog panduan yang sama dengan tombol "?" lama; **Pengembang** membuka dialog Credits lama.
+* **Workshop Guide** memanggil dialog panduan yang sama dengan tombol "?" lama; baris Pengembang dihapus dari About (privasi).
 * **Cek update** membuka halaman rilis di browser (`UPDATE_URL` di `SfUi.java`, default `https://github.com/ky7ra-ai/SF-Loader/releases`). App ini tidak punya izin INTERNET, jadi pengecekan tidak dilakukan di dalam aplikasi.
-* Pilihan tema disimpan di preferensi `sf_theme` (0 sistem, 1 terang, 2 gelap); bahasa memakai preferensi `lang` yang sama dengan sebelumnya.
+* Pilihan tema disimpan di preferensi `sf_theme` (0 sistem, 1 terang, 2 gelap); bahasa memakai preferensi `lang` yang sama dengan sebelumnya (0 English, 1 Rusia, 2 Indonesia; yang tadinya Kazakh kini Indonesia).
+
+## Nama, ikon, splash, bahasa
+* **Nama**: label launcher, notifikasi, dialog dan header laporan memakai `SF2 TOOLS` (paket `com.skyport.bundleworkshop` tidak diubah).
+* **Ikon**: dibuat dari gambar rune hijau yang kamu kirim (di-crop/resize, tidak digambar ulang): adaptive icon (`mipmap-anydpi-v26`) + PNG biasa semua densitas. Pratinjau: `design/icon_preview.png`.
+* **Splash** (`SfSplash.java`), mengikuti video referensi: layar lime + wordmark; huruf "O" pertama di TOOLS menjadi cincin yang membesar (circular reveal) dan membuka Beranda. Teks kredit "TEAM_SKYPORT present" tidak lagi ada di splash. Durasi tetap 2 detik (timer asli). Audio dari video tidak dipakai.
+* **Bahasa Indonesia**: `w0()` di slot ke-3 sekarang mencari teks Inggris di `assets/i18n/id.tsv` (185 kalimat; tidak ketemu → Inggris). Panduan: `assets/guide/id.txt` menggantikan `kz.txt`.
 
 ## Tampilan
 Palet dari referensi: hitam `#0A0A0A`, kartu gelap `#171717`, putih, dan lime `#DFFD3B`. Efek *glass* disimulasikan: isi translucent bergradien, bingkai tipis berpendar, dan cahaya lime lembut di latar. Ini bukan blur backdrop sungguhan (tidak mengambil sampel isi di belakangnya).
@@ -37,7 +43,8 @@ Tanda tangani dengan keystore milikmu (lihat komentar di `build.sh`). APK hasil 
 ## Struktur repo
 ```
 patch/apply_theme.py   hook ke smali asli (tiap penggantian harus cocok tepat 1 kali, jika tidak berhenti)
-patch/java/            UI baru: SfUi (halaman + navbar), SfGlass, SfBg
+patch/java/            UI baru: SfUi (halaman + navbar), SfSplash, SfI18n, SfGlass, SfBg
+patch/assets/          terjemahan Indonesia (i18n/id.tsv, guide/id.txt)
 patch/smali/           hasil kompilasi java -> smali (dibuat oleh make_smali.sh, ikut di-commit)
 patch/make_smali.sh    javac -> D8 -> baksmali; butuh android.jar, D8, apktool.jar
 patch/stubs/           stub kompilasi untuk kelas app yang di-obfuscate (tidak ikut ke APK)

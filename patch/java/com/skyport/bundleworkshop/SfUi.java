@@ -1,6 +1,5 @@
 package com.skyport.bundleworkshop;
 
-import a.M;
 import android.content.Intent;
 import android.content.pm.PackageManager;
 import android.content.res.ColorStateList;
@@ -49,7 +48,7 @@ public final class SfUi {
     static final int IC_ARROW = 0x7f010009;
     static final int IC_BOOK = 0x7f01000a;
     static final int IC_REFRESH = 0x7f01000b;
-    static final int IC_PEOPLE = 0x7f01000c;
+    static final int IC_PEOPLE = 0x7f01000c; // kept so resource ids stay stable (unused)
     static final int IC_CHEV = 0x7f01000d;
     static final int IC_BACK = 0x7f01000e;
 
@@ -155,19 +154,19 @@ public final class SfUi {
 
     /** Title of the work screen (the Open / Create mode). */
     public static String workTitle(MainActivity a) {
-        return a.h == 0 ? t(a, "Open", "Открыть", "Ашу") : t(a, "Create", "Создать", "Жасау");
+        return a.h == 0 ? t(a, "Open", "Открыть", "Buka") : t(a, "Create", "Создать", "Buat");
     }
 
     /** Adds the round back button at the start of the work screen title row. */
     public static void workHeader(final MainActivity a, LinearLayout row) {
         FrameLayout b = roundButton(a, IC_BACK, a.y0);
-        b.setContentDescription(t(a, "Back", "Назад", "Артқа"));
+        b.setContentDescription(t(a, "Back", "Назад", "Kembali"));
         b.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
                 if (a.k) {
                     Toast.makeText(a, t(a, "Operation in progress", "Идёт операция",
-                            "Әрекет орындалуда"), Toast.LENGTH_SHORT).show();
+                            "Operasi sedang berjalan"), Toast.LENGTH_SHORT).show();
                     return;
                 }
                 onBack(a);
@@ -182,12 +181,25 @@ public final class SfUi {
         v.setPadding(dp(a, 16), dp(a, 12), dp(a, 16), dp(a, 8));
     }
 
-    public static void splash(MainActivity a, LinearLayout l) {
-        ImageView iv = new ImageView(a);
-        iv.setImageResource(IC_EMBLEM);
-        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(dp(a, 104), dp(a, 104));
-        lp.bottomMargin = dp(a, 20);
-        l.addView(iv, lp);
+    /**
+     * Hook in onCreate: the original splash (credit text on a dark LinearLayout) is replaced one
+     * message later by the animated SF2 TOOLS splash; MainActivity's own 2 s timer still swaps in Home.
+     */
+    public static void splash(final MainActivity a, LinearLayout l) {
+        l.post(new Runnable() {
+            @Override
+            public void run() {
+                if (a.isFinishing() || a.isDestroyed()) {
+                    return;
+                }
+                int id = a.getResources().getIdentifier("sf_logo", "drawable", a.getPackageName());
+                android.graphics.drawable.Drawable logo = id != 0 ? a.getDrawable(id) : null;
+                if (logo == null) {
+                    logo = a.getDrawable(IC_EMBLEM);
+                }
+                a.setContentView(new SfSplash(a, logo.mutate()));
+            }
+        });
     }
 
     public static void progress(MainActivity a, ProgressBar p) {
@@ -261,14 +273,14 @@ public final class SfUi {
         top.addView(badge, new LinearLayout.LayoutParams(dp(a, 46), dp(a, 46)));
         LinearLayout names = new LinearLayout(a);
         names.setOrientation(LinearLayout.VERTICAL);
-        names.addView(text(a, "SF2 Bundle Workshop", 15, a.y0, Typeface.create("sans-serif-medium", Typeface.NORMAL)));
+        names.addView(text(a, "SF2 TOOLS", 15, a.y0, Typeface.create("sans-serif-medium", Typeface.NORMAL)));
         names.addView(text(a, "Shadow Fight 2", 12, a.z0, Typeface.DEFAULT));
         LinearLayout.LayoutParams nl = new LinearLayout.LayoutParams(-2, -2);
         nl.leftMargin = dp(a, 12);
         top.addView(names, nl);
         body.addView(top, new LinearLayout.LayoutParams(-1, -2));
 
-        TextView head = text(a, t(a, "What do you want to do?", "Что будем делать?", "Не істегіңіз келеді?"),
+        TextView head = text(a, t(a, "What do you want to do?", "Что будем делать?", "Mau melakukan apa?"),
                 34, a.y0, Typeface.create("sans-serif-light", Typeface.NORMAL));
         head.setLineSpacing(0, 0.95f);
         LinearLayout.LayoutParams hl = new LinearLayout.LayoutParams(-1, -2);
@@ -277,19 +289,19 @@ public final class SfUi {
         body.addView(head, hl);
 
         addCard(a, body, bigCard(a, true,
-                t(a, "Open", "Открыть", "Ашу"),
+                t(a, "Open", "Открыть", "Buka"),
                 t(a, "Browse and edit existing bundles", "Просмотр и правка готовых бандлов",
-                        "Бар бандлдарды қарау және өңдеу"), IC_FOLDER, 0));
+                        "Jelajahi dan edit bundle yang ada"), IC_FOLDER, 0));
         addCard(a, body, bigCard(a, false,
-                t(a, "Create", "Создать", "Жасау"),
+                t(a, "Create", "Создать", "Buat"),
                 t(a, "Build a new bundle from your files", "Собрать новый бандл из ваших файлов",
-                        "Файлдарыңыздан жаңа бандл құрастыру"), IC_ADD, 1));
+                        "Buat bundle baru dari file kamu"), IC_ADD, 1));
 
         View spacer = new View(a);
         body.addView(spacer, new LinearLayout.LayoutParams(-1, 0, 1f));
         TextView foot = text(a, t(a, "Everything runs offline on your device",
                 "Всё работает офлайн на вашем устройстве",
-                "Барлығы құрылғыда офлайн жұмыс істейді"), 12, a.z0, Typeface.DEFAULT);
+                "Semua berjalan offline di perangkatmu"), 12, a.z0, Typeface.DEFAULT);
         foot.setGravity(Gravity.CENTER);
         LinearLayout.LayoutParams fl = new LinearLayout.LayoutParams(-1, -2);
         fl.topMargin = dp(a, 18);
@@ -369,14 +381,14 @@ public final class SfUi {
     // -------------------------------------------------------------- Settings
 
     private static void settings(final MainActivity a, LinearLayout body) {
-        body.addView(title(a, t(a, "Settings", "Настройки", "Баптаулар")));
+        body.addView(title(a, t(a, "Settings", "Настройки", "Pengaturan")));
 
         LinearLayout c1 = glassCard(a);
-        c1.addView(label(a, t(a, "Appearance", "Оформление", "Көрініс")));
+        c1.addView(label(a, t(a, "Appearance", "Оформление", "Tampilan")));
         c1.addView(segmented(a, new String[]{
-                t(a, "System", "Система", "Жүйе"),
-                t(a, "Light", "Светлая", "Жарық"),
-                t(a, "Dark", "Тёмная", "Қараңғы")},
+                t(a, "System", "Система", "Sistem"),
+                t(a, "Light", "Светлая", "Terang"),
+                t(a, "Dark", "Тёмная", "Gelap")},
                 a.getPreferences(0).getInt("sf_theme", 0), new Pick() {
                     @Override
                     public void pick(int i) {
@@ -386,14 +398,27 @@ public final class SfUi {
         addBlock(a, body, c1);
 
         LinearLayout c2 = glassCard(a);
-        c2.addView(label(a, t(a, "Language", "Язык", "Тіл")));
-        c2.addView(segmented(a, new String[]{"English", "Русский", "Қазақша"}, a.g, new Pick() {
+        c2.addView(label(a, t(a, "Language", "Язык", "Bahasa")));
+        c2.addView(segmented(a, new String[]{"English", "Indonesia", "\u0420\u0443\u0441\u0441\u043a\u0438\u0439"},
+                LANG_SLOT.length > a.g ? slotToIndex(a.g) : 0, new Pick() {
             @Override
             public void pick(int i) {
-                applyLanguage(a, i);
+                applyLanguage(a, LANG_SLOT[i]);
             }
         }));
         addBlock(a, body, c2);
+    }
+
+    /** Segment index -> value of MainActivity.g (0 = English, 1 = Russian, 2 = Indonesian). */
+    private static final int[] LANG_SLOT = {0, 2, 1};
+
+    private static int slotToIndex(int g) {
+        for (int i = 0; i < LANG_SLOT.length; i++) {
+            if (LANG_SLOT[i] == g) {
+                return i;
+            }
+        }
+        return 0;
     }
 
     private interface Pick {
@@ -434,7 +459,7 @@ public final class SfUi {
     // ----------------------------------------------------------------- About
 
     private static void about(final MainActivity a, LinearLayout body) {
-        body.addView(title(a, t(a, "About", "О приложении", "Қолданба туралы")));
+        body.addView(title(a, t(a, "About", "О приложении", "Tentang")));
 
         LinearLayout info = glassCard(a);
         LinearLayout head = new LinearLayout(a);
@@ -442,7 +467,7 @@ public final class SfUi {
         ImageView em = new ImageView(a);
         em.setImageResource(IC_EMBLEM);
         head.addView(em, new LinearLayout.LayoutParams(dp(a, 40), dp(a, 40)));
-        TextView name = text(a, "SF2 Bundle Workshop", 18, a.y0, Typeface.create("sans-serif-medium", Typeface.NORMAL));
+        TextView name = text(a, "SF2 TOOLS", 18, a.y0, Typeface.create("sans-serif-medium", Typeface.NORMAL));
         LinearLayout.LayoutParams nl = new LinearLayout.LayoutParams(-2, -2);
         nl.leftMargin = dp(a, 12);
         head.addView(name, nl);
@@ -450,7 +475,7 @@ public final class SfUi {
         TextView desc = text(a, t(a,
                 "Offline editor for Shadow Fight 2 Unity bundles. Open, export, replace and rebuild resources, textures, audio and XML right on your device.",
                 "Офлайн-редактор Unity-бандлов Shadow Fight 2. Открывайте, экспортируйте, заменяйте и пересобирайте ресурсы, текстуры, звуки и XML прямо на устройстве.",
-                "Shadow Fight 2 Unity бандлдарына арналған офлайн редактор. Ресурстарды, текстураларды, дыбыстар мен XML файлдарын құрылғыда ашыңыз, экспорттаңыз, ауыстырыңыз және қайта құрастырыңыз."),
+                "Editor offline untuk bundle Unity Shadow Fight 2. Buka, ekspor, ganti, dan bangun ulang resource, tekstur, audio, dan XML langsung di perangkatmu."),
                 14, a.z0, Typeface.DEFAULT);
         desc.setLineSpacing(0, 1.1f);
         LinearLayout.LayoutParams dl = new LinearLayout.LayoutParams(-1, -2);
@@ -459,8 +484,8 @@ public final class SfUi {
         addBlock(a, body, info);
 
         addBlock(a, body, linkRow(a, IC_BOOK, false,
-                t(a, "Workshop Guide", "Руководство", "Workshop нұсқаулығы"),
-                t(a, "How to use the tools", "Как пользоваться инструментами", "Құралдарды қолдану жолы"),
+                t(a, "Workshop Guide", "Руководство", "Panduan Workshop"),
+                t(a, "How to use the tools", "Как пользоваться инструментами", "Cara menggunakan alat-alatnya"),
                 new View.OnClickListener() {
                     @Override
                     public void onClick(View v) {
@@ -468,8 +493,8 @@ public final class SfUi {
                     }
                 }));
         addBlock(a, body, linkRow(a, IC_REFRESH, true,
-                t(a, "Check for updates", "Проверить обновления", "Жаңартуларды тексеру"),
-                t(a, "Opens the releases page", "Откроет страницу релизов", "Релиздер бетін ашады"),
+                t(a, "Check for updates", "Проверить обновления", "Periksa pembaruan"),
+                t(a, "Opens the releases page", "Откроет страницу релизов", "Membuka halaman rilis"),
                 new View.OnClickListener() {
                     @Override
                     public void onClick(View v) {
@@ -478,26 +503,13 @@ public final class SfUi {
                             a.startActivity(i);
                         } catch (Exception e) {
                             Toast.makeText(a, t(a, "No browser found", "Браузер не найден",
-                                    "Браузер табылмады"), Toast.LENGTH_SHORT).show();
-                        }
-                    }
-                }));
-        addBlock(a, body, linkRow(a, IC_PEOPLE, false,
-                t(a, "Developers", "Разработчики", "Әзірлеушілер"),
-                t(a, "Team and credits", "Команда и благодарности", "Команда және алғыс"),
-                new View.OnClickListener() {
-                    @Override
-                    public void onClick(View v) {
-                        try {
-                            new M(a, 2).onClick(v);
-                        } catch (RuntimeException e) {
-                            Toast.makeText(a, "TEAM_SKYPORT", Toast.LENGTH_SHORT).show();
+                                    "Browser tidak ditemukan"), Toast.LENGTH_SHORT).show();
                         }
                     }
                 }));
 
         body.addView(new View(a), new LinearLayout.LayoutParams(-1, 0, 1f));
-        TextView ver = text(a, t(a, "Version ", "Версия ", "Нұсқа ") + versionName(a), 13, a.z0, Typeface.DEFAULT);
+        TextView ver = text(a, t(a, "Version ", "Версия ", "Versi ") + versionName(a), 13, a.z0, Typeface.DEFAULT);
         ver.setGravity(Gravity.CENTER);
         LinearLayout.LayoutParams vl = new LinearLayout.LayoutParams(-1, -2);
         vl.topMargin = dp(a, 22);
@@ -560,9 +572,9 @@ public final class SfUi {
         bar.setBackground(new SfGlass(dp(a, 40), dp(a, 1), a.t0, a.t0 ? 0xE60F0F0F : 0xE6F6F6F6));
         int[] icons = {IC_HOME, IC_TUNE, IC_INFO};
         String[] labels = {
-                t(a, "Home", "Главная", "Басты"),
-                t(a, "Settings", "Настройки", "Баптаулар"),
-                t(a, "About", "О приложении", "Қолданба туралы")};
+                t(a, "Home", "Главная", "Beranda"),
+                t(a, "Settings", "Настройки", "Pengaturan"),
+                t(a, "About", "О приложении", "Tentang")};
         for (int i = 0; i < 3; i++) {
             final int index = i;
             boolean on = page == i;
@@ -683,8 +695,8 @@ public final class SfUi {
         });
     }
 
-    private static String t(MainActivity a, String en, String ru, String kk) {
-        return a.w0(en, ru, kk);
+    private static String t(MainActivity a, String en, String ru, String id) {
+        return a.g == 1 ? ru : a.g == 2 ? id : en;
     }
 
     private static int dp(MainActivity a, float v) {

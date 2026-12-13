@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-SF2 Bundle Workshop - "Lime Glass" UI patch.
+SF2 TOOLS (ex SF2 Bundle Workshop) - "Lime Glass" UI patch.
 
 Run on an apktool-decoded copy of the APK (the decoded folder is the first argument).
 Visual layer only: new Home / Settings / About pages, glass navbar, lime-black-white palette.
@@ -32,7 +32,7 @@ def c(argb: int) -> str:
 DARK_BG, LIGHT_BG = 0xFF0A0A0A, 0xFFEDEDED
 DARK_SURFACE, LIGHT_SURFACE = 0xFF222222, 0xFFF4F4F4
 LIME_PRESSED = 0xFFB9D81C
-SPLASH_BG = 0xFF0A0A0A
+SPLASH_BG = 0xFFDFFD3B  # lime, same as SfSplash
 
 ICON_NAMES = ["sf_emblem", "ic_home", "ic_tune", "ic_info", "ic_folder", "ic_add",
               "ic_arrow", "ic_book", "ic_refresh", "ic_people", "ic_chevron", "ic_back"]
@@ -137,7 +137,7 @@ src, n_cb = cb_re.subn(
 if n_cb != 3:
     sys.exit(f"[abort] expected 3 CheckBox sites, found {n_cb}")
 
-# 6) splash: new background + emblem above the (unchanged) TEAM_SKYPORT credit text
+# 6) splash: lime background; SfUi.splash swaps the credit-text splash for the animated SfSplash
 src = sub_once(
     src, "    const v1, -0xefece7\n\n    invoke-virtual {p1, v1}, Landroid/view/View;->setBackgroundColor(I)V\n",
     f"    const v1, {c(SPLASH_BG)}\n\n    invoke-virtual {{p1, v1}}, Landroid/view/View;->setBackgroundColor(I)V\n\n"
@@ -149,7 +149,26 @@ src = patch_in_method(
     f"    iget-boolean v0, p0, {PKG}->k:Z\n",
     f"    invoke-static {{p0}}, {UI}->onBack({PKG})Z\n\n    move-result v0\n\n    if-eqz v0, :sf_back\n\n    return-void\n\n"
     f"    :sf_back\n    iget-boolean v0, p0, {PKG}->k:Z\n", "back key")
+
+# 8) languages: slot 0 = English, 1 = Russian, 2 = Indonesian (was Kazakh)
+src = patch_in_method(
+    src, ".method public final w0(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+    "    move-object p1, p3\n",
+    f"    invoke-static {{p0, p1}}, Lcom/skyport/bundleworkshop/SfI18n;->tr({PKG}Ljava/lang/String;)Ljava/lang/String;\n\n"
+    "    move-result-object p1\n", "w0 -> Indonesian")
+src = sub_once(src, '    const-string v0, "kz"\n', '    const-string v0, "id"\n', "guide code kz -> id")
+
+# 9) new app name in the few user-visible hard-coded places
+src = sub_once(src, '"SF2 / Bundle Workshop \\u2014 Credits"', '"SF2 TOOLS \\u2014 Credits"', "credits title")
 write(MAIN, src)
+for rel, expected in (("com/skyport/bundleworkshop/BundleJobService.smali", 2), ("a/M.smali", 4), ("a/w.smali", 3)):
+    f = SMALI / rel
+    s = read(f)
+    if s.count("SF2 Bundle Workshop") != expected:
+        sys.exit(f"[abort] app name in {rel}: expected {expected}, found {s.count('SF2 Bundle Workshop')}")
+    write(f, s.replace("SF2 Bundle Workshop", "SF2 TOOLS"))
+f = SMALI / "a/X0.smali"
+write(f, sub_once(read(f), '"Bundle Workshop 0.16.13 RC / "', '"SF2 TOOLS 0.16.13 RC / "', "report header"))
 
 # ---------------------------------------------------------- other smali files
 u = SMALI / "a/u.smali"
@@ -179,6 +198,26 @@ for f in (HERE / "res/drawable").iterdir():
     shutil.copy(f, res / "drawable" / f.name)
 for dens in ("mdpi", "hdpi", "xhdpi", "xxhdpi", "xxxhdpi"):
     shutil.copy(HERE / "res/icons" / f"ic_launcher_{dens}.png", res / f"mipmap-{dens}" / "ic_launcher.png")
+# adaptive launcher icon (minSdk 26): foreground = the supplied rune image, background = its edge colour
+shutil.copy(HERE / "res/icons/ic_launcher_foreground.png", res / "mipmap-xxxhdpi" / "ic_launcher_foreground.png")
+(res / "mipmap-anydpi-v26").mkdir(exist_ok=True)
+write(res / "mipmap-anydpi-v26/ic_launcher.xml",
+      '<?xml version="1.0" encoding="utf-8"?>\n<adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">\n'
+      '    <background android:drawable="@color/sf_icon_bg"/>\n'
+      '    <foreground android:drawable="@mipmap/ic_launcher_foreground"/>\n</adaptive-icon>\n')
+write(res / "values/sf_colors.xml",
+      '<?xml version="1.0" encoding="utf-8"?>\n<resources>\n    <color name="sf_icon_bg">#ff14231a</color>\n</resources>\n')
+(res / "drawable-nodpi").mkdir(exist_ok=True)
+shutil.copy(HERE / "res/drawable-nodpi/sf_logo.png", res / "drawable-nodpi" / "sf_logo.png")
+# assets: Indonesian guide + string table (replaces the Kazakh guide)
+assets = OUT / "assets"
+(assets / "i18n").mkdir(parents=True, exist_ok=True)
+shutil.copy(HERE / "assets/i18n/id.tsv", assets / "i18n/id.tsv")
+shutil.copy(HERE / "assets/guide/id.txt", assets / "guide/id.txt")
+(assets / "guide/kz.txt").unlink()
+# app name
+mf = OUT / "AndroidManifest.xml"
+write(mf, sub_once(read(mf), 'android:label="SF2 Bundle Workshop"', 'android:label="SF2 TOOLS"', "app label"))
 missing = [n for n in ICON_NAMES if not (res / "drawable" / f"{n}.xml").exists()]
 if missing:
     sys.exit(f"[abort] missing drawables: {missing}")
@@ -186,4 +225,4 @@ pub = res / "values/public.xml"
 add = "".join(f'    <public type="drawable" name="{n}" id="0x{FIRST_ID + i:08x}" />\n' for i, n in enumerate(ICON_NAMES))
 write(pub, sub_once(read(pub), "</resources>", add + "</resources>", "public.xml"))
 
-print("Lime Glass patch applied OK")
+print("SF2 TOOLS patch applied OK")

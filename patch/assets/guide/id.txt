@@ -1,0 +1,80 @@
+1. Fungsi Workshop
+SF2 TOOLS adalah alat offline tidak resmi untuk resource Shadow Fight 2. Buka UnityFS, ekstrak gambar, XML, model, dan audio, ganti atau tambahkan resource, lalu bangun bundle biner baru. File asli tidak ditimpa.
+
+Buat cadangan bundle yang berfungsi terlebih dahulu. Workshop tidak mengubah APK game dan tidak memasang mod secara otomatis. Semua pemrosesan dilakukan di perangkat.
+---
+2. Buka dan ekspor
+① Buka → Buka bundle. Pilih file UnityFS dengan atau tanpa ekstensi.
+
+Untuk membuka beberapa bundle, tekan lama file pertama di pemilih file sistem, pilih file lainnya, lalu konfirmasi. Resource muncul dalam satu daftar beserta nama bundle sumbernya. Gunakan pemilih Semua bundle untuk berpindah antar file. Mengetuk item di daftar gabungan akan membuka bundle sumber dan pratinjaunya. Ekspor ZIP baru dimulai saat kamu menekan ZIP; di daftar gabungan, resource yang dipilih atau terfilter diekspor ke arsip terpisah per bundle sumber. TOML nonaktif secara default. Pilih satu bundle untuk mengedit atau membangun.
+
+② Pilih kategori atau cari. Filter menampilkan folder, urutan, dan thumbnail.
+③ Ketuk item untuk pratinjau. ZIP mengekspor daftar terfilter saat ini.
+④ Untuk mengekspor semuanya, pilih Semua dan hapus pencarian serta filter folder sebelum ZIP.
+
+Path game dipertahankan. Gambar diekspor sebagai PNG, XML yang dikenali sebagai XML, suara yang didukung sebagai OGG/WAV. Audio yang tidak dikenal mungkin tetap FSB. Periksa laporan untuk melihat galat.
+
+Buka ZIP: pilih arsip di mode Buka. Anggota UnityFS di subfolder akan didaftar; pilih satu bundle. Kosongkan kolom versi Unity untuk deteksi otomatis atau isi versi yang tepat (mis. 2019.4.40f1). SerializedFile lama v17–21 dengan TypeTree hanya bisa pratinjau/ekspor.
+
+ZIP: penjelajah bundle layar penuh mendukung pencarian path dan pengurutan ukuran. Tekan lama untuk melihat path lengkap. Gunakan Bundle ZIP untuk membuka lagi arsip yang disimpan, atau Tutup arsip untuk mengosongkan penyimpanannya. Pembaruan / kanal resmi di menu membuka kanal rilis; pemasangan dilakukan manual.
+
+Kotak centang Sertakan file .toml (PPU) nonaktif secara default pada setiap ekspor ZIP. Aktifkan untuk mempertahankan skala sprite saat impor ulang.
+---
+3. Pilih, ganti, dan hapus
+① Tekan lama sebuah item atau gunakan ⋯ → Pilih resource untuk memilih beberapa objek.
+② Semua memilih daftar saat ini, Hapus menghapus objek terpilih, ZIP mengekspor objek terpilih, Batal keluar dari mode pilih.
+③ Pratinjau di mode Buka menyediakan unduh, ganti, dan aksi tambahan. Samakan dimensi sprite asli. Jangan hapus tekstur yang dipakai sprite lain.
+④ ⋯ → Urungkan perubahan terakhir mengembalikan operasi sebelumnya bila tersedia. Hingga lima operasi disimpan sesuai batas anggaran.
+---
+4. Buat atau perbarui bundle
+① Beralih ke Buat. Bundle baru membuat ruang kerja kosong; Perbarui membuka bundle yang ada untuk menambah resource.
+② Masukkan nama seperti events/my_pack. Bundle baru memakai template Unity 2022.3.62f2 yang sudah diuji.
+③ Pilih File atau ZIP. File yang dipilih belum menjadi bagian dari bundle.
+④ Atur opsi impor lalu tekan Tambahkan ke bundle. Hanya objek yang berhasil diimpor yang muncul di daftar resource. Ketuk satu untuk pratinjau atau menghapus.
+---
+5. Impor manual dan path game
+Layar Buat memiliki kolom folder terpisah:
+• Gambar: UI/Users/
+• Audio: gamedata/music/
+• XML, model, dan file lain: gamedata/
+Ini hanya contoh, bukan folder wajib. Samakan dengan key game yang sebenarnya dan pertahankan huruf besar/kecil. Ekstensi file dihapus dari key Unity.
+
+Ubah tujuan sebelum impor berikutnya bila perlu. Untuk mengganti resource, gunakan key game yang sama dan aktifkan Ganti resource yang cocok di pengaturan lanjutan.
+---
+6. ZIP, TPSheet, dan atlas
+① Buat ZIP dengan path game yang tepat. ZIP memakai path-nya sendiri, bukan kolom folder manual.
+② Pilih ZIP → Tambahkan ke bundle → pilih file dan konfirmasi.
+③ Simpan PNG bersama file .tpsheet yang sesuai. TPSheet membuat nama Sprite, persegi, pivot, dan PPU; sheet itu sendiri tidak dikemas sebagai TextAsset. Atlas persegi panjang didukung; poligon kompleks, sprite yang diputar, dan border 9-slice bukan nol tidak didukung.
+④ TPSheet diproses otomatis. Grup atlas ZIP yang dikenali dipulihkan; folder efek sembarang tidak digabungkan. Metadata tidak valid akan dilaporkan.
+
+Jika impor gagal, periksa file yang disebutkan dan path yang berkonflik. Operasi yang gagal seharusnya membiarkan ruang kerja tidak berubah.
+---
+7. Tekstur, Sprite, dan PPU
+ETC2 RGBA8 memakai 8 bit/piksel, lossy. ASTC 4×4 memakai 8 bit/piksel; ASTC 6×6 sekitar 3,56 bit/piksel, lebih kecil tetapi bisa kehilangan detail. RGBA32 memakai 32 bit/piksel, tanpa kompresi blok. Dukungan GPU bervariasi.
+
+Buat Sprite menambahkan Sprite ke tekstur. PPU adalah piksel per unit game: PPU lebih rendah membuat gambar yang sama tampil lebih besar di game. Jangan asal menyetel semua gambar ke 1 atau 100; bandingkan dengan aslinya.
+
+PPU: kosongkan untuk Otomatis (Textures/Locations/, Textures/Effects/, Textures/Location_effects/ = 1, UI/Users/ = 100, path lain = 100). Isi angka positif untuk menetapkan default bagi resource baru tanpa metadata. TOML dan TPSheet diprioritaskan; mengganti sprite yang ada mempertahankan skala aslinya.
+---
+8. Model dan XML
+Ketuk model: Model menampilkan geometri dan XML menampilkan sumbernya. Seret, cubit, dan gunakan kontrol tampilan/lapisan. Pratinjau tidak menjamin semua material game dirender.
+
+XML ditampilkan per halaman. AES SF2 yang dikenali didekripsi untuk dilihat/diekspor; penggantian mempertahankan enkripsi asli yang dikenali. Enkripsi XML baru berlaku untuk XML baru yang terbaca. Jangan aktifkan jika game mengharapkan teks biasa. XML tidak valid ditolak.
+
+Lanjutan: ⋯ → Profil dekoder XML menerima hingga 8 kunci lokal yang dikenal. Tiap baris: nama|AES-CBC/RC4/XOR|keyhex|ivhex (IV kosong untuk RC4/XOR). Buka ulang bundle setelah menyimpan. SFS-CURRENT-FILES belum teridentifikasi. Data model yang tidak dikenali tetap dipertahankan.
+---
+9. Musik dan suara
+Di Buat pilih WAV, OGG, MP3, FLAC, atau format Android lain yang didukung. Atur path game (ZIP memakai foldernya sendiri). FSB5 Vorbis yang kompatibel bisa tetap terkompresi; input lain yang didukung bisa menjadi PCM16 sehingga ukurannya bertambah. ADPCM dan encoding Vorbis sembarang belum diimplementasikan.
+
+Buka AudioClip, tekan putar, dan gunakan seek. Jika tidak terputar, simpan laporan; dekoding bergantung pada perangkat dan format. Uji juga musiknya di dalam game.
+---
+10. Bangun dan kompresi
+① Tekan Bangun, periksa nama dan versi Unity, lalu pilih kompresi.
+② Raw tanpa kompresi; LZ4 fast cepat; HC mencari lebih keras; max lebih lama dan belum tentu jauh lebih kecil. Keempatnya mempertahankan data tanpa kehilangan (lossless), tidak seperti kompresi tekstur/audio.
+③ Tunggu validasi lalu pilih tujuan. Hasilnya bundle biner, bukan TXT. packs.xml hanya contoh; pendaftaran di game dikonfigurasi terpisah.
+④ Uji di game dengan cadangan. Jangan ganti file yang berfungsi jika validasi gagal atau build dibatalkan.
+---
+11. Perangkat memori rendah, Unity, dan galat
+Batas kerja: UnityFS atau ZIP hasil ekspansi 1 GiB; entri ZIP non-audio tetap dibatasi 64 MiB. WAV PCM16 diimpor dan diekspor dari disk; audio lain bisa membengkak banyak saat dikonversi ke PCM. Sediakan ruang kosong untuk file sementara (build mungkin memerlukan dua salinan tambahan seukuran bundle); SerializedFile individual dan gambar besar juga dibatasi memori. Jaga penyimpanan tetap lega. Di ponsel lemah, nonaktifkan thumbnail, gunakan LZ4 fast, dan hindari dua ruang kerja besar yang terbuka sekaligus. Pratinjau ETC2 besar dapat di-downsample; ekspor tidak diubah ukurannya karenanya.
+
+Pengeditan memerlukan SerializedFile v22 little-endian dengan TypeTree. Bundle baru memakai Unity 2022.3.62f2. Build SF2 di Unity 2018/2019/2020 yang lebih lama memerlukan template yang cocok dan uji di game. Mengubah string versi bukan konversi.

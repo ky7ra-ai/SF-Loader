@@ -46,7 +46,7 @@
 .method public onClick(Landroid/view/View;)V
     .locals 1
 
-    invoke-static {}, Lcom/skyport/bundleworkshop/SfUi;->access$400()I
+    invoke-static {}, Lcom/skyport/bundleworkshop/SfUi;->access$500()I
 
     move-result p1
 
@@ -56,13 +56,13 @@
 
     iget p1, p0, Lcom/skyport/bundleworkshop/SfUi$9;->val$index:I
 
-    invoke-static {p1}, Lcom/skyport/bundleworkshop/SfUi;->access$402(I)I
+    invoke-static {p1}, Lcom/skyport/bundleworkshop/SfUi;->access$502(I)I
 
     iget-object p1, p0, Lcom/skyport/bundleworkshop/SfUi$9;->val$a:Lcom/skyport/bundleworkshop/MainActivity;
 
     iget-object v0, p0, Lcom/skyport/bundleworkshop/SfUi$9;->val$a:Lcom/skyport/bundleworkshop/MainActivity;
 
-    invoke-static {v0}, Lcom/skyport/bundleworkshop/SfUi;->access$500(Lcom/skyport/bundleworkshop/MainActivity;)Landroid/view/View;
+    invoke-static {v0}, Lcom/skyport/bundleworkshop/SfUi;->access$600(Lcom/skyport/bundleworkshop/MainActivity;)Landroid/view/View;
 
     move-result-object v0
 

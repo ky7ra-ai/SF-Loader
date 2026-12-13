@@ -8,7 +8,7 @@
 
 # annotations
 .annotation system Ldalvik/annotation/EnclosingMethod;
-    value = Lcom/skyport/bundleworkshop/SfUi;->about(Lcom/skyport/bundleworkshop/MainActivity;Landroid/widget/LinearLayout;)V
+    value = Lcom/skyport/bundleworkshop/SfUi;->segmented(Lcom/skyport/bundleworkshop/MainActivity;[Ljava/lang/String;ILcom/skyport/bundleworkshop/SfUi$Pick;)Landroid/view/View;
 .end annotation
 
 .annotation system Ldalvik/annotation/InnerClass;
@@ -18,11 +18,13 @@
 
 
 # instance fields
-.field final synthetic val$a:Lcom/skyport/bundleworkshop/MainActivity;
+.field final synthetic val$index:I
+
+.field final synthetic val$onPick:Lcom/skyport/bundleworkshop/SfUi$Pick;
 
 
 # direct methods
-.method constructor <init>(Lcom/skyport/bundleworkshop/MainActivity;)V
+.method constructor <init>(Lcom/skyport/bundleworkshop/SfUi$Pick;I)V
     .locals 0
     .annotation system Ldalvik/annotation/Signature;
         value = {
@@ -30,7 +32,9 @@
         }
     .end annotation
 
-    iput-object p1, p0, Lcom/skyport/bundleworkshop/SfUi$6;->val$a:Lcom/skyport/bundleworkshop/MainActivity;
+    iput-object p1, p0, Lcom/skyport/bundleworkshop/SfUi$6;->val$onPick:Lcom/skyport/bundleworkshop/SfUi$Pick;
+
+    iput p2, p0, Lcom/skyport/bundleworkshop/SfUi$6;->val$index:I
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
@@ -42,11 +46,11 @@
 .method public onClick(Landroid/view/View;)V
     .locals 1
 
-    iget-object p1, p0, Lcom/skyport/bundleworkshop/SfUi$6;->val$a:Lcom/skyport/bundleworkshop/MainActivity;
+    iget-object p1, p0, Lcom/skyport/bundleworkshop/SfUi$6;->val$onPick:Lcom/skyport/bundleworkshop/SfUi$Pick;
 
-    const/4 v0, -0x1
+    iget v0, p0, Lcom/skyport/bundleworkshop/SfUi$6;->val$index:I
 
-    invoke-virtual {p1, v0}, Lcom/skyport/bundleworkshop/MainActivity;->q0(I)V
+    invoke-interface {p1, v0}, Lcom/skyport/bundleworkshop/SfUi$Pick;->pick(I)V
 
     return-void
 .end method

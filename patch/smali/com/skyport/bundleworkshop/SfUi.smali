@@ -38,6 +38,8 @@
 
 .field private static final INK:I = -0xf5f5f6
 
+.field private static final LANG_SLOT:[I
+
 .field public static final LIME:I = -0x2002c5
 
 .field private static final LIME_SOFT:I = -0x140096
@@ -57,11 +59,21 @@
 
 # direct methods
 .method static constructor <clinit>()V
-    .locals 1
+    .locals 3
 
     const/4 v0, 0x0
 
     sput v0, Lcom/skyport/bundleworkshop/SfUi;->page:I
+
+    const/4 v1, 0x2
+
+    const/4 v2, 0x1
+
+    filled-new-array {v0, v1, v2}, [I
+
+    move-result-object v0
+
+    sput-object v0, Lcom/skyport/bundleworkshop/SfUi;->LANG_SLOT:[I
 
     return-void
 .end method
@@ -79,7 +91,7 @@
 
     const-string v0, "\u041e \u043f\u0440\u0438\u043b\u043e\u0436\u0435\u043d\u0438\u0438"
 
-    const-string v1, "\u049a\u043e\u043b\u0434\u0430\u043d\u0431\u0430 \u0442\u0443\u0440\u0430\u043b\u044b"
+    const-string v1, "Tentang"
 
     const-string v2, "About"
 
@@ -139,7 +151,7 @@
 
     move-result-object v3
 
-    const-string v5, "SF2 Bundle Workshop"
+    const-string v5, "SF2 TOOLS"
 
     const/high16 v6, 0x41900000    # 18.0f
 
@@ -167,7 +179,7 @@
 
     const-string v1, "\u041e\u0444\u043b\u0430\u0439\u043d-\u0440\u0435\u0434\u0430\u043a\u0442\u043e\u0440 Unity-\u0431\u0430\u043d\u0434\u043b\u043e\u0432 Shadow Fight 2. \u041e\u0442\u043a\u0440\u044b\u0432\u0430\u0439\u0442\u0435, \u044d\u043a\u0441\u043f\u043e\u0440\u0442\u0438\u0440\u0443\u0439\u0442\u0435, \u0437\u0430\u043c\u0435\u043d\u044f\u0439\u0442\u0435 \u0438 \u043f\u0435\u0440\u0435\u0441\u043e\u0431\u0438\u0440\u0430\u0439\u0442\u0435 \u0440\u0435\u0441\u0443\u0440\u0441\u044b, \u0442\u0435\u043a\u0441\u0442\u0443\u0440\u044b, \u0437\u0432\u0443\u043a\u0438 \u0438 XML \u043f\u0440\u044f\u043c\u043e \u043d\u0430 \u0443\u0441\u0442\u0440\u043e\u0439\u0441\u0442\u0432\u0435."
 
-    const-string v2, "Shadow Fight 2 Unity \u0431\u0430\u043d\u0434\u043b\u0434\u0430\u0440\u044b\u043d\u0430 \u0430\u0440\u043d\u0430\u043b\u0493\u0430\u043d \u043e\u0444\u043b\u0430\u0439\u043d \u0440\u0435\u0434\u0430\u043a\u0442\u043e\u0440. \u0420\u0435\u0441\u0443\u0440\u0441\u0442\u0430\u0440\u0434\u044b, \u0442\u0435\u043a\u0441\u0442\u0443\u0440\u0430\u043b\u0430\u0440\u0434\u044b, \u0434\u044b\u0431\u044b\u0441\u0442\u0430\u0440 \u043c\u0435\u043d XML \u0444\u0430\u0439\u043b\u0434\u0430\u0440\u044b\u043d \u049b\u04b1\u0440\u044b\u043b\u0493\u044b\u0434\u0430 \u0430\u0448\u044b\u04a3\u044b\u0437, \u044d\u043a\u0441\u043f\u043e\u0440\u0442\u0442\u0430\u04a3\u044b\u0437, \u0430\u0443\u044b\u0441\u0442\u044b\u0440\u044b\u04a3\u044b\u0437 \u0436\u04d9\u043d\u0435 \u049b\u0430\u0439\u0442\u0430 \u049b\u04b1\u0440\u0430\u0441\u0442\u044b\u0440\u044b\u04a3\u044b\u0437."
+    const-string v2, "Editor offline untuk bundle Unity Shadow Fight 2. Buka, ekspor, ganti, dan bangun ulang resource, tekstur, audio, dan XML langsung di perangkatmu."
 
     const-string v3, "Offline editor for Shadow Fight 2 Unity bundles. Open, export, replace and rebuild resources, textures, audio and XML right on your device."
 
@@ -213,7 +225,7 @@
 
     const-string v1, "\u0420\u0443\u043a\u043e\u0432\u043e\u0434\u0441\u0442\u0432\u043e"
 
-    const-string v2, "Workshop \u043d\u04b1\u0441\u049b\u0430\u0443\u043b\u044b\u0493\u044b"
+    const-string v2, "Panduan Workshop"
 
     invoke-static {p0, v0, v1, v2}, Lcom/skyport/bundleworkshop/SfUi;->t(Lcom/skyport/bundleworkshop/MainActivity;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 
@@ -223,15 +235,15 @@
 
     const-string v1, "\u041a\u0430\u043a \u043f\u043e\u043b\u044c\u0437\u043e\u0432\u0430\u0442\u044c\u0441\u044f \u0438\u043d\u0441\u0442\u0440\u0443\u043c\u0435\u043d\u0442\u0430\u043c\u0438"
 
-    const-string v2, "\u049a\u04b1\u0440\u0430\u043b\u0434\u0430\u0440\u0434\u044b \u049b\u043e\u043b\u0434\u0430\u043d\u0443 \u0436\u043e\u043b\u044b"
+    const-string v2, "Cara menggunakan alat-alatnya"
 
     invoke-static {p0, v0, v1, v2}, Lcom/skyport/bundleworkshop/SfUi;->t(Lcom/skyport/bundleworkshop/MainActivity;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v10
 
-    new-instance v11, Lcom/skyport/bundleworkshop/SfUi$6;
+    new-instance v11, Lcom/skyport/bundleworkshop/SfUi$7;
 
-    invoke-direct {v11, p0}, Lcom/skyport/bundleworkshop/SfUi$6;-><init>(Lcom/skyport/bundleworkshop/MainActivity;)V
+    invoke-direct {v11, p0}, Lcom/skyport/bundleworkshop/SfUi$7;-><init>(Lcom/skyport/bundleworkshop/MainActivity;)V
 
     const v7, 0x7f01000a
 
@@ -251,7 +263,7 @@
 
     const-string v1, "\u041f\u0440\u043e\u0432\u0435\u0440\u0438\u0442\u044c \u043e\u0431\u043d\u043e\u0432\u043b\u0435\u043d\u0438\u044f"
 
-    const-string v2, "\u0416\u0430\u04a3\u0430\u0440\u0442\u0443\u043b\u0430\u0440\u0434\u044b \u0442\u0435\u043a\u0441\u0435\u0440\u0443"
+    const-string v2, "Periksa pembaruan"
 
     invoke-static {p0, v0, v1, v2}, Lcom/skyport/bundleworkshop/SfUi;->t(Lcom/skyport/bundleworkshop/MainActivity;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 
@@ -261,43 +273,7 @@
 
     const-string v1, "\u041e\u0442\u043a\u0440\u043e\u0435\u0442 \u0441\u0442\u0440\u0430\u043d\u0438\u0446\u0443 \u0440\u0435\u043b\u0438\u0437\u043e\u0432"
 
-    const-string v2, "\u0420\u0435\u043b\u0438\u0437\u0434\u0435\u0440 \u0431\u0435\u0442\u0456\u043d \u0430\u0448\u0430\u0434\u044b"
-
-    invoke-static {p0, v0, v1, v2}, Lcom/skyport/bundleworkshop/SfUi;->t(Lcom/skyport/bundleworkshop/MainActivity;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
-
-    move-result-object v10
-
-    new-instance v11, Lcom/skyport/bundleworkshop/SfUi$7;
-
-    invoke-direct {v11, p0}, Lcom/skyport/bundleworkshop/SfUi$7;-><init>(Lcom/skyport/bundleworkshop/MainActivity;)V
-
-    const v7, 0x7f01000b
-
-    const/4 v8, 0x1
-
-    invoke-static/range {v6 .. v11}, Lcom/skyport/bundleworkshop/SfUi;->linkRow(Lcom/skyport/bundleworkshop/MainActivity;IZLjava/lang/String;Ljava/lang/String;Landroid/view/View$OnClickListener;)Landroid/view/View;
-
-    move-result-object v0
-
-    invoke-static {p0, p1, v0}, Lcom/skyport/bundleworkshop/SfUi;->addBlock(Lcom/skyport/bundleworkshop/MainActivity;Landroid/widget/LinearLayout;Landroid/view/View;)V
-
-    nop
-
-    const-string v0, "Developers"
-
-    const-string v1, "\u0420\u0430\u0437\u0440\u0430\u0431\u043e\u0442\u0447\u0438\u043a\u0438"
-
-    const-string v2, "\u04d8\u0437\u0456\u0440\u043b\u0435\u0443\u0448\u0456\u043b\u0435\u0440"
-
-    invoke-static {p0, v0, v1, v2}, Lcom/skyport/bundleworkshop/SfUi;->t(Lcom/skyport/bundleworkshop/MainActivity;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
-
-    move-result-object v9
-
-    const-string v0, "Team and credits"
-
-    const-string v1, "\u041a\u043e\u043c\u0430\u043d\u0434\u0430 \u0438 \u0431\u043b\u0430\u0433\u043e\u0434\u0430\u0440\u043d\u043e\u0441\u0442\u0438"
-
-    const-string v2, "\u041a\u043e\u043c\u0430\u043d\u0434\u0430 \u0436\u04d9\u043d\u0435 \u0430\u043b\u0493\u044b\u0441"
+    const-string v2, "Membuka halaman rilis"
 
     invoke-static {p0, v0, v1, v2}, Lcom/skyport/bundleworkshop/SfUi;->t(Lcom/skyport/bundleworkshop/MainActivity;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 
@@ -307,9 +283,9 @@
 
     invoke-direct {v11, p0}, Lcom/skyport/bundleworkshop/SfUi$8;-><init>(Lcom/skyport/bundleworkshop/MainActivity;)V
 
-    const v7, 0x7f01000c
+    const v7, 0x7f01000b
 
-    const/4 v8, 0x0
+    const/4 v8, 0x1
 
     invoke-static/range {v6 .. v11}, Lcom/skyport/bundleworkshop/SfUi;->linkRow(Lcom/skyport/bundleworkshop/MainActivity;IZLjava/lang/String;Ljava/lang/String;Landroid/view/View$OnClickListener;)Landroid/view/View;
 
@@ -335,7 +311,7 @@
 
     const-string v1, "\u0412\u0435\u0440\u0441\u0438\u044f "
 
-    const-string v2, "\u041d\u04b1\u0441\u049b\u0430 "
+    const-string v2, "Versi "
 
     const-string v4, "Version "
 
@@ -416,7 +392,15 @@
     return-void
 .end method
 
-.method static synthetic access$300(Lcom/skyport/bundleworkshop/MainActivity;I)V
+.method static synthetic access$300()[I
+    .locals 1
+
+    sget-object v0, Lcom/skyport/bundleworkshop/SfUi;->LANG_SLOT:[I
+
+    return-object v0
+.end method
+
+.method static synthetic access$400(Lcom/skyport/bundleworkshop/MainActivity;I)V
     .locals 0
 
     invoke-static {p0, p1}, Lcom/skyport/bundleworkshop/SfUi;->applyLanguage(Lcom/skyport/bundleworkshop/MainActivity;I)V
@@ -424,7 +408,7 @@
     return-void
 .end method
 
-.method static synthetic access$400()I
+.method static synthetic access$500()I
     .locals 1
 
     sget v0, Lcom/skyport/bundleworkshop/SfUi;->page:I
@@ -432,7 +416,7 @@
     return v0
 .end method
 
-.method static synthetic access$402(I)I
+.method static synthetic access$502(I)I
     .locals 0
 
     sput p0, Lcom/skyport/bundleworkshop/SfUi;->page:I
@@ -440,7 +424,7 @@
     return p0
 .end method
 
-.method static synthetic access$500(Lcom/skyport/bundleworkshop/MainActivity;)Landroid/view/View;
+.method static synthetic access$600(Lcom/skyport/bundleworkshop/MainActivity;)Landroid/view/View;
     .locals 0
 
     invoke-static {p0}, Lcom/skyport/bundleworkshop/SfUi;->pageShell(Lcom/skyport/bundleworkshop/MainActivity;)Landroid/view/View;
@@ -833,11 +817,11 @@
 
     invoke-virtual {v2, v10}, Landroid/widget/FrameLayout;->setClickable(Z)V
 
-    new-instance v1, Lcom/skyport/bundleworkshop/SfUi$2;
+    new-instance v1, Lcom/skyport/bundleworkshop/SfUi$3;
 
     move/from16 v3, p5
 
-    invoke-direct {v1, p0, v3}, Lcom/skyport/bundleworkshop/SfUi$2;-><init>(Lcom/skyport/bundleworkshop/MainActivity;I)V
+    invoke-direct {v1, p0, v3}, Lcom/skyport/bundleworkshop/SfUi$3;-><init>(Lcom/skyport/bundleworkshop/MainActivity;I)V
 
     invoke-virtual {v2, v1}, Landroid/widget/FrameLayout;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
@@ -1147,7 +1131,7 @@
 
     move-result-object v3
 
-    const-string v5, "SF2 Bundle Workshop"
+    const-string v5, "SF2 TOOLS"
 
     const/high16 v7, 0x41700000    # 15.0f
 
@@ -1195,7 +1179,7 @@
 
     const-string v0, "\u0427\u0442\u043e \u0431\u0443\u0434\u0435\u043c \u0434\u0435\u043b\u0430\u0442\u044c?"
 
-    const-string v1, "\u041d\u0435 \u0456\u0441\u0442\u0435\u0433\u0456\u04a3\u0456\u0437 \u043a\u0435\u043b\u0435\u0434\u0456?"
+    const-string v1, "Mau melakukan apa?"
 
     const-string v5, "What do you want to do?"
 
@@ -1249,7 +1233,7 @@
 
     const-string v1, "\u041e\u0442\u043a\u0440\u044b\u0442\u044c"
 
-    const-string v5, "\u0410\u0448\u0443"
+    const-string v5, "Buka"
 
     invoke-static {p0, v0, v1, v5}, Lcom/skyport/bundleworkshop/SfUi;->t(Lcom/skyport/bundleworkshop/MainActivity;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 
@@ -1259,7 +1243,7 @@
 
     const-string v1, "\u041f\u0440\u043e\u0441\u043c\u043e\u0442\u0440 \u0438 \u043f\u0440\u0430\u0432\u043a\u0430 \u0433\u043e\u0442\u043e\u0432\u044b\u0445 \u0431\u0430\u043d\u0434\u043b\u043e\u0432"
 
-    const-string v5, "\u0411\u0430\u0440 \u0431\u0430\u043d\u0434\u043b\u0434\u0430\u0440\u0434\u044b \u049b\u0430\u0440\u0430\u0443 \u0436\u04d9\u043d\u0435 \u04e9\u04a3\u0434\u0435\u0443"
+    const-string v5, "Jelajahi dan edit bundle yang ada"
 
     invoke-static {p0, v0, v1, v5}, Lcom/skyport/bundleworkshop/SfUi;->t(Lcom/skyport/bundleworkshop/MainActivity;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 
@@ -1285,7 +1269,7 @@
 
     const-string v1, "\u0421\u043e\u0437\u0434\u0430\u0442\u044c"
 
-    const-string v5, "\u0416\u0430\u0441\u0430\u0443"
+    const-string v5, "Buat"
 
     invoke-static {p0, v0, v1, v5}, Lcom/skyport/bundleworkshop/SfUi;->t(Lcom/skyport/bundleworkshop/MainActivity;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 
@@ -1295,7 +1279,7 @@
 
     const-string v1, "\u0421\u043e\u0431\u0440\u0430\u0442\u044c \u043d\u043e\u0432\u044b\u0439 \u0431\u0430\u043d\u0434\u043b \u0438\u0437 \u0432\u0430\u0448\u0438\u0445 \u0444\u0430\u0439\u043b\u043e\u0432"
 
-    const-string v5, "\u0424\u0430\u0439\u043b\u0434\u0430\u0440\u044b\u04a3\u044b\u0437\u0434\u0430\u043d \u0436\u0430\u04a3\u0430 \u0431\u0430\u043d\u0434\u043b \u049b\u04b1\u0440\u0430\u0441\u0442\u044b\u0440\u0443"
+    const-string v5, "Buat bundle baru dari file kamu"
 
     invoke-static {p0, v0, v1, v5}, Lcom/skyport/bundleworkshop/SfUi;->t(Lcom/skyport/bundleworkshop/MainActivity;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 
@@ -1327,7 +1311,7 @@
 
     const-string v0, "\u0412\u0441\u0451 \u0440\u0430\u0431\u043e\u0442\u0430\u0435\u0442 \u043e\u0444\u043b\u0430\u0439\u043d \u043d\u0430 \u0432\u0430\u0448\u0435\u043c \u0443\u0441\u0442\u0440\u043e\u0439\u0441\u0442\u0432\u0435"
 
-    const-string v1, "\u0411\u0430\u0440\u043b\u044b\u0493\u044b \u049b\u04b1\u0440\u044b\u043b\u0493\u044b\u0434\u0430 \u043e\u0444\u043b\u0430\u0439\u043d \u0436\u04b1\u043c\u044b\u0441 \u0456\u0441\u0442\u0435\u0439\u0434\u0456"
+    const-string v1, "Semua berjalan offline di perangkatmu"
 
     const-string v4, "Everything runs offline on your device"
 
@@ -1714,7 +1698,7 @@
 
     const-string v4, "\u0413\u043b\u0430\u0432\u043d\u0430\u044f"
 
-    const-string v5, "\u0411\u0430\u0441\u0442\u044b"
+    const-string v5, "Beranda"
 
     invoke-static {p0, v2, v4, v5}, Lcom/skyport/bundleworkshop/SfUi;->t(Lcom/skyport/bundleworkshop/MainActivity;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 
@@ -1724,7 +1708,7 @@
 
     const-string v5, "\u041d\u0430\u0441\u0442\u0440\u043e\u0439\u043a\u0438"
 
-    const-string v6, "\u0411\u0430\u043f\u0442\u0430\u0443\u043b\u0430\u0440"
+    const-string v6, "Pengaturan"
 
     invoke-static {p0, v4, v5, v6}, Lcom/skyport/bundleworkshop/SfUi;->t(Lcom/skyport/bundleworkshop/MainActivity;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 
@@ -1734,7 +1718,7 @@
 
     const-string v6, "\u041e \u043f\u0440\u0438\u043b\u043e\u0436\u0435\u043d\u0438\u0438"
 
-    const-string v7, "\u049a\u043e\u043b\u0434\u0430\u043d\u0431\u0430 \u0442\u0443\u0440\u0430\u043b\u044b"
+    const-string v7, "Tentang"
 
     invoke-static {p0, v5, v6, v7}, Lcom/skyport/bundleworkshop/SfUi;->t(Lcom/skyport/bundleworkshop/MainActivity;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 
@@ -2545,9 +2529,9 @@
     :cond_2
     invoke-virtual {v5, v2}, Landroid/widget/TextView;->setClickable(Z)V
 
-    new-instance v2, Lcom/skyport/bundleworkshop/SfUi$5;
+    new-instance v2, Lcom/skyport/bundleworkshop/SfUi$6;
 
-    invoke-direct {v2, p3, v1}, Lcom/skyport/bundleworkshop/SfUi$5;-><init>(Lcom/skyport/bundleworkshop/SfUi$Pick;I)V
+    invoke-direct {v2, p3, v1}, Lcom/skyport/bundleworkshop/SfUi$6;-><init>(Lcom/skyport/bundleworkshop/SfUi$Pick;I)V
 
     invoke-virtual {v5, v2}, Landroid/widget/TextView;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
@@ -2622,7 +2606,7 @@
 
     const-string v0, "\u041d\u0430\u0441\u0442\u0440\u043e\u0439\u043a\u0438"
 
-    const-string v1, "\u0411\u0430\u043f\u0442\u0430\u0443\u043b\u0430\u0440"
+    const-string v1, "Pengaturan"
 
     const-string v2, "Settings"
 
@@ -2642,7 +2626,7 @@
 
     const-string v1, "\u041e\u0444\u043e\u0440\u043c\u043b\u0435\u043d\u0438\u0435"
 
-    const-string v2, "\u041a\u04e9\u0440\u0456\u043d\u0456\u0441"
+    const-string v2, "Tampilan"
 
     const-string v3, "Appearance"
 
@@ -2662,7 +2646,7 @@
 
     const-string v2, "\u0421\u0438\u0441\u0442\u0435\u043c\u0430"
 
-    const-string v3, "\u0416\u04af\u0439\u0435"
+    const-string v3, "Sistem"
 
     invoke-static {p0, v1, v2, v3}, Lcom/skyport/bundleworkshop/SfUi;->t(Lcom/skyport/bundleworkshop/MainActivity;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 
@@ -2672,7 +2656,7 @@
 
     const-string v3, "\u0421\u0432\u0435\u0442\u043b\u0430\u044f"
 
-    const-string v4, "\u0416\u0430\u0440\u044b\u049b"
+    const-string v4, "Terang"
 
     invoke-static {p0, v2, v3, v4}, Lcom/skyport/bundleworkshop/SfUi;->t(Lcom/skyport/bundleworkshop/MainActivity;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 
@@ -2682,7 +2666,7 @@
 
     const-string v4, "\u0422\u0451\u043c\u043d\u0430\u044f"
 
-    const-string v5, "\u049a\u0430\u0440\u0430\u04a3\u0493\u044b"
+    const-string v5, "Gelap"
 
     invoke-static {p0, v3, v4, v5}, Lcom/skyport/bundleworkshop/SfUi;->t(Lcom/skyport/bundleworkshop/MainActivity;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 
@@ -2702,13 +2686,13 @@
 
     invoke-interface {v3, v4, v2}, Landroid/content/SharedPreferences;->getInt(Ljava/lang/String;I)I
 
-    move-result v2
+    move-result v3
 
-    new-instance v3, Lcom/skyport/bundleworkshop/SfUi$3;
+    new-instance v4, Lcom/skyport/bundleworkshop/SfUi$4;
 
-    invoke-direct {v3, p0}, Lcom/skyport/bundleworkshop/SfUi$3;-><init>(Lcom/skyport/bundleworkshop/MainActivity;)V
+    invoke-direct {v4, p0}, Lcom/skyport/bundleworkshop/SfUi$4;-><init>(Lcom/skyport/bundleworkshop/MainActivity;)V
 
-    invoke-static {p0, v1, v2, v3}, Lcom/skyport/bundleworkshop/SfUi;->segmented(Lcom/skyport/bundleworkshop/MainActivity;[Ljava/lang/String;ILcom/skyport/bundleworkshop/SfUi$Pick;)Landroid/view/View;
+    invoke-static {p0, v1, v3, v4}, Lcom/skyport/bundleworkshop/SfUi;->segmented(Lcom/skyport/bundleworkshop/MainActivity;[Ljava/lang/String;ILcom/skyport/bundleworkshop/SfUi$Pick;)Landroid/view/View;
 
     move-result-object v1
 
@@ -2722,11 +2706,11 @@
 
     const-string v1, "\u042f\u0437\u044b\u043a"
 
-    const-string v2, "\u0422\u0456\u043b"
+    const-string v3, "Bahasa"
 
-    const-string v3, "Language"
+    const-string v4, "Language"
 
-    invoke-static {p0, v3, v1, v2}, Lcom/skyport/bundleworkshop/SfUi;->t(Lcom/skyport/bundleworkshop/MainActivity;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+    invoke-static {p0, v4, v1, v3}, Lcom/skyport/bundleworkshop/SfUi;->t(Lcom/skyport/bundleworkshop/MainActivity;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v1
 
@@ -2736,21 +2720,34 @@
 
     invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
-    const-string v1, "\u0420\u0443\u0441\u0441\u043a\u0438\u0439"
+    const-string v1, "Indonesia"
 
-    const-string v2, "\u049a\u0430\u0437\u0430\u049b\u0448\u0430"
+    const-string v3, "\u0420\u0443\u0441\u0441\u043a\u0438\u0439"
 
-    const-string v3, "English"
+    const-string v4, "English"
 
-    filled-new-array {v3, v1, v2}, [Ljava/lang/String;
+    filled-new-array {v4, v1, v3}, [Ljava/lang/String;
 
     move-result-object v1
 
+    sget-object v3, Lcom/skyport/bundleworkshop/SfUi;->LANG_SLOT:[I
+
+    array-length v3, v3
+
+    iget v4, p0, Lcom/skyport/bundleworkshop/MainActivity;->g:I
+
+    if-le v3, v4, :cond_0
+
     iget v2, p0, Lcom/skyport/bundleworkshop/MainActivity;->g:I
 
-    new-instance v3, Lcom/skyport/bundleworkshop/SfUi$4;
+    invoke-static {v2}, Lcom/skyport/bundleworkshop/SfUi;->slotToIndex(I)I
 
-    invoke-direct {v3, p0}, Lcom/skyport/bundleworkshop/SfUi$4;-><init>(Lcom/skyport/bundleworkshop/MainActivity;)V
+    move-result v2
+
+    :cond_0
+    new-instance v3, Lcom/skyport/bundleworkshop/SfUi$5;
+
+    invoke-direct {v3, p0}, Lcom/skyport/bundleworkshop/SfUi$5;-><init>(Lcom/skyport/bundleworkshop/MainActivity;)V
 
     invoke-static {p0, v1, v2, v3}, Lcom/skyport/bundleworkshop/SfUi;->segmented(Lcom/skyport/bundleworkshop/MainActivity;[Ljava/lang/String;ILcom/skyport/bundleworkshop/SfUi$Pick;)Landroid/view/View;
 
@@ -2763,52 +2760,74 @@
     return-void
 .end method
 
+.method private static slotToIndex(I)I
+    .locals 3
+
+    const/4 v0, 0x0
+
+    move v1, v0
+
+    :goto_0
+    sget-object v2, Lcom/skyport/bundleworkshop/SfUi;->LANG_SLOT:[I
+
+    array-length v2, v2
+
+    if-ge v1, v2, :cond_1
+
+    sget-object v2, Lcom/skyport/bundleworkshop/SfUi;->LANG_SLOT:[I
+
+    aget v2, v2, v1
+
+    if-ne v2, p0, :cond_0
+
+    return v1
+
+    :cond_0
+    add-int/lit8 v1, v1, 0x1
+
+    goto :goto_0
+
+    :cond_1
+    return v0
+.end method
+
 .method public static splash(Lcom/skyport/bundleworkshop/MainActivity;Landroid/widget/LinearLayout;)V
-    .locals 4
+    .locals 1
 
-    new-instance v0, Landroid/widget/ImageView;
+    new-instance v0, Lcom/skyport/bundleworkshop/SfUi$2;
 
-    invoke-direct {v0, p0}, Landroid/widget/ImageView;-><init>(Landroid/content/Context;)V
+    invoke-direct {v0, p0}, Lcom/skyport/bundleworkshop/SfUi$2;-><init>(Lcom/skyport/bundleworkshop/MainActivity;)V
 
-    const v1, 0x7f010003
-
-    invoke-virtual {v0, v1}, Landroid/widget/ImageView;->setImageResource(I)V
-
-    new-instance v1, Landroid/widget/LinearLayout$LayoutParams;
-
-    const/high16 v2, 0x42d00000    # 104.0f
-
-    invoke-static {p0, v2}, Lcom/skyport/bundleworkshop/SfUi;->dp(Lcom/skyport/bundleworkshop/MainActivity;F)I
-
-    move-result v3
-
-    invoke-static {p0, v2}, Lcom/skyport/bundleworkshop/SfUi;->dp(Lcom/skyport/bundleworkshop/MainActivity;F)I
-
-    move-result v2
-
-    invoke-direct {v1, v3, v2}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
-
-    const/high16 v2, 0x41a00000    # 20.0f
-
-    invoke-static {p0, v2}, Lcom/skyport/bundleworkshop/SfUi;->dp(Lcom/skyport/bundleworkshop/MainActivity;F)I
-
-    move-result p0
-
-    iput p0, v1, Landroid/widget/LinearLayout$LayoutParams;->bottomMargin:I
-
-    invoke-virtual {p1, v0, v1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+    invoke-virtual {p1, v0}, Landroid/widget/LinearLayout;->post(Ljava/lang/Runnable;)Z
 
     return-void
 .end method
 
 .method private static t(Lcom/skyport/bundleworkshop/MainActivity;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
-    .locals 0
+    .locals 2
 
-    invoke-virtual {p0, p1, p2, p3}, Lcom/skyport/bundleworkshop/MainActivity;->w0(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+    iget v0, p0, Lcom/skyport/bundleworkshop/MainActivity;->g:I
 
-    move-result-object p0
+    const/4 v1, 0x1
 
-    return-object p0
+    if-ne v0, v1, :cond_0
+
+    move-object p1, p2
+
+    goto :goto_0
+
+    :cond_0
+    iget p0, p0, Lcom/skyport/bundleworkshop/MainActivity;->g:I
+
+    const/4 p2, 0x2
+
+    if-ne p0, p2, :cond_1
+
+    move-object p1, p3
+
+    :cond_1
+    :goto_0
+    return-object p1
 .end method
 
 .method private static text(Lcom/skyport/bundleworkshop/MainActivity;Ljava/lang/String;FILandroid/graphics/Typeface;)Landroid/widget/TextView;
@@ -2938,7 +2957,7 @@
 
     const-string v1, "\u041d\u0430\u0437\u0430\u0434"
 
-    const-string v2, "\u0410\u0440\u0442\u049b\u0430"
+    const-string v2, "Kembali"
 
     const-string v3, "Back"
 
@@ -3031,7 +3050,7 @@
 
     const-string v0, "\u041e\u0442\u043a\u0440\u044b\u0442\u044c"
 
-    const-string v1, "\u0410\u0448\u0443"
+    const-string v1, "Buka"
 
     const-string v2, "Open"
 
@@ -3040,7 +3059,7 @@
     :cond_0
     const-string v0, "\u0421\u043e\u0437\u0434\u0430\u0442\u044c"
 
-    const-string v1, "\u0416\u0430\u0441\u0430\u0443"
+    const-string v1, "Buat"
 
     const-string v2, "Create"
 
