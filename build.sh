@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Usage: ./build.sh /path/to/SF2-Bundle-Workshop.apk
-# Needs: java, apktool (>= 2.9), python3, and either apksigner+zipalign (Android build-tools)
+# Needs: java, apktool (>= 2.9), python3 (patch/smali is pre-generated; run patch/make_smali.sh after editing patch/java), and either apksigner+zipalign (Android build-tools)
 # or uber-apk-signer. The original APK is NOT stored in this repository: bring your own copy.
 set -euo pipefail
 APK="${1:?give the path to your original SF2 Bundle Workshop APK}"
