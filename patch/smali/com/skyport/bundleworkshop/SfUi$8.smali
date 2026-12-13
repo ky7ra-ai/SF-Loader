@@ -8,7 +8,7 @@
 
 # annotations
 .annotation system Ldalvik/annotation/EnclosingMethod;
-    value = Lcom/skyport/bundleworkshop/SfUi;->nav(Lcom/skyport/bundleworkshop/MainActivity;)Landroid/view/View;
+    value = Lcom/skyport/bundleworkshop/SfUi;->about(Lcom/skyport/bundleworkshop/MainActivity;Landroid/widget/LinearLayout;)V
 .end annotation
 
 .annotation system Ldalvik/annotation/InnerClass;
@@ -20,11 +20,9 @@
 # instance fields
 .field final synthetic val$a:Lcom/skyport/bundleworkshop/MainActivity;
 
-.field final synthetic val$index:I
-
 
 # direct methods
-.method constructor <init>(ILcom/skyport/bundleworkshop/MainActivity;)V
+.method constructor <init>(Lcom/skyport/bundleworkshop/MainActivity;)V
     .locals 0
     .annotation system Ldalvik/annotation/Signature;
         value = {
@@ -32,9 +30,7 @@
         }
     .end annotation
 
-    iput p1, p0, Lcom/skyport/bundleworkshop/SfUi$8;->val$index:I
-
-    iput-object p2, p0, Lcom/skyport/bundleworkshop/SfUi$8;->val$a:Lcom/skyport/bundleworkshop/MainActivity;
+    iput-object p1, p0, Lcom/skyport/bundleworkshop/SfUi$8;->val$a:Lcom/skyport/bundleworkshop/MainActivity;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
@@ -44,30 +40,54 @@
 
 # virtual methods
 .method public onClick(Landroid/view/View;)V
-    .locals 1
+    .locals 4
 
-    invoke-static {}, Lcom/skyport/bundleworkshop/SfUi;->access$500()I
+    :try_start_0
+    new-instance p1, Landroid/content/Intent;
 
-    move-result p1
+    const-string v0, "android.intent.action.VIEW"
 
-    iget v0, p0, Lcom/skyport/bundleworkshop/SfUi$8;->val$index:I
+    const-string v1, "https://github.com/ky7ra-ai/SF-Loader/releases"
 
-    if-eq p1, v0, :cond_0
+    invoke-static {v1}, Landroid/net/Uri;->parse(Ljava/lang/String;)Landroid/net/Uri;
 
-    iget p1, p0, Lcom/skyport/bundleworkshop/SfUi$8;->val$index:I
+    move-result-object v1
 
-    invoke-static {p1}, Lcom/skyport/bundleworkshop/SfUi;->access$502(I)I
+    invoke-direct {p1, v0, v1}, Landroid/content/Intent;-><init>(Ljava/lang/String;Landroid/net/Uri;)V
+
+    iget-object v0, p0, Lcom/skyport/bundleworkshop/SfUi$8;->val$a:Lcom/skyport/bundleworkshop/MainActivity;
+
+    invoke-virtual {v0, p1}, Lcom/skyport/bundleworkshop/MainActivity;->startActivity(Landroid/content/Intent;)V
+    :try_end_0
+    .catch Ljava/lang/Exception; {:try_start_0 .. :try_end_0} :catch_0
+
+    goto :goto_0
+
+    :catch_0
+    move-exception p1
 
     iget-object p1, p0, Lcom/skyport/bundleworkshop/SfUi$8;->val$a:Lcom/skyport/bundleworkshop/MainActivity;
 
     iget-object v0, p0, Lcom/skyport/bundleworkshop/SfUi$8;->val$a:Lcom/skyport/bundleworkshop/MainActivity;
 
-    invoke-static {v0}, Lcom/skyport/bundleworkshop/SfUi;->access$600(Lcom/skyport/bundleworkshop/MainActivity;)Landroid/view/View;
+    const-string v1, "\u0411\u0440\u0430\u0443\u0437\u0435\u0440 \u043d\u0435 \u043d\u0430\u0439\u0434\u0435\u043d"
+
+    const-string v2, "Browser tidak ditemukan"
+
+    const-string v3, "No browser found"
+
+    invoke-static {v0, v3, v1, v2}, Lcom/skyport/bundleworkshop/SfUi;->access$000(Lcom/skyport/bundleworkshop/MainActivity;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v0
 
-    invoke-virtual {p1, v0}, Lcom/skyport/bundleworkshop/MainActivity;->setContentView(Landroid/view/View;)V
+    const/4 v1, 0x0
 
-    :cond_0
+    invoke-static {p1, v0, v1}, Landroid/widget/Toast;->makeText(Landroid/content/Context;Ljava/lang/CharSequence;I)Landroid/widget/Toast;
+
+    move-result-object p1
+
+    invoke-virtual {p1}, Landroid/widget/Toast;->show()V
+
+    :goto_0
     return-void
 .end method

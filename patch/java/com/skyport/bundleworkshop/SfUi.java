@@ -128,6 +128,7 @@ public final class SfUi {
 
     /** Replaces setContentView(page) at the end of MainActivity.f(). */
     public static void setContent(MainActivity a, View work) {
+        showBars(a);
         if (page == PAGE_WORK) {
             a.setContentView(workShell(a, work));
         } else {
@@ -182,13 +183,49 @@ public final class SfUi {
         v.setPadding(dp(a, 16), dp(a, 12), dp(a, 16), dp(a, 8));
     }
 
+    private static boolean immersive;
+
     /**
-     * Hook in onCreate. The original splash (credit text on a dark LinearLayout) is no longer shown:
-     * the view is hidden and the window background already carries the app colour, so the first
-     * frame is simply the app background until Home is built (start-up delay patched to 0).
+     * Hook in onCreate. The original credit-text splash is hidden and replaced, one message later,
+     * by SfSplash. The splash is full screen (status + navigation bars hidden, drawn under the
+     * camera cut-out); showBars() brings the bars back when Home is built.
      */
-    public static void splash(MainActivity a, LinearLayout l) {
+    public static void splash(final MainActivity a, LinearLayout l) {
         l.setVisibility(View.INVISIBLE);
+        hideBars(a);
+        l.post(new Runnable() {
+            @Override
+            public void run() {
+                if (!a.isFinishing() && !a.isDestroyed() && immersive) {
+                    a.setContentView(new SfSplash(a));
+                }
+            }
+        });
+    }
+
+    private static void hideBars(MainActivity a) {
+        immersive = true;
+        android.view.Window win = a.getWindow();
+        android.view.WindowManager.LayoutParams lp = win.getAttributes();
+        lp.layoutInDisplayCutoutMode = android.view.WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_SHORT_EDGES;
+        win.setAttributes(lp);
+        win.getDecorView().setSystemUiVisibility(View.SYSTEM_UI_FLAG_FULLSCREEN
+                | View.SYSTEM_UI_FLAG_HIDE_NAVIGATION | View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY
+                | View.SYSTEM_UI_FLAG_LAYOUT_STABLE | View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN
+                | View.SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION);
+    }
+
+    /** Leaves the full-screen splash: bars and normal cut-out handling come back for the app. */
+    private static void showBars(MainActivity a) {
+        if (!immersive) {
+            return;
+        }
+        immersive = false;
+        android.view.Window win = a.getWindow();
+        android.view.WindowManager.LayoutParams lp = win.getAttributes();
+        lp.layoutInDisplayCutoutMode = android.view.WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_DEFAULT;
+        win.setAttributes(lp);
+        chrome(a);
     }
 
     public static void progress(MainActivity a, ProgressBar p) {

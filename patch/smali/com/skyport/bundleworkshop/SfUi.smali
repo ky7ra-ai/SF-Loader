@@ -54,6 +54,8 @@
 
 .field static final UPDATE_URL:Ljava/lang/String; = "https://github.com/ky7ra-ai/SF-Loader/releases"
 
+.field private static immersive:Z
+
 .field private static page:I
 
 
@@ -241,9 +243,9 @@
 
     move-result-object v10
 
-    new-instance v11, Lcom/skyport/bundleworkshop/SfUi$6;
+    new-instance v11, Lcom/skyport/bundleworkshop/SfUi$7;
 
-    invoke-direct {v11, p0}, Lcom/skyport/bundleworkshop/SfUi$6;-><init>(Lcom/skyport/bundleworkshop/MainActivity;)V
+    invoke-direct {v11, p0}, Lcom/skyport/bundleworkshop/SfUi$7;-><init>(Lcom/skyport/bundleworkshop/MainActivity;)V
 
     const v7, 0x7f01000a
 
@@ -279,9 +281,9 @@
 
     move-result-object v10
 
-    new-instance v11, Lcom/skyport/bundleworkshop/SfUi$7;
+    new-instance v11, Lcom/skyport/bundleworkshop/SfUi$8;
 
-    invoke-direct {v11, p0}, Lcom/skyport/bundleworkshop/SfUi$7;-><init>(Lcom/skyport/bundleworkshop/MainActivity;)V
+    invoke-direct {v11, p0}, Lcom/skyport/bundleworkshop/SfUi$8;-><init>(Lcom/skyport/bundleworkshop/MainActivity;)V
 
     const v7, 0x7f01000b
 
@@ -376,7 +378,15 @@
     return-object p0
 .end method
 
-.method static synthetic access$100(Lcom/skyport/bundleworkshop/MainActivity;I)V
+.method static synthetic access$100()Z
+    .locals 1
+
+    sget-boolean v0, Lcom/skyport/bundleworkshop/SfUi;->immersive:Z
+
+    return v0
+.end method
+
+.method static synthetic access$200(Lcom/skyport/bundleworkshop/MainActivity;I)V
     .locals 0
 
     invoke-static {p0, p1}, Lcom/skyport/bundleworkshop/SfUi;->openWork(Lcom/skyport/bundleworkshop/MainActivity;I)V
@@ -384,7 +394,7 @@
     return-void
 .end method
 
-.method static synthetic access$200(Lcom/skyport/bundleworkshop/MainActivity;I)V
+.method static synthetic access$300(Lcom/skyport/bundleworkshop/MainActivity;I)V
     .locals 0
 
     invoke-static {p0, p1}, Lcom/skyport/bundleworkshop/SfUi;->applyTheme(Lcom/skyport/bundleworkshop/MainActivity;I)V
@@ -392,7 +402,7 @@
     return-void
 .end method
 
-.method static synthetic access$300()[I
+.method static synthetic access$400()[I
     .locals 1
 
     sget-object v0, Lcom/skyport/bundleworkshop/SfUi;->LANG_SLOT:[I
@@ -400,7 +410,7 @@
     return-object v0
 .end method
 
-.method static synthetic access$400(Lcom/skyport/bundleworkshop/MainActivity;I)V
+.method static synthetic access$500(Lcom/skyport/bundleworkshop/MainActivity;I)V
     .locals 0
 
     invoke-static {p0, p1}, Lcom/skyport/bundleworkshop/SfUi;->applyLanguage(Lcom/skyport/bundleworkshop/MainActivity;I)V
@@ -408,7 +418,7 @@
     return-void
 .end method
 
-.method static synthetic access$500()I
+.method static synthetic access$600()I
     .locals 1
 
     sget v0, Lcom/skyport/bundleworkshop/SfUi;->page:I
@@ -416,7 +426,7 @@
     return v0
 .end method
 
-.method static synthetic access$502(I)I
+.method static synthetic access$602(I)I
     .locals 0
 
     sput p0, Lcom/skyport/bundleworkshop/SfUi;->page:I
@@ -424,7 +434,7 @@
     return p0
 .end method
 
-.method static synthetic access$600(Lcom/skyport/bundleworkshop/MainActivity;)Landroid/view/View;
+.method static synthetic access$700(Lcom/skyport/bundleworkshop/MainActivity;)Landroid/view/View;
     .locals 0
 
     invoke-static {p0}, Lcom/skyport/bundleworkshop/SfUi;->pageShell(Lcom/skyport/bundleworkshop/MainActivity;)Landroid/view/View;
@@ -817,11 +827,11 @@
 
     invoke-virtual {v2, v10}, Landroid/widget/FrameLayout;->setClickable(Z)V
 
-    new-instance v1, Lcom/skyport/bundleworkshop/SfUi$2;
+    new-instance v1, Lcom/skyport/bundleworkshop/SfUi$3;
 
     move/from16 v3, p5
 
-    invoke-direct {v1, p0, v3}, Lcom/skyport/bundleworkshop/SfUi$2;-><init>(Lcom/skyport/bundleworkshop/MainActivity;I)V
+    invoke-direct {v1, p0, v3}, Lcom/skyport/bundleworkshop/SfUi$3;-><init>(Lcom/skyport/bundleworkshop/MainActivity;I)V
 
     invoke-virtual {v2, v1}, Landroid/widget/FrameLayout;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
@@ -1048,6 +1058,36 @@
     invoke-virtual {v0, v1, p0}, Landroid/graphics/drawable/GradientDrawable;->setStroke(II)V
 
     return-object v0
+.end method
+
+.method private static hideBars(Lcom/skyport/bundleworkshop/MainActivity;)V
+    .locals 2
+
+    const/4 v0, 0x1
+
+    sput-boolean v0, Lcom/skyport/bundleworkshop/SfUi;->immersive:Z
+
+    invoke-virtual {p0}, Lcom/skyport/bundleworkshop/MainActivity;->getWindow()Landroid/view/Window;
+
+    move-result-object p0
+
+    invoke-virtual {p0}, Landroid/view/Window;->getAttributes()Landroid/view/WindowManager$LayoutParams;
+
+    move-result-object v1
+
+    iput v0, v1, Landroid/view/WindowManager$LayoutParams;->layoutInDisplayCutoutMode:I
+
+    invoke-virtual {p0, v1}, Landroid/view/Window;->setAttributes(Landroid/view/WindowManager$LayoutParams;)V
+
+    invoke-virtual {p0}, Landroid/view/Window;->getDecorView()Landroid/view/View;
+
+    move-result-object p0
+
+    const/16 v0, 0x1706
+
+    invoke-virtual {p0, v0}, Landroid/view/View;->setSystemUiVisibility(I)V
+
+    return-void
 .end method
 
 .method private static home(Lcom/skyport/bundleworkshop/MainActivity;Landroid/widget/LinearLayout;)V
@@ -1915,9 +1955,9 @@
 
     invoke-virtual {v8, v7}, Landroid/widget/LinearLayout;->setClickable(Z)V
 
-    new-instance v7, Lcom/skyport/bundleworkshop/SfUi$8;
+    new-instance v7, Lcom/skyport/bundleworkshop/SfUi$9;
 
-    invoke-direct {v7, v5, p0}, Lcom/skyport/bundleworkshop/SfUi$8;-><init>(ILcom/skyport/bundleworkshop/MainActivity;)V
+    invoke-direct {v7, v5, p0}, Lcom/skyport/bundleworkshop/SfUi$9;-><init>(ILcom/skyport/bundleworkshop/MainActivity;)V
 
     invoke-virtual {v8, v7}, Landroid/widget/LinearLayout;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
@@ -2311,9 +2351,9 @@
 .method private static press(Landroid/view/View;)V
     .locals 1
 
-    new-instance v0, Lcom/skyport/bundleworkshop/SfUi$9;
+    new-instance v0, Lcom/skyport/bundleworkshop/SfUi$10;
 
-    invoke-direct {v0}, Lcom/skyport/bundleworkshop/SfUi$9;-><init>()V
+    invoke-direct {v0}, Lcom/skyport/bundleworkshop/SfUi$10;-><init>()V
 
     invoke-virtual {p0, v0}, Landroid/view/View;->setOnTouchListener(Landroid/view/View$OnTouchListener;)V
 
@@ -2541,9 +2581,9 @@
     :cond_2
     invoke-virtual {v5, v2}, Landroid/widget/TextView;->setClickable(Z)V
 
-    new-instance v2, Lcom/skyport/bundleworkshop/SfUi$5;
+    new-instance v2, Lcom/skyport/bundleworkshop/SfUi$6;
 
-    invoke-direct {v2, p3, v1}, Lcom/skyport/bundleworkshop/SfUi$5;-><init>(Lcom/skyport/bundleworkshop/SfUi$Pick;I)V
+    invoke-direct {v2, p3, v1}, Lcom/skyport/bundleworkshop/SfUi$6;-><init>(Lcom/skyport/bundleworkshop/SfUi$Pick;I)V
 
     invoke-virtual {v5, v2}, Landroid/widget/TextView;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
@@ -2587,6 +2627,8 @@
 
 .method public static setContent(Lcom/skyport/bundleworkshop/MainActivity;Landroid/view/View;)V
     .locals 2
+
+    invoke-static {p0}, Lcom/skyport/bundleworkshop/SfUi;->showBars(Lcom/skyport/bundleworkshop/MainActivity;)V
 
     sget v0, Lcom/skyport/bundleworkshop/SfUi;->page:I
 
@@ -2700,9 +2742,9 @@
 
     move-result v3
 
-    new-instance v4, Lcom/skyport/bundleworkshop/SfUi$3;
+    new-instance v4, Lcom/skyport/bundleworkshop/SfUi$4;
 
-    invoke-direct {v4, p0}, Lcom/skyport/bundleworkshop/SfUi$3;-><init>(Lcom/skyport/bundleworkshop/MainActivity;)V
+    invoke-direct {v4, p0}, Lcom/skyport/bundleworkshop/SfUi$4;-><init>(Lcom/skyport/bundleworkshop/MainActivity;)V
 
     invoke-static {p0, v1, v3, v4}, Lcom/skyport/bundleworkshop/SfUi;->segmented(Lcom/skyport/bundleworkshop/MainActivity;[Ljava/lang/String;ILcom/skyport/bundleworkshop/SfUi$Pick;)Landroid/view/View;
 
@@ -2757,9 +2799,9 @@
     move-result v2
 
     :cond_0
-    new-instance v3, Lcom/skyport/bundleworkshop/SfUi$4;
+    new-instance v3, Lcom/skyport/bundleworkshop/SfUi$5;
 
-    invoke-direct {v3, p0}, Lcom/skyport/bundleworkshop/SfUi$4;-><init>(Lcom/skyport/bundleworkshop/MainActivity;)V
+    invoke-direct {v3, p0}, Lcom/skyport/bundleworkshop/SfUi$5;-><init>(Lcom/skyport/bundleworkshop/MainActivity;)V
 
     invoke-static {p0, v1, v2, v3}, Lcom/skyport/bundleworkshop/SfUi;->segmented(Lcom/skyport/bundleworkshop/MainActivity;[Ljava/lang/String;ILcom/skyport/bundleworkshop/SfUi$Pick;)Landroid/view/View;
 
@@ -2768,6 +2810,37 @@
     invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
     invoke-static {p0, p1, v0}, Lcom/skyport/bundleworkshop/SfUi;->addBlock(Lcom/skyport/bundleworkshop/MainActivity;Landroid/widget/LinearLayout;Landroid/view/View;)V
+
+    return-void
+.end method
+
+.method private static showBars(Lcom/skyport/bundleworkshop/MainActivity;)V
+    .locals 3
+
+    sget-boolean v0, Lcom/skyport/bundleworkshop/SfUi;->immersive:Z
+
+    if-nez v0, :cond_0
+
+    return-void
+
+    :cond_0
+    const/4 v0, 0x0
+
+    sput-boolean v0, Lcom/skyport/bundleworkshop/SfUi;->immersive:Z
+
+    invoke-virtual {p0}, Lcom/skyport/bundleworkshop/MainActivity;->getWindow()Landroid/view/Window;
+
+    move-result-object v1
+
+    invoke-virtual {v1}, Landroid/view/Window;->getAttributes()Landroid/view/WindowManager$LayoutParams;
+
+    move-result-object v2
+
+    iput v0, v2, Landroid/view/WindowManager$LayoutParams;->layoutInDisplayCutoutMode:I
+
+    invoke-virtual {v1, v2}, Landroid/view/Window;->setAttributes(Landroid/view/WindowManager$LayoutParams;)V
+
+    invoke-static {p0}, Lcom/skyport/bundleworkshop/SfUi;->chrome(Lcom/skyport/bundleworkshop/MainActivity;)V
 
     return-void
 .end method
@@ -2804,11 +2877,19 @@
 .end method
 
 .method public static splash(Lcom/skyport/bundleworkshop/MainActivity;Landroid/widget/LinearLayout;)V
-    .locals 0
+    .locals 1
 
-    const/4 p0, 0x4
+    const/4 v0, 0x4
 
-    invoke-virtual {p1, p0}, Landroid/widget/LinearLayout;->setVisibility(I)V
+    invoke-virtual {p1, v0}, Landroid/widget/LinearLayout;->setVisibility(I)V
+
+    invoke-static {p0}, Lcom/skyport/bundleworkshop/SfUi;->hideBars(Lcom/skyport/bundleworkshop/MainActivity;)V
+
+    new-instance v0, Lcom/skyport/bundleworkshop/SfUi$2;
+
+    invoke-direct {v0, p0}, Lcom/skyport/bundleworkshop/SfUi$2;-><init>(Lcom/skyport/bundleworkshop/MainActivity;)V
+
+    invoke-virtual {p1, v0}, Landroid/widget/LinearLayout;->post(Ljava/lang/Runnable;)Z
 
     return-void
 .end method
