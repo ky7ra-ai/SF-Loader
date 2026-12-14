@@ -138,6 +138,9 @@ public final class SfUi {
 
     /** Back key: work screen -> Home, Settings/About -> Home; Home keeps the original behaviour. */
     public static boolean onBack(MainActivity a) {
+        if (immersive) {
+            return true; // back during the splash does nothing
+        }
         if (page == PAGE_WORK) {
             if (a.k) {
                 return false;
@@ -151,7 +154,88 @@ public final class SfUi {
             a.setContentView(pageShell(a));
             return true;
         }
+        if (!a.k) {
+            confirmExit(a);
+            return true;
+        }
         return false;
+    }
+
+    // ---------------------------------------------------------- exit confirmation
+
+    private static android.app.Dialog exitDialog;
+
+    private static void confirmExit(final MainActivity a) {
+        if (exitDialog != null && exitDialog.isShowing()) {
+            return;
+        }
+        final android.app.Dialog d = new android.app.Dialog(a);
+        d.requestWindowFeature(android.view.Window.FEATURE_NO_TITLE);
+
+        LinearLayout card = new LinearLayout(a);
+        card.setOrientation(LinearLayout.VERTICAL);
+        card.setPadding(dp(a, 24), dp(a, 24), dp(a, 24), dp(a, 20));
+        GradientDrawable bg = new GradientDrawable();
+        bg.setColor(a.v0);
+        bg.setCornerRadius(dp(a, 28));
+        bg.setStroke(dp(a, 1), a.x0);
+        card.setBackground(bg);
+
+        card.addView(text(a, t(a, "Exit app?", "Выйти из приложения?", "Keluar dari aplikasi?"),
+                20, a.y0, Typeface.create("sans-serif-medium", Typeface.NORMAL)));
+        TextView msg = text(a, t(a, "Do you want to close SF2 TOOLS?",
+                "Закрыть SF2 TOOLS?", "Tutup SF2 TOOLS sekarang?"), 14, a.z0, Typeface.DEFAULT);
+        LinearLayout.LayoutParams ml = new LinearLayout.LayoutParams(-1, -2);
+        ml.topMargin = dp(a, 8);
+        card.addView(msg, ml);
+
+        LinearLayout row = new LinearLayout(a);
+        row.setOrientation(LinearLayout.HORIZONTAL);
+        LinearLayout.LayoutParams rl = new LinearLayout.LayoutParams(-1, -2);
+        rl.topMargin = dp(a, 22);
+        card.addView(row, rl);
+
+        TextView no = dialogButton(a, t(a, "Cancel", "Отмена", "Batal"), a.w0, a.y0);
+        no.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                d.dismiss();
+            }
+        });
+        TextView yes = dialogButton(a, t(a, "Exit", "Выйти", "Keluar"), LIME, INK);
+        yes.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                d.dismiss();
+                a.finish();
+            }
+        });
+        LinearLayout.LayoutParams l1 = new LinearLayout.LayoutParams(0, dp(a, 48), 1f);
+        l1.rightMargin = dp(a, 6);
+        LinearLayout.LayoutParams l2 = new LinearLayout.LayoutParams(0, dp(a, 48), 1f);
+        l2.leftMargin = dp(a, 6);
+        row.addView(no, l1);
+        row.addView(yes, l2);
+
+        d.setContentView(card);
+        android.view.Window win = d.getWindow();
+        win.setBackgroundDrawable(new android.graphics.drawable.ColorDrawable(0));
+        win.setDimAmount(0.6f);
+        int width = Math.min(a.getResources().getDisplayMetrics().widthPixels - dp(a, 48), dp(a, 360));
+        win.setLayout(width, android.view.WindowManager.LayoutParams.WRAP_CONTENT);
+        exitDialog = d;
+        d.show();
+    }
+
+    private static TextView dialogButton(MainActivity a, String label, int fill, int fg) {
+        TextView b = text(a, label, 15, fg, Typeface.create("sans-serif-medium", Typeface.NORMAL));
+        b.setGravity(Gravity.CENTER);
+        GradientDrawable g = new GradientDrawable();
+        g.setColor(fill);
+        g.setCornerRadius(dp(a, 24));
+        b.setBackground(g);
+        press(b);
+        return b;
     }
 
     /** Title of the work screen (the Open / Create mode). */

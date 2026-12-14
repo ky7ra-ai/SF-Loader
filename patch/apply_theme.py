@@ -138,7 +138,7 @@ if n_cb != 3:
     sys.exit(f"[abort] expected 3 CheckBox sites, found {n_cb}")
 
 # 6) splash: SfUi.splash hides the credit-text view and shows the full-screen SfSplash; the original 2 s timer
-#    then builds Home (SfUi.setContent -> showBars) and the 'free application' notice that follows is kept
+#    (lengthened to 2.4 s for the new animation) then builds Home (SfUi.setContent -> showBars) and the 'free application' notice that follows is kept
 src = sub_once(
     src, "    const v1, -0xefece7\n\n    invoke-virtual {p1, v1}, Landroid/view/View;->setBackgroundColor(I)V\n",
     f"    const v1, {c(SPLASH_BG)}\n\n    invoke-virtual {{p1, v1}}, Landroid/view/View;->setBackgroundColor(I)V\n\n"
@@ -150,6 +150,8 @@ src = patch_in_method(
     f"    iget-boolean v0, p0, {PKG}->k:Z\n",
     f"    invoke-static {{p0}}, {UI}->onBack({PKG})Z\n\n    move-result v0\n\n    if-eqz v0, :sf_back\n\n    return-void\n\n"
     f"    :sf_back\n    iget-boolean v0, p0, {PKG}->k:Z\n", "back key")
+
+src = sub_once(src, "    const-wide/16 v1, 0x7d0\n", "    const-wide/16 v1, 0x960\n", "splash length 2.4 s")
 
 # 8) languages: slot 0 = English, 1 = Russian, 2 = Indonesian (was Kazakh)
 src = patch_in_method(

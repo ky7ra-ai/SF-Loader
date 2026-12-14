@@ -57,7 +57,7 @@
 
     move-result p1
 
-    const/high16 v1, 0x44fa0000    # 2000.0f
+    const/high16 v1, 0x45160000    # 2400.0f
 
     mul-float/2addr p1, v1
 

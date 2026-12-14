@@ -3,12 +3,12 @@
 .source "SfUi.java"
 
 # interfaces
-.implements Landroid/view/View$OnClickListener;
+.implements Lcom/skyport/bundleworkshop/SfUi$Pick;
 
 
 # annotations
 .annotation system Ldalvik/annotation/EnclosingMethod;
-    value = Lcom/skyport/bundleworkshop/SfUi;->about(Lcom/skyport/bundleworkshop/MainActivity;Landroid/widget/LinearLayout;)V
+    value = Lcom/skyport/bundleworkshop/SfUi;->settings(Lcom/skyport/bundleworkshop/MainActivity;Landroid/widget/LinearLayout;)V
 .end annotation
 
 .annotation system Ldalvik/annotation/InnerClass;
@@ -39,14 +39,18 @@
 
 
 # virtual methods
-.method public onClick(Landroid/view/View;)V
-    .locals 1
+.method public pick(I)V
+    .locals 2
 
-    iget-object p1, p0, Lcom/skyport/bundleworkshop/SfUi$7;->val$a:Lcom/skyport/bundleworkshop/MainActivity;
+    iget-object v0, p0, Lcom/skyport/bundleworkshop/SfUi$7;->val$a:Lcom/skyport/bundleworkshop/MainActivity;
 
-    const/4 v0, -0x1
+    invoke-static {}, Lcom/skyport/bundleworkshop/SfUi;->access$400()[I
 
-    invoke-virtual {p1, v0}, Lcom/skyport/bundleworkshop/MainActivity;->q0(I)V
+    move-result-object v1
+
+    aget p1, v1, p1
+
+    invoke-static {v0, p1}, Lcom/skyport/bundleworkshop/SfUi;->access$500(Lcom/skyport/bundleworkshop/MainActivity;I)V
 
     return-void
 .end method

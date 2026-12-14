@@ -5,47 +5,57 @@ import android.graphics.Canvas;
 import android.graphics.Paint;
 import android.graphics.Path;
 import android.graphics.RectF;
+import android.graphics.Typeface;
 import android.view.View;
+import android.view.animation.AccelerateDecelerateInterpolator;
 import android.view.animation.AccelerateInterpolator;
 import android.view.animation.DecelerateInterpolator;
 import android.view.animation.OvershootInterpolator;
 
 /**
- * Full-screen splash, same idea as the reference clip (a mono logo whose pieces fly in, lock together
- * and settle) drawn with the SF2 TOOLS logo: a dot pops in and ripples, the two halves of the ring fly
- * in along the slash direction while turning, snap together, slice once, then the logo fades out over
- * the real Home background so MainActivity's own timer can swap Home in without a visible jump.
+ * Full-screen splash after the "Bolt" reference clip, drawn with the SF2 TOOLS logo:
+ *  1. the small logo pulses on the app background (dark or light, like Home),
+ *  2. it turns into a lime slab that grows and sweeps over the whole screen,
+ *  3. on the lime the logo and the SF2 TOOLS wordmark pop in (one white flash, then ink),
+ *  4. a slanted sweep in the Home background colour wipes the lime away, leaving the exact
+ *     Home background so MainActivity's timer can swap Home in without a jump.
  */
 final class SfSplash extends View {
-    static final int TOTAL_MS = 2000;
+    static final int TOTAL_MS = 2400;
 
-    // logo geometry, in the same 108 x 108 units as patch/tools/make_logo.py
+    // logo geometry, same 108-unit space as patch/tools/make_logo.py
     private static final float R = 32f, IR = 18f, DOT = 3.6f, GAP = 2.4f, SLIDE = 4.6f;
     private static final float ANG = (float) Math.toRadians(-38);
     private static final float UX = (float) Math.cos(ANG), UY = (float) Math.sin(ANG);
     private static final float NX = -UY, NY = UX;
+    private static final float TILT = -12f;          // slant of the sweeping slabs, degrees
+    private static final String WORD = "SF2 TOOLS";
 
+    private final boolean dark;
     private final Paint ring = new Paint(Paint.ANTI_ALIAS_FLAG);
     private final Paint dot = new Paint(Paint.ANTI_ALIAS_FLAG);
-    private final Paint ripple = new Paint(Paint.ANTI_ALIAS_FLAG);
+    private final Paint lime = new Paint(Paint.ANTI_ALIAS_FLAG);
+    private final Paint word = new Paint(Paint.ANTI_ALIAS_FLAG);
     private final Path half = new Path();
     private final RectF outer = new RectF(54 - R, 54 - R, 54 + R, 54 + R);
     private final RectF inner = new RectF(54 - IR, 54 - IR, 54 + IR, 54 + IR);
+    private final RectF slab = new RectF();
     private final SfBg bg;
     private final ValueAnimator anim = ValueAnimator.ofFloat(0f, 1f);
-    private final OvershootInterpolator overshoot = new OvershootInterpolator(1.15f);
-    private final DecelerateInterpolator decel = new DecelerateInterpolator(1.6f);
-    private final AccelerateInterpolator accel = new AccelerateInterpolator(1.4f);
+    private final OvershootInterpolator overshoot = new OvershootInterpolator(1.4f);
+    private final DecelerateInterpolator decel = new DecelerateInterpolator(1.8f);
+    private final AccelerateInterpolator accel = new AccelerateInterpolator(1.6f);
+    private final AccelerateDecelerateInterpolator inOut = new AccelerateDecelerateInterpolator();
     private float t; // milliseconds
 
     SfSplash(MainActivity a) {
         super(a);
-        boolean dark = a.t0;
+        dark = a.t0;
         bg = new SfBg(dark);
-        ring.setColor(dark ? SfUi.LIME : 0xFF0A0A0A);
-        dot.setColor(dark ? 0xFFF2F2F2 : 0xFF7E9400);
-        ripple.setColor(dark ? SfUi.LIME : 0xFF7E9400);
-        ripple.setStyle(Paint.Style.STROKE);
+        lime.setColor(SfUi.LIME);
+        word.setTypeface(Typeface.create("sans-serif-black", Typeface.NORMAL));
+        word.setLetterSpacing(0.02f);
+        word.setTextAlign(Paint.Align.CENTER);
         anim.setDuration(TOTAL_MS);
         anim.setInterpolator(null);
         anim.addUpdateListener(new ValueAnimator.AnimatorUpdateListener() {
@@ -80,69 +90,104 @@ final class SfSplash extends View {
         return Math.max(0f, Math.min(1f, (v - a) / (b - a)));
     }
 
-    @Override
-    protected void onDraw(Canvas c) {
-        bg.draw(c);
-        int w = getWidth();
-        int h = getHeight();
-        float k = Math.min(w, h) * 0.70f / 108f;   // logo units -> px
-        float cx = w / 2f;
-        float cy = h / 2f - h * 0.02f;
-
-        // exit: logo grows a little and fades
-        float ex = seg(t, 1620f, 1960f);
-        float exitAlpha = 1f - accel.getInterpolation(ex);
-        float exitScale = 1f + 0.18f * accel.getInterpolation(ex);
-        // slice flourish: both halves slide further along the cut once, then settle
-        float sl = seg(t, 980f, 1300f);
-        float slice = 1f + 1.25f * (float) Math.sin(Math.PI * sl);
-        float pulse = 1f + 0.05f * (float) Math.sin(Math.PI * sl);
-
+    /** The assembled logo, centred on (cx, cy); k = px per logo unit. */
+    private void logo(Canvas c, float cx, float cy, float k, int ringColor, int dotColor, int alpha, float slice) {
+        if (alpha <= 0 || k <= 0f) {
+            return;
+        }
+        ring.setColor(ringColor);
+        ring.setAlpha(alpha);
+        dot.setColor(dotColor);
+        dot.setAlpha(alpha);
         c.save();
         c.translate(cx, cy);
-        c.scale(k * exitScale * pulse, k * exitScale * pulse);
+        c.scale(k, k);
         c.translate(-54f, -54f);
-
-        // centre dot: pops in
-        float dIn = overshoot.getInterpolation(seg(t, 0f, 330f));
-        dot.setAlpha(Math.round(255 * exitAlpha));
-        c.drawCircle(54f, 54f, DOT * dIn, dot);
-
-        // ripple from the dot
-        float rp = seg(t, 120f, 760f);
-        if (rp > 0f && rp < 1f) {
-            float e = decel.getInterpolation(rp);
-            ripple.setStrokeWidth(1.1f);
-            ripple.setAlpha(Math.round(150 * (1f - rp) * exitAlpha));
-            c.drawCircle(54f, 54f, DOT * 1.6f + (R * 1.35f - DOT * 1.6f) * e, ripple);
-        }
-
-        // the two ring halves
-        float far = (Math.max(w, h) / k) * 0.62f;
+        c.drawCircle(54f, 54f, DOT, dot);
         for (int s = 1; s >= -1; s -= 2) {
-            float q = seg(t, 230f + (s == 1 ? 0f : 70f), 1010f + (s == 1 ? 0f : 70f));
-            float e = overshoot.getInterpolation(q);
-            float dx = s * (GAP * NX + SLIDE * slice * UX);
-            float dy = s * (GAP * NY + SLIDE * slice * UY);
-            float fx = -s * UX * far * (1f - e);    // start far away along the cut, opposite sides
-            float fy = -s * UY * far * (1f - e);
-            float rot = s * 140f * (1f - e);
-            ring.setAlpha(Math.round(255 * Math.min(1f, q * 3.2f) * exitAlpha));
-            if (ring.getAlpha() == 0) {
-                continue;
-            }
             float aFrom = (float) Math.toDegrees(ANG) + (s == 1 ? 180f : 0f);
             half.reset();
             half.arcTo(outer, aFrom, 180f, true);
             half.arcTo(inner, aFrom + 180f, -180f, false);
             half.close();
             c.save();
-            c.translate(54f + fx, 54f + fy);
-            c.rotate(rot);
-            c.translate(-54f + dx, -54f + dy);
+            c.translate(s * (GAP * NX + SLIDE * slice * UX), s * (GAP * NY + SLIDE * slice * UY));
             c.drawPath(half, ring);
             c.restore();
         }
         c.restore();
+    }
+
+    @Override
+    protected void onDraw(Canvas c) {
+        int w = getWidth();
+        int h = getHeight();
+        float m = Math.min(w, h);
+        float diag = (float) Math.hypot(w, h);
+        float cx = w / 2f;
+        float cy = h / 2f;
+
+        bg.draw(c);
+
+        // ---- 1. pulsing logo on the app background (0 - 900 ms)
+        int accentRing = dark ? SfUi.LIME : 0xFF0A0A0A;
+        int accentDot = dark ? 0xFFF2F2F2 : 0xFF7E9400;
+        float pop = overshoot.getInterpolation(seg(t, 0f, 320f));
+        float beat = 1f + 0.16f * (float) Math.sin(2 * Math.PI * seg(t, 320f, 900f));
+        float slice = 1f + 1.0f * (float) Math.sin(Math.PI * seg(t, 380f, 760f));
+        float k0 = m * 0.30f / 108f;
+        float shrink = 1f - 0.65f * accel.getInterpolation(seg(t, 900f, 1080f));
+        float logoA = 1f - seg(t, 960f, 1080f);
+        logo(c, cx, cy, k0 * pop * beat * shrink, accentRing, accentDot, Math.round(255 * logoA), slice);
+
+        // ---- 2. lime slab grows from the logo and sweeps the screen (1000 - 1480 ms)
+        float g = seg(t, 1000f, 1480f);
+        if (g > 0f && t < TOTAL_MS) {
+            float e = inOut.getInterpolation(g);
+            float size = m * 0.10f + (diag * 1.4f - m * 0.10f) * e * e;
+            float sw = size * 1.7f;
+            float sh = size * (0.55f + 0.45f * e);
+            slab.set(cx - sw / 2f, cy - sh / 2f, cx + sw / 2f, cy + sh / 2f);
+            c.save();
+            c.rotate(TILT, cx, cy);
+            float rad = Math.min(sh / 2f, m * 0.05f + (1f - e) * m * 0.05f);
+            c.drawRoundRect(slab, rad, rad, lime);
+            c.restore();
+        }
+
+        // ---- 3. lime scene: logo + wordmark pop in (1480 - 2150 ms)
+        if (t >= 1470f) {
+            float lp = overshoot.getInterpolation(seg(t, 1470f, 1800f));
+            float wp = overshoot.getInterpolation(seg(t, 1530f, 1890f));
+            float fs = Math.min(m * 0.14f, w * 0.14f);
+            word.setTextSize(fs * (0.8f + 0.2f * wp));
+            // fit the wordmark into 78% of the width
+            float ww = word.measureText(WORD);
+            if (ww > w * 0.78f) {
+                word.setTextSize(word.getTextSize() * (w * 0.78f) / ww);
+            }
+            boolean flash = t < 1620f;                      // one white frame, like the reference
+            word.setColor(flash ? 0xFFFFFFFF : 0xFF0A0A0A);
+            word.setAlpha(Math.round(255 * Math.min(1f, wp * 2f)));
+            float groupH = m * 0.30f + fs * 1.25f;
+            float top = cy - groupH / 2f;
+            float lk = m * 0.30f / 108f * lp;
+            logo(c, cx, top + m * 0.15f, lk, 0xFF0A0A0A, 0xFF0A0A0A,
+                    Math.round(255 * Math.min(1f, lp * 2f)), 1f);
+            c.drawText(WORD, cx, top + m * 0.30f + fs * 1.0f, word);
+        }
+
+        // ---- 4. slanted wipe in the Home colour clears the lime (2080 - 2400 ms)
+        float o = seg(t, 2080f, 2400f);
+        if (o > 0f) {
+            float e = decel.getInterpolation(o);
+            float edge = cx + (e * 2f - 1f) * diag * 0.62f;
+            c.save();
+            c.rotate(TILT, cx, cy);
+            c.clipRect(cx - diag, cy - diag, edge, cy + diag);
+            c.rotate(-TILT, cx, cy);
+            bg.draw(c);           // the real Home background (with its glows) is what the sweep uncovers
+            c.restore();
+        }
     }
 }

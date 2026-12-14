@@ -3,12 +3,12 @@
 .source "SfUi.java"
 
 # interfaces
-.implements Lcom/skyport/bundleworkshop/SfUi$Pick;
+.implements Landroid/view/View$OnClickListener;
 
 
 # annotations
 .annotation system Ldalvik/annotation/EnclosingMethod;
-    value = Lcom/skyport/bundleworkshop/SfUi;->settings(Lcom/skyport/bundleworkshop/MainActivity;Landroid/widget/LinearLayout;)V
+    value = Lcom/skyport/bundleworkshop/SfUi;->bigCard(Lcom/skyport/bundleworkshop/MainActivity;ZLjava/lang/String;Ljava/lang/String;II)Landroid/view/View;
 .end annotation
 
 .annotation system Ldalvik/annotation/InnerClass;
@@ -20,9 +20,11 @@
 # instance fields
 .field final synthetic val$a:Lcom/skyport/bundleworkshop/MainActivity;
 
+.field final synthetic val$mode:I
+
 
 # direct methods
-.method constructor <init>(Lcom/skyport/bundleworkshop/MainActivity;)V
+.method constructor <init>(Lcom/skyport/bundleworkshop/MainActivity;I)V
     .locals 0
     .annotation system Ldalvik/annotation/Signature;
         value = {
@@ -32,6 +34,8 @@
 
     iput-object p1, p0, Lcom/skyport/bundleworkshop/SfUi$5;->val$a:Lcom/skyport/bundleworkshop/MainActivity;
 
+    iput p2, p0, Lcom/skyport/bundleworkshop/SfUi$5;->val$mode:I
+
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
     return-void
@@ -39,18 +43,14 @@
 
 
 # virtual methods
-.method public pick(I)V
-    .locals 2
+.method public onClick(Landroid/view/View;)V
+    .locals 1
 
-    iget-object v0, p0, Lcom/skyport/bundleworkshop/SfUi$5;->val$a:Lcom/skyport/bundleworkshop/MainActivity;
+    iget-object p1, p0, Lcom/skyport/bundleworkshop/SfUi$5;->val$a:Lcom/skyport/bundleworkshop/MainActivity;
 
-    invoke-static {}, Lcom/skyport/bundleworkshop/SfUi;->access$400()[I
+    iget v0, p0, Lcom/skyport/bundleworkshop/SfUi$5;->val$mode:I
 
-    move-result-object v1
-
-    aget p1, v1, p1
-
-    invoke-static {v0, p1}, Lcom/skyport/bundleworkshop/SfUi;->access$500(Lcom/skyport/bundleworkshop/MainActivity;I)V
+    invoke-static {p1, v0}, Lcom/skyport/bundleworkshop/SfUi;->access$200(Lcom/skyport/bundleworkshop/MainActivity;I)V
 
     return-void
 .end method

@@ -3,12 +3,12 @@
 .source "SfUi.java"
 
 # interfaces
-.implements Landroid/view/View$OnClickListener;
+.implements Lcom/skyport/bundleworkshop/SfUi$Pick;
 
 
 # annotations
 .annotation system Ldalvik/annotation/EnclosingMethod;
-    value = Lcom/skyport/bundleworkshop/SfUi;->segmented(Lcom/skyport/bundleworkshop/MainActivity;[Ljava/lang/String;ILcom/skyport/bundleworkshop/SfUi$Pick;)Landroid/view/View;
+    value = Lcom/skyport/bundleworkshop/SfUi;->settings(Lcom/skyport/bundleworkshop/MainActivity;Landroid/widget/LinearLayout;)V
 .end annotation
 
 .annotation system Ldalvik/annotation/InnerClass;
@@ -18,13 +18,11 @@
 
 
 # instance fields
-.field final synthetic val$index:I
-
-.field final synthetic val$onPick:Lcom/skyport/bundleworkshop/SfUi$Pick;
+.field final synthetic val$a:Lcom/skyport/bundleworkshop/MainActivity;
 
 
 # direct methods
-.method constructor <init>(Lcom/skyport/bundleworkshop/SfUi$Pick;I)V
+.method constructor <init>(Lcom/skyport/bundleworkshop/MainActivity;)V
     .locals 0
     .annotation system Ldalvik/annotation/Signature;
         value = {
@@ -32,9 +30,7 @@
         }
     .end annotation
 
-    iput-object p1, p0, Lcom/skyport/bundleworkshop/SfUi$6;->val$onPick:Lcom/skyport/bundleworkshop/SfUi$Pick;
-
-    iput p2, p0, Lcom/skyport/bundleworkshop/SfUi$6;->val$index:I
+    iput-object p1, p0, Lcom/skyport/bundleworkshop/SfUi$6;->val$a:Lcom/skyport/bundleworkshop/MainActivity;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
@@ -43,14 +39,12 @@
 
 
 # virtual methods
-.method public onClick(Landroid/view/View;)V
+.method public pick(I)V
     .locals 1
 
-    iget-object p1, p0, Lcom/skyport/bundleworkshop/SfUi$6;->val$onPick:Lcom/skyport/bundleworkshop/SfUi$Pick;
+    iget-object v0, p0, Lcom/skyport/bundleworkshop/SfUi$6;->val$a:Lcom/skyport/bundleworkshop/MainActivity;
 
-    iget v0, p0, Lcom/skyport/bundleworkshop/SfUi$6;->val$index:I
-
-    invoke-interface {p1, v0}, Lcom/skyport/bundleworkshop/SfUi$Pick;->pick(I)V
+    invoke-static {v0, p1}, Lcom/skyport/bundleworkshop/SfUi;->access$300(Lcom/skyport/bundleworkshop/MainActivity;I)V
 
     return-void
 .end method
