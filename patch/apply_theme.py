@@ -199,6 +199,7 @@ res = OUT / "res"
 (res / "drawable").mkdir(parents=True, exist_ok=True)
 for f in (HERE / "res/drawable").iterdir():
     shutil.copy(f, res / "drawable" / f.name)
+shutil.copy(HERE / "res/values/sf_dialog.xml", res / "values" / "sf_dialog.xml")   # rounded dialogs (alertDialogTheme overlay)
 for dens in ("mdpi", "hdpi", "xhdpi", "xxhdpi", "xxxhdpi"):
     shutil.copy(HERE / "res/icons" / f"ic_launcher_{dens}.png", res / f"mipmap-{dens}" / "ic_launcher.png")
 # adaptive launcher icon (minSdk 26): foreground = the supplied rune image, background = lime

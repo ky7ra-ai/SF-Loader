@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <style name="SfTitleTextDark" parent="@android:style/TextAppearance.Material.DialogWindowTitle">
+        <item name="android:textSize">21sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textColor">#F2F2F2</item>
+    </style>
+    <style name="SfTitleDark">
+        <item name="android:textAppearance">@style/SfTitleTextDark</item>
+    </style>
+    <style name="SfBtnPosDark" parent="@android:style/Widget.Material.Button.Borderless">
+        <item name="android:background">@drawable/sf_dialog_btn_pos_dark</item>
+        <item name="android:textColor">#0A0A0A</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textSize">15sp</item>
+        <item name="android:minWidth">92dp</item>
+        <item name="android:minHeight">48dp</item>
+        <item name="android:paddingLeft">20dp</item>
+        <item name="android:paddingRight">20dp</item>
+    </style>
+    <style name="SfBtnNegDark" parent="@android:style/Widget.Material.Button.Borderless">
+        <item name="android:background">@drawable/sf_dialog_btn_neg_dark</item>
+        <item name="android:textColor">#F2F2F2</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textSize">15sp</item>
+        <item name="android:minWidth">92dp</item>
+        <item name="android:minHeight">48dp</item>
+        <item name="android:paddingLeft">20dp</item>
+        <item name="android:paddingRight">20dp</item>
+    </style>
+    <style name="SfAlertDark" parent="@android:style/Theme.Material.Dialog.Alert">
+        <item name="android:windowBackground">@drawable/sf_dialog_bg_dark</item>
+        <item name="android:windowElevation">0dp</item>
+        <item name="android:windowTitleStyle">@style/SfTitleDark</item>
+        <item name="android:textColorPrimary">#F2F2F2</item>
+        <item name="android:textColorSecondary">#9A9A9A</item>
+        <item name="android:textColorAlertDialogListItem">#F2F2F2</item>
+        <item name="android:colorAccent">#DFFD3B</item>
+        <item name="android:colorControlActivated">#DFFD3B</item>
+        <item name="android:colorControlNormal">#9A9A9A</item>
+        <item name="android:buttonBarPositiveButtonStyle">@style/SfBtnPosDark</item>
+        <item name="android:buttonBarNegativeButtonStyle">@style/SfBtnNegDark</item>
+        <item name="android:buttonBarNeutralButtonStyle">@style/SfBtnNegDark</item>
+    </style>
+    <style name="SfOverlayDark">
+        <item name="android:alertDialogTheme">@style/SfAlertDark</item>
+    </style>
+
+    <style name="SfTitleTextLight" parent="@android:style/TextAppearance.Material.DialogWindowTitle">
+        <item name="android:textSize">21sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textColor">#101010</item>
+    </style>
+    <style name="SfTitleLight">
+        <item name="android:textAppearance">@style/SfTitleTextLight</item>
+    </style>
+    <style name="SfBtnPosLight" parent="@android:style/Widget.Material.Button.Borderless">
+        <item name="android:background">@drawable/sf_dialog_btn_pos_light</item>
+        <item name="android:textColor">#0A0A0A</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textSize">15sp</item>
+        <item name="android:minWidth">92dp</item>
+        <item name="android:minHeight">48dp</item>
+        <item name="android:paddingLeft">20dp</item>
+        <item name="android:paddingRight">20dp</item>
+    </style>
+    <style name="SfBtnNegLight" parent="@android:style/Widget.Material.Button.Borderless">
+        <item name="android:background">@drawable/sf_dialog_btn_neg_light</item>
+        <item name="android:textColor">#101010</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textSize">15sp</item>
+        <item name="android:minWidth">92dp</item>
+        <item name="android:minHeight">48dp</item>
+        <item name="android:paddingLeft">20dp</item>
+        <item name="android:paddingRight">20dp</item>
+    </style>
+    <style name="SfAlertLight" parent="@android:style/Theme.Material.Light.Dialog.Alert">
+        <item name="android:windowBackground">@drawable/sf_dialog_bg_light</item>
+        <item name="android:windowElevation">0dp</item>
+        <item name="android:windowTitleStyle">@style/SfTitleLight</item>
+        <item name="android:textColorPrimary">#101010</item>
+        <item name="android:textColorSecondary">#666666</item>
+        <item name="android:textColorAlertDialogListItem">#101010</item>
+        <item name="android:colorAccent">#6E8A00</item>
+        <item name="android:colorControlActivated">#6E8A00</item>
+        <item name="android:colorControlNormal">#666666</item>
+        <item name="android:buttonBarPositiveButtonStyle">@style/SfBtnPosLight</item>
+        <item name="android:buttonBarNegativeButtonStyle">@style/SfBtnNegLight</item>
+        <item name="android:buttonBarNeutralButtonStyle">@style/SfBtnNegLight</item>
+    </style>
+    <style name="SfOverlayLight">
+        <item name="android:alertDialogTheme">@style/SfAlertLight</item>
+    </style>
+</resources>

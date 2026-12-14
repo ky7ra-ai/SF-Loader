@@ -78,6 +78,11 @@ public final class SfUi {
         a.t0 = dark;
         a.setTheme(dark ? android.R.style.Theme_Material_NoActionBar
                 : android.R.style.Theme_Material_Light_NoActionBar);
+        // rounded, app-coloured AlertDialogs (styles in res/values/sf_dialog.xml)
+        int overlay = a.getResources().getIdentifier(dark ? "SfOverlayDark" : "SfOverlayLight", "style", a.getPackageName());
+        if (overlay != 0) {
+            a.getTheme().applyStyle(overlay, true);
+        }
         if (dark) {
             a.u0 = 0xFF0A0A0A;
             a.v0 = 0xFF171717;

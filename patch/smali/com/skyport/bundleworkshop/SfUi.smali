@@ -2574,7 +2574,7 @@
 .end method
 
 .method public static palette(Lcom/skyport/bundleworkshop/MainActivity;)V
-    .locals 4
+    .locals 6
 
     const/4 v0, 0x0
 
@@ -2638,9 +2638,42 @@
     :goto_1
     invoke-virtual {p0, v1}, Lcom/skyport/bundleworkshop/MainActivity;->setTheme(I)V
 
-    const v1, -0xf5f5f6
+    invoke-virtual {p0}, Lcom/skyport/bundleworkshop/MainActivity;->getResources()Landroid/content/res/Resources;
+
+    move-result-object v1
 
     if-eqz v0, :cond_4
+
+    const-string v3, "SfOverlayDark"
+
+    goto :goto_2
+
+    :cond_4
+    const-string v3, "SfOverlayLight"
+
+    :goto_2
+    const-string v4, "style"
+
+    invoke-virtual {p0}, Lcom/skyport/bundleworkshop/MainActivity;->getPackageName()Ljava/lang/String;
+
+    move-result-object v5
+
+    invoke-virtual {v1, v3, v4, v5}, Landroid/content/res/Resources;->getIdentifier(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)I
+
+    move-result v1
+
+    if-eqz v1, :cond_5
+
+    invoke-virtual {p0}, Lcom/skyport/bundleworkshop/MainActivity;->getTheme()Landroid/content/res/Resources$Theme;
+
+    move-result-object v3
+
+    invoke-virtual {v3, v1, v2}, Landroid/content/res/Resources$Theme;->applyStyle(IZ)V
+
+    :cond_5
+    const v1, -0xf5f5f6
+
+    if-eqz v0, :cond_6
 
     iput v1, p0, Lcom/skyport/bundleworkshop/MainActivity;->u0:I
 
@@ -2664,9 +2697,9 @@
 
     iput v0, p0, Lcom/skyport/bundleworkshop/MainActivity;->z0:I
 
-    goto :goto_2
+    goto :goto_3
 
-    :cond_4
+    :cond_6
     const v0, -0x121213
 
     iput v0, p0, Lcom/skyport/bundleworkshop/MainActivity;->u0:I
@@ -2691,7 +2724,7 @@
 
     iput v0, p0, Lcom/skyport/bundleworkshop/MainActivity;->z0:I
 
-    :goto_2
+    :goto_3
     const v0, -0x2002c5
 
     iput v0, p0, Lcom/skyport/bundleworkshop/MainActivity;->A0:I
