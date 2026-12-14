@@ -101,6 +101,7 @@ public final class SfUi {
         a.A0 = LIME;
         a.B0 = INK;
         a.getWindow().setBackgroundDrawable(new android.graphics.drawable.ColorDrawable(a.u0));
+        installCrashReporter(a);
     }
 
     private static void chrome(MainActivity a) {
@@ -169,6 +170,84 @@ public final class SfUi {
     // ---------------------------------------------------------- exit confirmation
 
 
+
+    // ---------------------------------------------------------- crash report
+
+    private static boolean crashHooked;
+
+    private static java.io.File crashFile(MainActivity a) {
+        return new java.io.File(a.getFilesDir(), "last_crash.txt");
+    }
+
+    /** Saves the stack trace of an uncaught exception, then lets Android handle the crash as usual. */
+    private static void installCrashReporter(final MainActivity a) {
+        if (crashHooked) {
+            return;
+        }
+        crashHooked = true;
+        final java.io.File f = crashFile(a);
+        final Thread.UncaughtExceptionHandler prev = Thread.getDefaultUncaughtExceptionHandler();
+        Thread.setDefaultUncaughtExceptionHandler(new Thread.UncaughtExceptionHandler() {
+            @Override
+            public void uncaughtException(Thread th, Throwable e) {
+                try {
+                    java.io.StringWriter sw = new java.io.StringWriter();
+                    java.io.PrintWriter pw = new java.io.PrintWriter(sw);
+                    pw.println("SF2 TOOLS " + versionName(a) + " | Android " + android.os.Build.VERSION.RELEASE
+                            + " (API " + android.os.Build.VERSION.SDK_INT + ") | " + android.os.Build.MANUFACTURER
+                            + " " + android.os.Build.MODEL + " | thread " + th.getName());
+                    e.printStackTrace(pw);
+                    pw.flush();
+                    java.io.FileOutputStream out = new java.io.FileOutputStream(f);
+                    out.write(sw.toString().getBytes("UTF-8"));
+                    out.close();
+                } catch (Throwable ignored) {
+                    // nothing more can be done here
+                }
+                if (prev != null) {
+                    prev.uncaughtException(th, e);
+                }
+            }
+        });
+    }
+
+    /** If the previous run crashed, shows the report once so it can be copied and sent to the developer. */
+    private static void offerCrashReport(final MainActivity a) {
+        try {
+            java.io.File f = crashFile(a);
+            if (!f.exists()) {
+                return;
+            }
+            java.io.FileInputStream in = new java.io.FileInputStream(f);
+            java.io.ByteArrayOutputStream buf = new java.io.ByteArrayOutputStream();
+            byte[] chunk = new byte[4096];
+            int n;
+            while ((n = in.read(chunk)) > 0) {
+                buf.write(chunk, 0, n);
+            }
+            in.close();
+            f.delete();
+            final String report = buf.toString("UTF-8");
+            String shown = report.length() > 900 ? report.substring(0, 900) + "\u2026" : report;
+            android.app.AlertDialog.Builder b = new android.app.AlertDialog.Builder(a);
+            b.setTitle(t(a, "The app closed unexpectedly", "Приложение неожиданно закрылось", "Aplikasi berhenti tiba-tiba"));
+            b.setMessage(shown);
+            b.setNegativeButton(t(a, "Close", "Закрыть", "Tutup"), null);
+            b.setPositiveButton(t(a, "Copy report", "Копировать отчёт", "Salin laporan"),
+                    new android.content.DialogInterface.OnClickListener() {
+                        @Override
+                        public void onClick(android.content.DialogInterface d, int which) {
+                            android.content.ClipboardManager cm = (android.content.ClipboardManager)
+                                    a.getSystemService(android.content.Context.CLIPBOARD_SERVICE);
+                            cm.setPrimaryClip(android.content.ClipData.newPlainText("SF2 TOOLS crash report", report));
+                        }
+                    });
+            show(b);
+        } catch (Throwable ignored) {
+            // the report is a convenience only
+        }
+    }
+
     // ---------------------------------------------------------- frosted-glass dialogs
 
     /** Replacement for AlertDialog.Builder.show(): same result, but the window is frosted glass. */
@@ -202,6 +281,14 @@ public final class SfUi {
      * or restricted devices the card is simply a little more opaque.
      */
     private static void glass(android.content.Context ctx, android.view.Window w) {
+        try {
+            glassUnsafe(ctx, w);
+        } catch (Throwable ignored) {
+            // styling is cosmetic: a failure here must never take the dialog (or the app) down
+        }
+    }
+
+    private static void glassUnsafe(android.content.Context ctx, android.view.Window w) {
         MainActivity a = activityOf(ctx);
         if (a == null || w == null) {
             return;
@@ -231,11 +318,15 @@ public final class SfUi {
         w.setBackgroundDrawable(g);
         w.setDimAmount(blur ? 0.22f : 0.5f);
         if (blur) {
-            w.setBackgroundBlurRadius(dp(a, 30));
-            w.addFlags(android.view.WindowManager.LayoutParams.FLAG_BLUR_BEHIND);
-            android.view.WindowManager.LayoutParams lp = w.getAttributes();
-            lp.setBlurBehindRadius(dp(a, 14));
-            w.setAttributes(lp);
+            try {
+                w.setBackgroundBlurRadius(dp(a, 30));
+                w.addFlags(android.view.WindowManager.LayoutParams.FLAG_BLUR_BEHIND);
+                android.view.WindowManager.LayoutParams lp = w.getAttributes();
+                lp.setBlurBehindRadius(dp(a, 14));
+                w.setAttributes(lp);
+            } catch (Throwable ignored) {
+                // blur is optional
+            }
         }
         int width = Math.min(a.getResources().getDisplayMetrics().widthPixels - dp(a, 40), dp(a, 420));
         w.setLayout(width, android.view.WindowManager.LayoutParams.WRAP_CONTENT);
@@ -351,6 +442,7 @@ public final class SfUi {
                 if (!a.isFinishing() && !a.isDestroyed() && immersive) {
                     a.setContentView(new SfSplash(a));
                 }
+                offerCrashReport(a);
             }
         });
     }

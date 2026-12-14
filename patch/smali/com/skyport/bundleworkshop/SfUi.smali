@@ -54,6 +54,8 @@
 
 .field static final UPDATE_URL:Ljava/lang/String; = "https://github.com/ky7ra-ai/SF-Loader/releases"
 
+.field private static crashHooked:Z
+
 .field private static exitDialog:Landroid/app/Dialog;
 
 .field private static immersive:Z
@@ -245,9 +247,9 @@
 
     move-result-object v10
 
-    new-instance v11, Lcom/skyport/bundleworkshop/SfUi$9;
+    new-instance v11, Lcom/skyport/bundleworkshop/SfUi$11;
 
-    invoke-direct {v11, p0}, Lcom/skyport/bundleworkshop/SfUi$9;-><init>(Lcom/skyport/bundleworkshop/MainActivity;)V
+    invoke-direct {v11, p0}, Lcom/skyport/bundleworkshop/SfUi$11;-><init>(Lcom/skyport/bundleworkshop/MainActivity;)V
 
     const v7, 0x7f01000a
 
@@ -283,9 +285,9 @@
 
     move-result-object v10
 
-    new-instance v11, Lcom/skyport/bundleworkshop/SfUi$10;
+    new-instance v11, Lcom/skyport/bundleworkshop/SfUi$12;
 
-    invoke-direct {v11, p0}, Lcom/skyport/bundleworkshop/SfUi$10;-><init>(Lcom/skyport/bundleworkshop/MainActivity;)V
+    invoke-direct {v11, p0}, Lcom/skyport/bundleworkshop/SfUi$12;-><init>(Lcom/skyport/bundleworkshop/MainActivity;)V
 
     const v7, 0x7f01000b
 
@@ -396,7 +398,17 @@
     return-void
 .end method
 
-.method static synthetic access$000(Lcom/skyport/bundleworkshop/MainActivity;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+.method static synthetic access$000(Lcom/skyport/bundleworkshop/MainActivity;)Ljava/lang/String;
+    .locals 0
+
+    invoke-static {p0}, Lcom/skyport/bundleworkshop/SfUi;->versionName(Lcom/skyport/bundleworkshop/MainActivity;)Ljava/lang/String;
+
+    move-result-object p0
+
+    return-object p0
+.end method
+
+.method static synthetic access$100(Lcom/skyport/bundleworkshop/MainActivity;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
     .locals 0
 
     invoke-static {p0, p1, p2, p3}, Lcom/skyport/bundleworkshop/SfUi;->t(Lcom/skyport/bundleworkshop/MainActivity;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
@@ -406,7 +418,7 @@
     return-object p0
 .end method
 
-.method static synthetic access$100()Z
+.method static synthetic access$200()Z
     .locals 1
 
     sget-boolean v0, Lcom/skyport/bundleworkshop/SfUi;->immersive:Z
@@ -414,7 +426,15 @@
     return v0
 .end method
 
-.method static synthetic access$200(Lcom/skyport/bundleworkshop/MainActivity;I)V
+.method static synthetic access$300(Lcom/skyport/bundleworkshop/MainActivity;)V
+    .locals 0
+
+    invoke-static {p0}, Lcom/skyport/bundleworkshop/SfUi;->offerCrashReport(Lcom/skyport/bundleworkshop/MainActivity;)V
+
+    return-void
+.end method
+
+.method static synthetic access$400(Lcom/skyport/bundleworkshop/MainActivity;I)V
     .locals 0
 
     invoke-static {p0, p1}, Lcom/skyport/bundleworkshop/SfUi;->openWork(Lcom/skyport/bundleworkshop/MainActivity;I)V
@@ -422,7 +442,7 @@
     return-void
 .end method
 
-.method static synthetic access$300(Lcom/skyport/bundleworkshop/MainActivity;I)V
+.method static synthetic access$500(Lcom/skyport/bundleworkshop/MainActivity;I)V
     .locals 0
 
     invoke-static {p0, p1}, Lcom/skyport/bundleworkshop/SfUi;->applyTheme(Lcom/skyport/bundleworkshop/MainActivity;I)V
@@ -430,7 +450,7 @@
     return-void
 .end method
 
-.method static synthetic access$400()[I
+.method static synthetic access$600()[I
     .locals 1
 
     sget-object v0, Lcom/skyport/bundleworkshop/SfUi;->LANG_SLOT:[I
@@ -438,7 +458,7 @@
     return-object v0
 .end method
 
-.method static synthetic access$500(Lcom/skyport/bundleworkshop/MainActivity;I)V
+.method static synthetic access$700(Lcom/skyport/bundleworkshop/MainActivity;I)V
     .locals 0
 
     invoke-static {p0, p1}, Lcom/skyport/bundleworkshop/SfUi;->applyLanguage(Lcom/skyport/bundleworkshop/MainActivity;I)V
@@ -446,7 +466,7 @@
     return-void
 .end method
 
-.method static synthetic access$600()I
+.method static synthetic access$800()I
     .locals 1
 
     sget v0, Lcom/skyport/bundleworkshop/SfUi;->page:I
@@ -454,7 +474,7 @@
     return v0
 .end method
 
-.method static synthetic access$602(I)I
+.method static synthetic access$802(I)I
     .locals 0
 
     sput p0, Lcom/skyport/bundleworkshop/SfUi;->page:I
@@ -462,7 +482,7 @@
     return p0
 .end method
 
-.method static synthetic access$700(Lcom/skyport/bundleworkshop/MainActivity;)Landroid/view/View;
+.method static synthetic access$900(Lcom/skyport/bundleworkshop/MainActivity;)Landroid/view/View;
     .locals 0
 
     invoke-static {p0}, Lcom/skyport/bundleworkshop/SfUi;->pageShell(Lcom/skyport/bundleworkshop/MainActivity;)Landroid/view/View;
@@ -888,11 +908,11 @@
 
     invoke-virtual {v2, v10}, Landroid/widget/FrameLayout;->setClickable(Z)V
 
-    new-instance v1, Lcom/skyport/bundleworkshop/SfUi$5;
+    new-instance v1, Lcom/skyport/bundleworkshop/SfUi$7;
 
     move/from16 v3, p5
 
-    invoke-direct {v1, p0, v3}, Lcom/skyport/bundleworkshop/SfUi$5;-><init>(Lcom/skyport/bundleworkshop/MainActivity;I)V
+    invoke-direct {v1, p0, v3}, Lcom/skyport/bundleworkshop/SfUi$7;-><init>(Lcom/skyport/bundleworkshop/MainActivity;I)V
 
     invoke-virtual {v2, v1}, Landroid/widget/FrameLayout;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
@@ -1137,9 +1157,9 @@
 
     move-result-object v3
 
-    new-instance v4, Lcom/skyport/bundleworkshop/SfUi$1;
+    new-instance v4, Lcom/skyport/bundleworkshop/SfUi$3;
 
-    invoke-direct {v4, v0}, Lcom/skyport/bundleworkshop/SfUi$1;-><init>(Landroid/app/Dialog;)V
+    invoke-direct {v4, v0}, Lcom/skyport/bundleworkshop/SfUi$3;-><init>(Landroid/app/Dialog;)V
 
     invoke-virtual {v3, v4}, Landroid/widget/TextView;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
@@ -1161,9 +1181,9 @@
 
     move-result-object v4
 
-    new-instance v5, Lcom/skyport/bundleworkshop/SfUi$2;
+    new-instance v5, Lcom/skyport/bundleworkshop/SfUi$4;
 
-    invoke-direct {v5, v0, p0}, Lcom/skyport/bundleworkshop/SfUi$2;-><init>(Landroid/app/Dialog;Lcom/skyport/bundleworkshop/MainActivity;)V
+    invoke-direct {v5, v0, p0}, Lcom/skyport/bundleworkshop/SfUi$4;-><init>(Landroid/app/Dialog;Lcom/skyport/bundleworkshop/MainActivity;)V
 
     invoke-virtual {v4, v5}, Landroid/widget/TextView;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
@@ -1218,6 +1238,22 @@
     invoke-virtual {v0}, Landroid/app/Dialog;->show()V
 
     return-void
+.end method
+
+.method private static crashFile(Lcom/skyport/bundleworkshop/MainActivity;)Ljava/io/File;
+    .locals 2
+
+    new-instance v0, Ljava/io/File;
+
+    invoke-virtual {p0}, Lcom/skyport/bundleworkshop/MainActivity;->getFilesDir()Ljava/io/File;
+
+    move-result-object p0
+
+    const-string v1, "last_crash.txt"
+
+    invoke-direct {v0, p0, v1}, Ljava/io/File;-><init>(Ljava/io/File;Ljava/lang/String;)V
+
+    return-object v0
 .end method
 
 .method public static create(Landroid/app/AlertDialog$Builder;)Landroid/app/AlertDialog;
@@ -1307,6 +1343,141 @@
 .end method
 
 .method private static glass(Landroid/content/Context;Landroid/view/Window;)V
+    .locals 0
+
+    :try_start_0
+    invoke-static {p0, p1}, Lcom/skyport/bundleworkshop/SfUi;->glassUnsafe(Landroid/content/Context;Landroid/view/Window;)V
+    :try_end_0
+    .catchall {:try_start_0 .. :try_end_0} :catchall_0
+
+    goto :goto_0
+
+    :catchall_0
+    move-exception p0
+
+    :goto_0
+    return-void
+.end method
+
+.method private static glassCard(Lcom/skyport/bundleworkshop/MainActivity;)Landroid/widget/LinearLayout;
+    .locals 6
+
+    new-instance v0, Landroid/widget/LinearLayout;
+
+    invoke-direct {v0, p0}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
+
+    const/4 v1, 0x1
+
+    invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->setOrientation(I)V
+
+    new-instance v1, Lcom/skyport/bundleworkshop/SfGlass;
+
+    const/high16 v2, 0x41e00000    # 28.0f
+
+    invoke-static {p0, v2}, Lcom/skyport/bundleworkshop/SfUi;->dp(Lcom/skyport/bundleworkshop/MainActivity;F)I
+
+    move-result v2
+
+    int-to-float v2, v2
+
+    const/high16 v3, 0x3f800000    # 1.0f
+
+    invoke-static {p0, v3}, Lcom/skyport/bundleworkshop/SfUi;->dp(Lcom/skyport/bundleworkshop/MainActivity;F)I
+
+    move-result v3
+
+    int-to-float v3, v3
+
+    iget-boolean v4, p0, Lcom/skyport/bundleworkshop/MainActivity;->t0:Z
+
+    const/4 v5, 0x0
+
+    invoke-direct {v1, v2, v3, v4, v5}, Lcom/skyport/bundleworkshop/SfGlass;-><init>(FFZI)V
+
+    invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->setBackground(Landroid/graphics/drawable/Drawable;)V
+
+    const/high16 v1, 0x41900000    # 18.0f
+
+    invoke-static {p0, v1}, Lcom/skyport/bundleworkshop/SfUi;->dp(Lcom/skyport/bundleworkshop/MainActivity;F)I
+
+    move-result v2
+
+    invoke-static {p0, v1}, Lcom/skyport/bundleworkshop/SfUi;->dp(Lcom/skyport/bundleworkshop/MainActivity;F)I
+
+    move-result v3
+
+    invoke-static {p0, v1}, Lcom/skyport/bundleworkshop/SfUi;->dp(Lcom/skyport/bundleworkshop/MainActivity;F)I
+
+    move-result v4
+
+    invoke-static {p0, v1}, Lcom/skyport/bundleworkshop/SfUi;->dp(Lcom/skyport/bundleworkshop/MainActivity;F)I
+
+    move-result p0
+
+    invoke-virtual {v0, v2, v3, v4, p0}, Landroid/widget/LinearLayout;->setPadding(IIII)V
+
+    return-object v0
+.end method
+
+.method private static glassOval(Lcom/skyport/bundleworkshop/MainActivity;)Landroid/graphics/drawable/GradientDrawable;
+    .locals 0
+
+    invoke-static {p0}, Lcom/skyport/bundleworkshop/SfUi;->glassOvalShape(Lcom/skyport/bundleworkshop/MainActivity;)Landroid/graphics/drawable/GradientDrawable;
+
+    move-result-object p0
+
+    return-object p0
+.end method
+
+.method private static glassOvalShape(Lcom/skyport/bundleworkshop/MainActivity;)Landroid/graphics/drawable/GradientDrawable;
+    .locals 2
+
+    new-instance v0, Landroid/graphics/drawable/GradientDrawable;
+
+    invoke-direct {v0}, Landroid/graphics/drawable/GradientDrawable;-><init>()V
+
+    const/4 v1, 0x1
+
+    invoke-virtual {v0, v1}, Landroid/graphics/drawable/GradientDrawable;->setShape(I)V
+
+    iget-boolean v1, p0, Lcom/skyport/bundleworkshop/MainActivity;->t0:Z
+
+    if-eqz v1, :cond_0
+
+    const v1, 0x24ffffff
+
+    goto :goto_0
+
+    :cond_0
+    const v1, -0x4c000001
+
+    :goto_0
+    invoke-virtual {v0, v1}, Landroid/graphics/drawable/GradientDrawable;->setColor(I)V
+
+    const/high16 v1, 0x3f800000    # 1.0f
+
+    invoke-static {p0, v1}, Lcom/skyport/bundleworkshop/SfUi;->dp(Lcom/skyport/bundleworkshop/MainActivity;F)I
+
+    move-result v1
+
+    iget-boolean p0, p0, Lcom/skyport/bundleworkshop/MainActivity;->t0:Z
+
+    if-eqz p0, :cond_1
+
+    const p0, 0x33ffffff
+
+    goto :goto_1
+
+    :cond_1
+    const/4 p0, -0x1
+
+    :goto_1
+    invoke-virtual {v0, v1, p0}, Landroid/graphics/drawable/GradientDrawable;->setStroke(II)V
+
+    return-object v0
+.end method
+
+.method private static glassUnsafe(Landroid/content/Context;Landroid/view/Window;)V
     .locals 6
 
     invoke-static {p0}, Lcom/skyport/bundleworkshop/SfUi;->activityOf(Landroid/content/Context;)Lcom/skyport/bundleworkshop/MainActivity;
@@ -1317,7 +1488,7 @@
 
     if-nez p1, :cond_0
 
-    goto/16 :goto_7
+    goto/16 :goto_8
 
     :cond_0
     nop
@@ -1452,6 +1623,7 @@
 
     const/high16 v0, 0x41f00000    # 30.0f
 
+    :try_start_1
     invoke-static {p0, v0}, Lcom/skyport/bundleworkshop/SfUi;->dp(Lcom/skyport/bundleworkshop/MainActivity;F)I
 
     move-result v0
@@ -1475,8 +1647,16 @@
     invoke-virtual {v0, v1}, Landroid/view/WindowManager$LayoutParams;->setBlurBehindRadius(I)V
 
     invoke-virtual {p1, v0}, Landroid/view/Window;->setAttributes(Landroid/view/WindowManager$LayoutParams;)V
+    :try_end_1
+    .catchall {:try_start_1 .. :try_end_1} :catchall_1
+
+    goto :goto_7
+
+    :catchall_1
+    move-exception v0
 
     :cond_8
+    :goto_7
     invoke-virtual {p0}, Lcom/skyport/bundleworkshop/MainActivity;->getResources()Landroid/content/res/Resources;
 
     move-result-object v0
@@ -1512,126 +1692,8 @@
     return-void
 
     :cond_9
-    :goto_7
+    :goto_8
     return-void
-.end method
-
-.method private static glassCard(Lcom/skyport/bundleworkshop/MainActivity;)Landroid/widget/LinearLayout;
-    .locals 6
-
-    new-instance v0, Landroid/widget/LinearLayout;
-
-    invoke-direct {v0, p0}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
-
-    const/4 v1, 0x1
-
-    invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->setOrientation(I)V
-
-    new-instance v1, Lcom/skyport/bundleworkshop/SfGlass;
-
-    const/high16 v2, 0x41e00000    # 28.0f
-
-    invoke-static {p0, v2}, Lcom/skyport/bundleworkshop/SfUi;->dp(Lcom/skyport/bundleworkshop/MainActivity;F)I
-
-    move-result v2
-
-    int-to-float v2, v2
-
-    const/high16 v3, 0x3f800000    # 1.0f
-
-    invoke-static {p0, v3}, Lcom/skyport/bundleworkshop/SfUi;->dp(Lcom/skyport/bundleworkshop/MainActivity;F)I
-
-    move-result v3
-
-    int-to-float v3, v3
-
-    iget-boolean v4, p0, Lcom/skyport/bundleworkshop/MainActivity;->t0:Z
-
-    const/4 v5, 0x0
-
-    invoke-direct {v1, v2, v3, v4, v5}, Lcom/skyport/bundleworkshop/SfGlass;-><init>(FFZI)V
-
-    invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->setBackground(Landroid/graphics/drawable/Drawable;)V
-
-    const/high16 v1, 0x41900000    # 18.0f
-
-    invoke-static {p0, v1}, Lcom/skyport/bundleworkshop/SfUi;->dp(Lcom/skyport/bundleworkshop/MainActivity;F)I
-
-    move-result v2
-
-    invoke-static {p0, v1}, Lcom/skyport/bundleworkshop/SfUi;->dp(Lcom/skyport/bundleworkshop/MainActivity;F)I
-
-    move-result v3
-
-    invoke-static {p0, v1}, Lcom/skyport/bundleworkshop/SfUi;->dp(Lcom/skyport/bundleworkshop/MainActivity;F)I
-
-    move-result v4
-
-    invoke-static {p0, v1}, Lcom/skyport/bundleworkshop/SfUi;->dp(Lcom/skyport/bundleworkshop/MainActivity;F)I
-
-    move-result p0
-
-    invoke-virtual {v0, v2, v3, v4, p0}, Landroid/widget/LinearLayout;->setPadding(IIII)V
-
-    return-object v0
-.end method
-
-.method private static glassOval(Lcom/skyport/bundleworkshop/MainActivity;)Landroid/graphics/drawable/GradientDrawable;
-    .locals 0
-
-    invoke-static {p0}, Lcom/skyport/bundleworkshop/SfUi;->glassOvalShape(Lcom/skyport/bundleworkshop/MainActivity;)Landroid/graphics/drawable/GradientDrawable;
-
-    move-result-object p0
-
-    return-object p0
-.end method
-
-.method private static glassOvalShape(Lcom/skyport/bundleworkshop/MainActivity;)Landroid/graphics/drawable/GradientDrawable;
-    .locals 2
-
-    new-instance v0, Landroid/graphics/drawable/GradientDrawable;
-
-    invoke-direct {v0}, Landroid/graphics/drawable/GradientDrawable;-><init>()V
-
-    const/4 v1, 0x1
-
-    invoke-virtual {v0, v1}, Landroid/graphics/drawable/GradientDrawable;->setShape(I)V
-
-    iget-boolean v1, p0, Lcom/skyport/bundleworkshop/MainActivity;->t0:Z
-
-    if-eqz v1, :cond_0
-
-    const v1, 0x24ffffff
-
-    goto :goto_0
-
-    :cond_0
-    const v1, -0x4c000001
-
-    :goto_0
-    invoke-virtual {v0, v1}, Landroid/graphics/drawable/GradientDrawable;->setColor(I)V
-
-    const/high16 v1, 0x3f800000    # 1.0f
-
-    invoke-static {p0, v1}, Lcom/skyport/bundleworkshop/SfUi;->dp(Lcom/skyport/bundleworkshop/MainActivity;F)I
-
-    move-result v1
-
-    iget-boolean p0, p0, Lcom/skyport/bundleworkshop/MainActivity;->t0:Z
-
-    if-eqz p0, :cond_1
-
-    const p0, 0x33ffffff
-
-    goto :goto_1
-
-    :cond_1
-    const/4 p0, -0x1
-
-    :goto_1
-    invoke-virtual {v0, v1, p0}, Landroid/graphics/drawable/GradientDrawable;->setStroke(II)V
-
-    return-object v0
 .end method
 
 .method private static hideBars(Lcom/skyport/bundleworkshop/MainActivity;)V
@@ -1956,6 +2018,37 @@
     iput p0, v1, Landroid/widget/LinearLayout$LayoutParams;->topMargin:I
 
     invoke-virtual {p1, v0, v1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+
+    return-void
+.end method
+
+.method private static installCrashReporter(Lcom/skyport/bundleworkshop/MainActivity;)V
+    .locals 3
+
+    sget-boolean v0, Lcom/skyport/bundleworkshop/SfUi;->crashHooked:Z
+
+    if-eqz v0, :cond_0
+
+    return-void
+
+    :cond_0
+    const/4 v0, 0x1
+
+    sput-boolean v0, Lcom/skyport/bundleworkshop/SfUi;->crashHooked:Z
+
+    invoke-static {p0}, Lcom/skyport/bundleworkshop/SfUi;->crashFile(Lcom/skyport/bundleworkshop/MainActivity;)Ljava/io/File;
+
+    move-result-object v0
+
+    invoke-static {}, Ljava/lang/Thread;->getDefaultUncaughtExceptionHandler()Ljava/lang/Thread$UncaughtExceptionHandler;
+
+    move-result-object v1
+
+    new-instance v2, Lcom/skyport/bundleworkshop/SfUi$1;
+
+    invoke-direct {v2, p0, v0, v1}, Lcom/skyport/bundleworkshop/SfUi$1;-><init>(Lcom/skyport/bundleworkshop/MainActivity;Ljava/io/File;Ljava/lang/Thread$UncaughtExceptionHandler;)V
+
+    invoke-static {v2}, Ljava/lang/Thread;->setDefaultUncaughtExceptionHandler(Ljava/lang/Thread$UncaughtExceptionHandler;)V
 
     return-void
 .end method
@@ -2558,9 +2651,9 @@
 
     invoke-virtual {v8, v7}, Landroid/widget/LinearLayout;->setClickable(Z)V
 
-    new-instance v7, Lcom/skyport/bundleworkshop/SfUi$11;
+    new-instance v7, Lcom/skyport/bundleworkshop/SfUi$13;
 
-    invoke-direct {v7, v5, p0}, Lcom/skyport/bundleworkshop/SfUi$11;-><init>(ILcom/skyport/bundleworkshop/MainActivity;)V
+    invoke-direct {v7, v5, p0}, Lcom/skyport/bundleworkshop/SfUi$13;-><init>(ILcom/skyport/bundleworkshop/MainActivity;)V
 
     invoke-virtual {v8, v7}, Landroid/widget/LinearLayout;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
@@ -2574,6 +2667,156 @@
 
     :cond_5
     return-object v0
+.end method
+
+.method private static offerCrashReport(Lcom/skyport/bundleworkshop/MainActivity;)V
+    .locals 6
+
+    :try_start_0
+    invoke-static {p0}, Lcom/skyport/bundleworkshop/SfUi;->crashFile(Lcom/skyport/bundleworkshop/MainActivity;)Ljava/io/File;
+
+    move-result-object v0
+
+    invoke-virtual {v0}, Ljava/io/File;->exists()Z
+
+    move-result v1
+
+    if-nez v1, :cond_0
+
+    return-void
+
+    :cond_0
+    new-instance v1, Ljava/io/FileInputStream;
+
+    invoke-direct {v1, v0}, Ljava/io/FileInputStream;-><init>(Ljava/io/File;)V
+
+    new-instance v2, Ljava/io/ByteArrayOutputStream;
+
+    invoke-direct {v2}, Ljava/io/ByteArrayOutputStream;-><init>()V
+
+    const/16 v3, 0x1000
+
+    new-array v3, v3, [B
+
+    :goto_0
+    invoke-virtual {v1, v3}, Ljava/io/FileInputStream;->read([B)I
+
+    move-result v4
+
+    const/4 v5, 0x0
+
+    if-lez v4, :cond_1
+
+    invoke-virtual {v2, v3, v5, v4}, Ljava/io/ByteArrayOutputStream;->write([BII)V
+
+    goto :goto_0
+
+    :cond_1
+    invoke-virtual {v1}, Ljava/io/FileInputStream;->close()V
+
+    invoke-virtual {v0}, Ljava/io/File;->delete()Z
+
+    const-string v0, "UTF-8"
+
+    invoke-virtual {v2, v0}, Ljava/io/ByteArrayOutputStream;->toString(Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v0
+
+    invoke-virtual {v0}, Ljava/lang/String;->length()I
+
+    move-result v1
+
+    const/16 v2, 0x384
+
+    if-le v1, v2, :cond_2
+
+    new-instance v1, Ljava/lang/StringBuilder;
+
+    invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
+
+    invoke-virtual {v0, v5, v2}, Ljava/lang/String;->substring(II)Ljava/lang/String;
+
+    move-result-object v2
+
+    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v1
+
+    const-string v2, "\u2026"
+
+    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v1
+
+    invoke-virtual {v1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v1
+
+    goto :goto_1
+
+    :cond_2
+    move-object v1, v0
+
+    :goto_1
+    new-instance v2, Landroid/app/AlertDialog$Builder;
+
+    invoke-direct {v2, p0}, Landroid/app/AlertDialog$Builder;-><init>(Landroid/content/Context;)V
+
+    const-string v3, "The app closed unexpectedly"
+
+    const-string v4, "\u041f\u0440\u0438\u043b\u043e\u0436\u0435\u043d\u0438\u0435 \u043d\u0435\u043e\u0436\u0438\u0434\u0430\u043d\u043d\u043e \u0437\u0430\u043a\u0440\u044b\u043b\u043e\u0441\u044c"
+
+    const-string v5, "Aplikasi berhenti tiba-tiba"
+
+    invoke-static {p0, v3, v4, v5}, Lcom/skyport/bundleworkshop/SfUi;->t(Lcom/skyport/bundleworkshop/MainActivity;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v3
+
+    invoke-virtual {v2, v3}, Landroid/app/AlertDialog$Builder;->setTitle(Ljava/lang/CharSequence;)Landroid/app/AlertDialog$Builder;
+
+    invoke-virtual {v2, v1}, Landroid/app/AlertDialog$Builder;->setMessage(Ljava/lang/CharSequence;)Landroid/app/AlertDialog$Builder;
+
+    const-string v1, "Close"
+
+    const-string v3, "\u0417\u0430\u043a\u0440\u044b\u0442\u044c"
+
+    const-string v4, "Tutup"
+
+    invoke-static {p0, v1, v3, v4}, Lcom/skyport/bundleworkshop/SfUi;->t(Lcom/skyport/bundleworkshop/MainActivity;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v1
+
+    const/4 v3, 0x0
+
+    invoke-virtual {v2, v1, v3}, Landroid/app/AlertDialog$Builder;->setNegativeButton(Ljava/lang/CharSequence;Landroid/content/DialogInterface$OnClickListener;)Landroid/app/AlertDialog$Builder;
+
+    const-string v1, "Copy report"
+
+    const-string v3, "\u041a\u043e\u043f\u0438\u0440\u043e\u0432\u0430\u0442\u044c \u043e\u0442\u0447\u0451\u0442"
+
+    const-string v4, "Salin laporan"
+
+    invoke-static {p0, v1, v3, v4}, Lcom/skyport/bundleworkshop/SfUi;->t(Lcom/skyport/bundleworkshop/MainActivity;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v1
+
+    new-instance v3, Lcom/skyport/bundleworkshop/SfUi$2;
+
+    invoke-direct {v3, p0, v0}, Lcom/skyport/bundleworkshop/SfUi$2;-><init>(Lcom/skyport/bundleworkshop/MainActivity;Ljava/lang/String;)V
+
+    invoke-virtual {v2, v1, v3}, Landroid/app/AlertDialog$Builder;->setPositiveButton(Ljava/lang/CharSequence;Landroid/content/DialogInterface$OnClickListener;)Landroid/app/AlertDialog$Builder;
+
+    invoke-static {v2}, Lcom/skyport/bundleworkshop/SfUi;->show(Landroid/app/AlertDialog$Builder;)Landroid/app/AlertDialog;
+    :try_end_0
+    .catchall {:try_start_0 .. :try_end_0} :catchall_0
+
+    goto :goto_2
+
+    :catchall_0
+    move-exception p0
+
+    :goto_2
+    return-void
 .end method
 
 .method public static onBack(Lcom/skyport/bundleworkshop/MainActivity;)Z
@@ -2991,11 +3234,13 @@
 
     new-instance v1, Landroid/graphics/drawable/ColorDrawable;
 
-    iget p0, p0, Lcom/skyport/bundleworkshop/MainActivity;->u0:I
+    iget v2, p0, Lcom/skyport/bundleworkshop/MainActivity;->u0:I
 
-    invoke-direct {v1, p0}, Landroid/graphics/drawable/ColorDrawable;-><init>(I)V
+    invoke-direct {v1, v2}, Landroid/graphics/drawable/ColorDrawable;-><init>(I)V
 
     invoke-virtual {v0, v1}, Landroid/view/Window;->setBackgroundDrawable(Landroid/graphics/drawable/Drawable;)V
+
+    invoke-static {p0}, Lcom/skyport/bundleworkshop/SfUi;->installCrashReporter(Lcom/skyport/bundleworkshop/MainActivity;)V
 
     return-void
 .end method
@@ -3003,9 +3248,9 @@
 .method private static press(Landroid/view/View;)V
     .locals 1
 
-    new-instance v0, Lcom/skyport/bundleworkshop/SfUi$12;
+    new-instance v0, Lcom/skyport/bundleworkshop/SfUi$14;
 
-    invoke-direct {v0}, Lcom/skyport/bundleworkshop/SfUi$12;-><init>()V
+    invoke-direct {v0}, Lcom/skyport/bundleworkshop/SfUi$14;-><init>()V
 
     invoke-virtual {p0, v0}, Landroid/view/View;->setOnTouchListener(Landroid/view/View$OnTouchListener;)V
 
@@ -3233,9 +3478,9 @@
     :cond_2
     invoke-virtual {v5, v2}, Landroid/widget/TextView;->setClickable(Z)V
 
-    new-instance v2, Lcom/skyport/bundleworkshop/SfUi$8;
+    new-instance v2, Lcom/skyport/bundleworkshop/SfUi$10;
 
-    invoke-direct {v2, p3, v1}, Lcom/skyport/bundleworkshop/SfUi$8;-><init>(Lcom/skyport/bundleworkshop/SfUi$Pick;I)V
+    invoke-direct {v2, p3, v1}, Lcom/skyport/bundleworkshop/SfUi$10;-><init>(Lcom/skyport/bundleworkshop/SfUi$Pick;I)V
 
     invoke-virtual {v5, v2}, Landroid/widget/TextView;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
@@ -3394,9 +3639,9 @@
 
     move-result v3
 
-    new-instance v4, Lcom/skyport/bundleworkshop/SfUi$6;
+    new-instance v4, Lcom/skyport/bundleworkshop/SfUi$8;
 
-    invoke-direct {v4, p0}, Lcom/skyport/bundleworkshop/SfUi$6;-><init>(Lcom/skyport/bundleworkshop/MainActivity;)V
+    invoke-direct {v4, p0}, Lcom/skyport/bundleworkshop/SfUi$8;-><init>(Lcom/skyport/bundleworkshop/MainActivity;)V
 
     invoke-static {p0, v1, v3, v4}, Lcom/skyport/bundleworkshop/SfUi;->segmented(Lcom/skyport/bundleworkshop/MainActivity;[Ljava/lang/String;ILcom/skyport/bundleworkshop/SfUi$Pick;)Landroid/view/View;
 
@@ -3451,9 +3696,9 @@
     move-result v2
 
     :cond_0
-    new-instance v3, Lcom/skyport/bundleworkshop/SfUi$7;
+    new-instance v3, Lcom/skyport/bundleworkshop/SfUi$9;
 
-    invoke-direct {v3, p0}, Lcom/skyport/bundleworkshop/SfUi$7;-><init>(Lcom/skyport/bundleworkshop/MainActivity;)V
+    invoke-direct {v3, p0}, Lcom/skyport/bundleworkshop/SfUi$9;-><init>(Lcom/skyport/bundleworkshop/MainActivity;)V
 
     invoke-static {p0, v1, v2, v3}, Lcom/skyport/bundleworkshop/SfUi;->segmented(Lcom/skyport/bundleworkshop/MainActivity;[Ljava/lang/String;ILcom/skyport/bundleworkshop/SfUi$Pick;)Landroid/view/View;
 
@@ -3559,9 +3804,9 @@
 
     invoke-static {p0}, Lcom/skyport/bundleworkshop/SfUi;->hideBars(Lcom/skyport/bundleworkshop/MainActivity;)V
 
-    new-instance v0, Lcom/skyport/bundleworkshop/SfUi$4;
+    new-instance v0, Lcom/skyport/bundleworkshop/SfUi$6;
 
-    invoke-direct {v0, p0}, Lcom/skyport/bundleworkshop/SfUi$4;-><init>(Lcom/skyport/bundleworkshop/MainActivity;)V
+    invoke-direct {v0, p0}, Lcom/skyport/bundleworkshop/SfUi$6;-><init>(Lcom/skyport/bundleworkshop/MainActivity;)V
 
     invoke-virtual {p1, v0}, Landroid/widget/LinearLayout;->post(Ljava/lang/Runnable;)Z
 
@@ -3732,9 +3977,9 @@
 
     invoke-virtual {v0, v1}, Landroid/widget/FrameLayout;->setContentDescription(Ljava/lang/CharSequence;)V
 
-    new-instance v1, Lcom/skyport/bundleworkshop/SfUi$3;
+    new-instance v1, Lcom/skyport/bundleworkshop/SfUi$5;
 
-    invoke-direct {v1, p0}, Lcom/skyport/bundleworkshop/SfUi$3;-><init>(Lcom/skyport/bundleworkshop/MainActivity;)V
+    invoke-direct {v1, p0}, Lcom/skyport/bundleworkshop/SfUi$5;-><init>(Lcom/skyport/bundleworkshop/MainActivity;)V
 
     invoke-virtual {v0, v1}, Landroid/widget/FrameLayout;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 

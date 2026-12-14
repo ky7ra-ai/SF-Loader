@@ -3,12 +3,12 @@
 .source "SfUi.java"
 
 # interfaces
-.implements Landroid/view/View$OnTouchListener;
+.implements Landroid/view/View$OnClickListener;
 
 
 # annotations
 .annotation system Ldalvik/annotation/EnclosingMethod;
-    value = Lcom/skyport/bundleworkshop/SfUi;->press(Landroid/view/View;)V
+    value = Lcom/skyport/bundleworkshop/SfUi;->about(Lcom/skyport/bundleworkshop/MainActivity;Landroid/widget/LinearLayout;)V
 .end annotation
 
 .annotation system Ldalvik/annotation/InnerClass;
@@ -17,9 +17,20 @@
 .end annotation
 
 
+# instance fields
+.field final synthetic val$a:Lcom/skyport/bundleworkshop/MainActivity;
+
+
 # direct methods
-.method constructor <init>()V
+.method constructor <init>(Lcom/skyport/bundleworkshop/MainActivity;)V
     .locals 0
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "()V"
+        }
+    .end annotation
+
+    iput-object p1, p0, Lcom/skyport/bundleworkshop/SfUi$12;->val$a:Lcom/skyport/bundleworkshop/MainActivity;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
@@ -28,74 +39,55 @@
 
 
 # virtual methods
-.method public onTouch(Landroid/view/View;Landroid/view/MotionEvent;)Z
-    .locals 2
+.method public onClick(Landroid/view/View;)V
+    .locals 4
 
-    invoke-virtual {p2}, Landroid/view/MotionEvent;->getActionMasked()I
+    :try_start_0
+    new-instance p1, Landroid/content/Intent;
 
-    move-result p2
+    const-string v0, "android.intent.action.VIEW"
 
-    if-nez p2, :cond_0
+    const-string v1, "https://github.com/ky7ra-ai/SF-Loader/releases"
 
-    invoke-virtual {p1}, Landroid/view/View;->animate()Landroid/view/ViewPropertyAnimator;
+    invoke-static {v1}, Landroid/net/Uri;->parse(Ljava/lang/String;)Landroid/net/Uri;
 
-    move-result-object p1
+    move-result-object v1
 
-    const p2, 0x3f7851ec    # 0.97f
+    invoke-direct {p1, v0, v1}, Landroid/content/Intent;-><init>(Ljava/lang/String;Landroid/net/Uri;)V
 
-    invoke-virtual {p1, p2}, Landroid/view/ViewPropertyAnimator;->scaleX(F)Landroid/view/ViewPropertyAnimator;
+    iget-object v0, p0, Lcom/skyport/bundleworkshop/SfUi$12;->val$a:Lcom/skyport/bundleworkshop/MainActivity;
 
-    move-result-object p1
-
-    invoke-virtual {p1, p2}, Landroid/view/ViewPropertyAnimator;->scaleY(F)Landroid/view/ViewPropertyAnimator;
-
-    move-result-object p1
-
-    const-wide/16 v0, 0x5a
-
-    invoke-virtual {p1, v0, v1}, Landroid/view/ViewPropertyAnimator;->setDuration(J)Landroid/view/ViewPropertyAnimator;
-
-    move-result-object p1
-
-    invoke-virtual {p1}, Landroid/view/ViewPropertyAnimator;->start()V
+    invoke-virtual {v0, p1}, Lcom/skyport/bundleworkshop/MainActivity;->startActivity(Landroid/content/Intent;)V
+    :try_end_0
+    .catch Ljava/lang/Exception; {:try_start_0 .. :try_end_0} :catch_0
 
     goto :goto_0
 
-    :cond_0
-    const/4 v0, 0x1
+    :catch_0
+    move-exception p1
 
-    if-eq p2, v0, :cond_1
+    iget-object p1, p0, Lcom/skyport/bundleworkshop/SfUi$12;->val$a:Lcom/skyport/bundleworkshop/MainActivity;
 
-    const/4 v0, 0x3
+    iget-object v0, p0, Lcom/skyport/bundleworkshop/SfUi$12;->val$a:Lcom/skyport/bundleworkshop/MainActivity;
 
-    if-ne p2, v0, :cond_2
+    const-string v1, "\u0412\u0435\u0431-\u0431\u0440\u0430\u0443\u0437\u0435\u0440 \u043d\u0435\u0434\u043e\u0441\u0442\u0443\u043f\u0435\u043d"
 
-    :cond_1
-    invoke-virtual {p1}, Landroid/view/View;->animate()Landroid/view/ViewPropertyAnimator;
+    const-string v2, "Browser web tidak tersedia"
 
-    move-result-object p1
+    const-string v3, "No web browser available"
 
-    const/high16 p2, 0x3f800000    # 1.0f
+    invoke-static {v0, v3, v1, v2}, Lcom/skyport/bundleworkshop/SfUi;->access$100(Lcom/skyport/bundleworkshop/MainActivity;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 
-    invoke-virtual {p1, p2}, Landroid/view/ViewPropertyAnimator;->scaleX(F)Landroid/view/ViewPropertyAnimator;
+    move-result-object v0
 
-    move-result-object p1
+    const/4 v1, 0x0
 
-    invoke-virtual {p1, p2}, Landroid/view/ViewPropertyAnimator;->scaleY(F)Landroid/view/ViewPropertyAnimator;
-
-    move-result-object p1
-
-    const-wide/16 v0, 0x8c
-
-    invoke-virtual {p1, v0, v1}, Landroid/view/ViewPropertyAnimator;->setDuration(J)Landroid/view/ViewPropertyAnimator;
+    invoke-static {p1, v0, v1}, Landroid/widget/Toast;->makeText(Landroid/content/Context;Ljava/lang/CharSequence;I)Landroid/widget/Toast;
 
     move-result-object p1
 
-    invoke-virtual {p1}, Landroid/view/ViewPropertyAnimator;->start()V
+    invoke-virtual {p1}, Landroid/widget/Toast;->show()V
 
-    :cond_2
     :goto_0
-    const/4 p1, 0x0
-
-    return p1
+    return-void
 .end method

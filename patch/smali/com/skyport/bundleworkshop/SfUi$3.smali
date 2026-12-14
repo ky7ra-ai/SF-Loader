@@ -8,7 +8,7 @@
 
 # annotations
 .annotation system Ldalvik/annotation/EnclosingMethod;
-    value = Lcom/skyport/bundleworkshop/SfUi;->workHeader(Lcom/skyport/bundleworkshop/MainActivity;Landroid/widget/LinearLayout;)V
+    value = Lcom/skyport/bundleworkshop/SfUi;->confirmExit(Lcom/skyport/bundleworkshop/MainActivity;)V
 .end annotation
 
 .annotation system Ldalvik/annotation/InnerClass;
@@ -18,11 +18,11 @@
 
 
 # instance fields
-.field final synthetic val$a:Lcom/skyport/bundleworkshop/MainActivity;
+.field final synthetic val$d:Landroid/app/Dialog;
 
 
 # direct methods
-.method constructor <init>(Lcom/skyport/bundleworkshop/MainActivity;)V
+.method constructor <init>(Landroid/app/Dialog;)V
     .locals 0
     .annotation system Ldalvik/annotation/Signature;
         value = {
@@ -30,7 +30,7 @@
         }
     .end annotation
 
-    iput-object p1, p0, Lcom/skyport/bundleworkshop/SfUi$3;->val$a:Lcom/skyport/bundleworkshop/MainActivity;
+    iput-object p1, p0, Lcom/skyport/bundleworkshop/SfUi$3;->val$d:Landroid/app/Dialog;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
@@ -40,42 +40,11 @@
 
 # virtual methods
 .method public onClick(Landroid/view/View;)V
-    .locals 4
+    .locals 0
 
-    iget-object p1, p0, Lcom/skyport/bundleworkshop/SfUi$3;->val$a:Lcom/skyport/bundleworkshop/MainActivity;
+    iget-object p1, p0, Lcom/skyport/bundleworkshop/SfUi$3;->val$d:Landroid/app/Dialog;
 
-    iget-boolean p1, p1, Lcom/skyport/bundleworkshop/MainActivity;->k:Z
-
-    if-eqz p1, :cond_0
-
-    iget-object p1, p0, Lcom/skyport/bundleworkshop/SfUi$3;->val$a:Lcom/skyport/bundleworkshop/MainActivity;
-
-    iget-object v0, p0, Lcom/skyport/bundleworkshop/SfUi$3;->val$a:Lcom/skyport/bundleworkshop/MainActivity;
-
-    const-string v1, "\u0412\u044b\u043f\u043e\u043b\u043d\u044f\u0435\u0442\u0441\u044f \u043e\u043f\u0435\u0440\u0430\u0446\u0438\u044f"
-
-    const-string v2, "Operasi sedang berlangsung"
-
-    const-string v3, "Operation in progress"
-
-    invoke-static {v0, v3, v1, v2}, Lcom/skyport/bundleworkshop/SfUi;->access$000(Lcom/skyport/bundleworkshop/MainActivity;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
-
-    move-result-object v0
-
-    const/4 v1, 0x0
-
-    invoke-static {p1, v0, v1}, Landroid/widget/Toast;->makeText(Landroid/content/Context;Ljava/lang/CharSequence;I)Landroid/widget/Toast;
-
-    move-result-object p1
-
-    invoke-virtual {p1}, Landroid/widget/Toast;->show()V
-
-    return-void
-
-    :cond_0
-    iget-object p1, p0, Lcom/skyport/bundleworkshop/SfUi$3;->val$a:Lcom/skyport/bundleworkshop/MainActivity;
-
-    invoke-static {p1}, Lcom/skyport/bundleworkshop/SfUi;->onBack(Lcom/skyport/bundleworkshop/MainActivity;)Z
+    invoke-virtual {p1}, Landroid/app/Dialog;->dismiss()V
 
     return-void
 .end method
