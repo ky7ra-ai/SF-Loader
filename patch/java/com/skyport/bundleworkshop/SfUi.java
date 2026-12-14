@@ -48,7 +48,7 @@ public final class SfUi {
     static final int IC_ARROW = 0x7f010009;
     static final int IC_BOOK = 0x7f01000a;
     static final int IC_REFRESH = 0x7f01000b;
-    static final int IC_PEOPLE = 0x7f01000c; // kept so resource ids stay stable (unused)
+    static final int IC_PEOPLE = 0x7f01000c;
     static final int IC_CHEV = 0x7f01000d;
     static final int IC_BACK = 0x7f01000e;
 
@@ -186,10 +186,10 @@ public final class SfUi {
         bg.setStroke(dp(a, 1), a.x0);
         card.setBackground(bg);
 
-        card.addView(text(a, t(a, "Exit app?", "Выйти из приложения?", "Keluar dari aplikasi?"),
+        card.addView(text(a, t(a, "Exit the application?", "Выйти из приложения?", "Keluar dari aplikasi?"),
                 20, a.y0, Typeface.create("sans-serif-medium", Typeface.NORMAL)));
-        TextView msg = text(a, t(a, "Do you want to close SF2 TOOLS?",
-                "Закрыть SF2 TOOLS?", "Tutup SF2 TOOLS sekarang?"), 14, a.z0, Typeface.DEFAULT);
+        TextView msg = text(a, t(a, "Are you sure you want to close SF2 TOOLS?",
+                "Вы действительно хотите закрыть SF2 TOOLS?", "Apakah Anda yakin ingin menutup SF2 TOOLS?"), 14, a.z0, Typeface.DEFAULT);
         LinearLayout.LayoutParams ml = new LinearLayout.LayoutParams(-1, -2);
         ml.topMargin = dp(a, 8);
         card.addView(msg, ml);
@@ -256,8 +256,8 @@ public final class SfUi {
             @Override
             public void onClick(View v) {
                 if (a.k) {
-                    Toast.makeText(a, t(a, "Operation in progress", "Идёт операция",
-                            "Operasi sedang berjalan"), Toast.LENGTH_SHORT).show();
+                    Toast.makeText(a, t(a, "Operation in progress", "Выполняется операция",
+                            "Operasi sedang berlangsung"), Toast.LENGTH_SHORT).show();
                     return;
                 }
                 onBack(a);
@@ -395,7 +395,7 @@ public final class SfUi {
         top.addView(names, nl);
         body.addView(top, new LinearLayout.LayoutParams(-1, -2));
 
-        TextView head = text(a, t(a, "What do you want to do?", "Что будем делать?", "Mau melakukan apa?"),
+        TextView head = text(a, t(a, "What would you like to do?", "Что вы хотите сделать?", "Apa yang ingin Anda lakukan?"),
                 34, a.y0, Typeface.create("sans-serif-light", Typeface.NORMAL));
         head.setLineSpacing(0, 0.95f);
         LinearLayout.LayoutParams hl = new LinearLayout.LayoutParams(-1, -2);
@@ -405,18 +405,18 @@ public final class SfUi {
 
         addCard(a, body, bigCard(a, true,
                 t(a, "Open", "Открыть", "Buka"),
-                t(a, "Browse and edit existing bundles", "Просмотр и правка готовых бандлов",
-                        "Jelajahi dan edit bundle yang ada"), IC_FOLDER, 0));
+                t(a, "Browse and edit existing bundles", "Просмотр и редактирование готовых бандлов",
+                        "Jelajahi dan edit bundle yang sudah ada"), IC_FOLDER, 0));
         addCard(a, body, bigCard(a, false,
                 t(a, "Create", "Создать", "Buat"),
-                t(a, "Build a new bundle from your files", "Собрать новый бандл из ваших файлов",
-                        "Buat bundle baru dari file kamu"), IC_ADD, 1));
+                t(a, "Build a new bundle from your files", "Сборка нового бандла из ваших файлов",
+                        "Buat bundle baru dari file Anda"), IC_ADD, 1));
 
         View spacer = new View(a);
         body.addView(spacer, new LinearLayout.LayoutParams(-1, 0, 1f));
-        TextView foot = text(a, t(a, "Everything runs offline on your device",
-                "Всё работает офлайн на вашем устройстве",
-                "Semua berjalan offline di perangkatmu"), 12, a.z0, Typeface.DEFAULT);
+        TextView foot = text(a, t(a, "All processing is done offline, on your device",
+                "Вся обработка выполняется офлайн, на вашем устройстве",
+                "Seluruh proses berjalan offline di perangkat Anda"), 12, a.z0, Typeface.DEFAULT);
         foot.setGravity(Gravity.CENTER);
         LinearLayout.LayoutParams fl = new LinearLayout.LayoutParams(-1, -2);
         fl.topMargin = dp(a, 18);
@@ -588,9 +588,9 @@ public final class SfUi {
         head.addView(name, nl);
         info.addView(head);
         TextView desc = text(a, t(a,
-                "Offline editor for Shadow Fight 2 Unity bundles. Open, export, replace and rebuild resources, textures, audio and XML right on your device.",
-                "Офлайн-редактор Unity-бандлов Shadow Fight 2. Открывайте, экспортируйте, заменяйте и пересобирайте ресурсы, текстуры, звуки и XML прямо на устройстве.",
-                "Editor offline untuk bundle Unity Shadow Fight 2. Buka, ekspor, ganti, dan bangun ulang resource, tekstur, audio, dan XML langsung di perangkatmu."),
+                "A professional offline editor for Shadow Fight 2 Unity bundles. Open, export, replace and rebuild resources, textures, audio and XML directly on your device.",
+                "Профессиональный офлайн-редактор Unity-бандлов Shadow Fight 2. Открывайте, экспортируйте, заменяйте и пересобирайте ресурсы, текстуры, аудио и XML прямо на устройстве.",
+                "Editor offline profesional untuk bundle Unity Shadow Fight 2. Buka, ekspor, ganti, dan bangun ulang resource, tekstur, audio, serta XML langsung di perangkat Anda."),
                 14, a.z0, Typeface.DEFAULT);
         desc.setLineSpacing(0, 1.1f);
         LinearLayout.LayoutParams dl = new LinearLayout.LayoutParams(-1, -2);
@@ -599,8 +599,8 @@ public final class SfUi {
         addBlock(a, body, info);
 
         addBlock(a, body, linkRow(a, IC_BOOK, false,
-                t(a, "Workshop Guide", "Руководство", "Panduan Workshop"),
-                t(a, "How to use the tools", "Как пользоваться инструментами", "Cara menggunakan alat-alatnya"),
+                t(a, "Workshop Guide", "Руководство Workshop", "Panduan Workshop"),
+                t(a, "Learn how to use the tools", "Как работать с инструментами", "Pelajari cara menggunakan alat ini"),
                 new View.OnClickListener() {
                     @Override
                     public void onClick(View v) {
@@ -609,7 +609,7 @@ public final class SfUi {
                 }));
         addBlock(a, body, linkRow(a, IC_REFRESH, true,
                 t(a, "Check for updates", "Проверить обновления", "Periksa pembaruan"),
-                t(a, "Opens the releases page", "Откроет страницу релизов", "Membuka halaman rilis"),
+                t(a, "Opens the releases page in your browser", "Откроет страницу релизов в браузере", "Membuka halaman rilis di browser Anda"),
                 new View.OnClickListener() {
                     @Override
                     public void onClick(View v) {
@@ -617,11 +617,14 @@ public final class SfUi {
                             Intent i = new Intent(Intent.ACTION_VIEW, Uri.parse(UPDATE_URL));
                             a.startActivity(i);
                         } catch (Exception e) {
-                            Toast.makeText(a, t(a, "No browser found", "Браузер не найден",
-                                    "Browser tidak ditemukan"), Toast.LENGTH_SHORT).show();
+                            Toast.makeText(a, t(a, "No web browser available", "Веб-браузер недоступен",
+                                    "Browser web tidak tersedia"), Toast.LENGTH_SHORT).show();
                         }
                     }
                 }));
+
+        addBlock(a, body, linkRow(a, IC_PEOPLE, false,
+                t(a, "Developer", "Разработчик", "Pengembang"), "Versixty", null));
 
         body.addView(new View(a), new LinearLayout.LayoutParams(-1, 0, 1f));
         TextView ver = text(a, t(a, "Version ", "Версия ", "Versi ") + versionName(a), 13, a.z0, Typeface.DEFAULT);
@@ -666,13 +669,16 @@ public final class SfUi {
         tl.leftMargin = dp(a, 14);
         row.addView(texts, tl);
 
+        row.setContentDescription(title + ", " + sub);
+        if (click == null) {
+            return row;      // plain information row
+        }
         ImageView chev = new ImageView(a);
         chev.setImageResource(IC_CHEV);
         chev.setColorFilter(a.z0, PorterDuff.Mode.SRC_IN);
         row.addView(chev, new LinearLayout.LayoutParams(dp(a, 22), dp(a, 22)));
 
         row.setClickable(true);
-        row.setContentDescription(title);
         row.setOnClickListener(click);
         press(row);
         return row;

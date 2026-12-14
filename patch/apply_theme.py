@@ -170,8 +170,66 @@ for rel, expected in (("com/skyport/bundleworkshop/BundleJobService.smali", 2), 
     if s.count("SF2 Bundle Workshop") != expected:
         sys.exit(f"[abort] app name in {rel}: expected {expected}, found {s.count('SF2 Bundle Workshop')}")
     write(f, s.replace("SF2 Bundle Workshop", "SF2 TOOLS"))
+VERSION = "vrsxy-1.0"
 f = SMALI / "a/X0.smali"
-write(f, sub_once(read(f), '"Bundle Workshop 0.16.13 RC / "', '"SF2 TOOLS 0.16.13 RC / "', "report header"))
+write(f, sub_once(read(f), '"Bundle Workshop 0.16.13 RC / "', f'"SF2 TOOLS {VERSION} / "', "report header"))
+f = SMALI / "a/M.smali"
+write(f, sub_once(read(f), "SF2 TOOLS \\u00b7 0.16.13 RC", f"SF2 TOOLS \\u00b7 {VERSION}", "credits version line"))
+yml = OUT / "apktool.yml"
+write(yml, sub_once(read(yml), "versionName: 0.16.13-rc", f"versionName: {VERSION}", "versionName"))
+
+# 9b) professional wording: rewrite the English (and where listed, Russian) literals of w0(en, ru, third) calls
+import json, re
+STR = json.loads((HERE / "strings_pro.json").read_text(encoding="utf-8"))
+
+
+def smali_dec(s):
+    return re.sub(r'\\(u[0-9a-fA-F]{4}|.)', lambda m: chr(int(m.group(1)[1:], 16)) if m.group(1)[0] == "u" and len(m.group(1)) == 5
+                  else {"n": "\n", "t": "\t", "r": "\r"}.get(m.group(1), m.group(1)), s)
+
+
+def smali_enc(s):
+    out = []
+    for ch in s:
+        if ch == "\\": out.append("\\\\")
+        elif ch == '"': out.append('\\"')
+        elif ch == "\n": out.append("\\n")
+        elif ch == "\t": out.append("\\t")
+        elif ord(ch) > 126: out.append("\\u%04x" % ord(ch))
+        else: out.append(ch)
+    return "".join(out)
+
+
+STRMAP = {e["old_en"]: e for e in STR}
+CONST = re.compile(r'^(\s*const-string [vp]\d+, ")((?:[^"\\]|\\.)*)(")\s*$')
+hits = {}
+for sf in SMALI.rglob("*.smali"):
+    lines = read(sf).split("\n")
+    changed = False
+    for i, line in enumerate(lines):
+        m = CONST.match(line)
+        if not m:
+            continue
+        e = STRMAP.get(smali_dec(m.group(2)))
+        if not e:
+            continue
+        lo, hi = max(0, i - 10), min(len(lines), i + 14)
+        if not any("->w0(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)" in x for x in lines[i:hi]):
+            continue
+        # the Russian literal of the same call sits within a few lines (the order of the three constants varies)
+        for j in range(lo, hi):
+            mj = CONST.match(lines[j])
+            if j != i and mj and smali_dec(mj.group(2)) == e["old_ru"]:
+                lines[j] = mj.group(1) + smali_enc(e["new_ru"]) + mj.group(3)
+                break
+        lines[i] = m.group(1) + smali_enc(e["new_en"]) + m.group(3)
+        hits[e["old_en"]] = hits.get(e["old_en"], 0) + 1
+        changed = True
+    if changed:
+        write(sf, "\n".join(lines))
+missing = [k for k in STRMAP if k not in hits]
+if missing:
+    sys.exit(f"[abort] string(s) not found in smali: {missing}")
 
 # ---------------------------------------------------------- other smali files
 u = SMALI / "a/u.smali"

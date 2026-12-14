@@ -1,0 +1,206 @@
+[
+ {
+  "old_en": "Working…",
+  "old_ru": "Обработка…",
+  "new_en": "Processing…",
+  "new_ru": "Обработка…"
+ },
+ {
+  "old_en": "Playback unavailable: ",
+  "old_ru": "Не удалось воспроизвести: ",
+  "new_en": "Audio playback failed: ",
+  "new_ru": "Не удалось воспроизвести аудио: "
+ },
+ {
+  "old_en": "Main team representative",
+  "old_ru": "Главный представитель команды",
+  "new_en": "Project lead",
+  "new_ru": "Руководитель проекта"
+ },
+ {
+  "old_en": "Free, unofficial tool. Not affiliated with Nekki.",
+  "old_ru": "Бесплатный неофициальный инструмент. Не связан с Nekki.",
+  "new_en": "Free, unofficial tool. Not affiliated with or endorsed by Nekki.",
+  "new_ru": "Бесплатный неофициальный инструмент. Не связан с Nekki и не одобрен компанией."
+ },
+ {
+  "old_en": "Image folder",
+  "old_ru": "Путь изображений",
+  "new_en": "Image path",
+  "new_ru": "Путь для изображений"
+ },
+ {
+  "old_en": "Audio folder",
+  "old_ru": "Путь звуков / музыки",
+  "new_en": "Audio path",
+  "new_ru": "Путь для аудио"
+ },
+ {
+  "old_en": "XML / files folder",
+  "old_ru": "Путь XML / файлов",
+  "new_en": "XML / file path",
+  "new_ru": "Путь для XML и файлов"
+ },
+ {
+  "old_en": "ZIP uses its own paths",
+  "old_ru": "ZIP сохраняет свои пути",
+  "new_en": "ZIP files keep their own paths",
+  "new_ru": "Файлы ZIP сохраняют собственные пути"
+ },
+ {
+  "old_en": "Auto: locations/effects 1, UI/Users 100. Original PPU metadata takes priority.",
+  "old_ru": "Авто: локации/эффекты 1, UI/Users 100. Исходный PPU имеет приоритет.",
+  "new_en": "Auto: Locations/Effects = 1, UI/Users = 100. Existing PPU metadata takes precedence.",
+  "new_ru": "Авто: локации и эффекты — 1, UI/Users — 100. Имеющиеся метаданные PPU имеют приоритет."
+ },
+ {
+  "old_en": "Encrypt new XML",
+  "old_ru": "Шифровать новые XML",
+  "new_en": "Encrypt new XML files",
+  "new_ru": "Шифровать новые XML-файлы"
+ },
+ {
+  "old_en": "No bundle",
+  "old_ru": "Бандл не открыт",
+  "new_en": "No bundle loaded",
+  "new_ru": "Бандл не загружен"
+ },
+ {
+  "old_en": "Open bundles: ",
+  "old_ru": "Открыто бандлов: ",
+  "new_en": "Bundles open: ",
+  "new_ru": "Открыто бандлов: "
+ },
+ {
+  "old_en": "Workspace was closed. Open the bundles again.",
+  "old_ru": "Рабочая область закрыта. Откройте бандлы снова.",
+  "new_en": "The workspace was closed. Please reopen your bundles.",
+  "new_ru": "Рабочая область закрыта. Откройте бандлы заново."
+ },
+ {
+  "old_en": "Build again",
+  "old_ru": "Соберите бандл повторно",
+  "new_en": "Rebuild",
+  "new_ru": "Пересобрать"
+ },
+ {
+  "old_en": "Open another bundle? Unsaved changes will be lost.",
+  "old_ru": "Открыть другой бандл? Несохранённые изменения будут потеряны.",
+  "new_en": "Open another bundle? Any unsaved changes will be lost.",
+  "new_ru": "Открыть другой бандл? Все несохранённые изменения будут потеряны."
+ },
+ {
+  "old_en": "Choose UnityFS files or a ZIP with bundles in any subfolder. Multiple files open together for browsing; ZIP export is manual. Leave version blank for automatic detection.",
+  "old_ru": "Выберите UnityFS или ZIP с бандлами в любых подпапках. Несколько файлов открываются для общего просмотра; экспорт ZIP запускается отдельно. Пустая версия — автоопределение.",
+  "new_en": "Select UnityFS files, or a ZIP archive containing bundles in any subfolder. Multiple files open together for browsing; ZIP export is a manual action. Leave the version field empty for automatic detection.",
+  "new_ru": "Выберите файлы UnityFS или ZIP-архив с бандлами в любых подпапках. Несколько файлов открываются вместе для просмотра; экспорт в ZIP выполняется вручную. Оставьте поле версии пустым для автоматического определения."
+ },
+ {
+  "old_en": "Exact Unity version is a reader override, not a format conversion. Legacy SerializedFile v17–21: export only.",
+  "old_ru": "Точная версия Unity задаёт режим чтения, не конвертацию. Старые SerializedFile v17–21: только просмотр и экспорт.",
+  "new_en": "Specifying a Unity version overrides how the file is read; it does not convert the format. Legacy SerializedFile v17–21: export only.",
+  "new_ru": "Указание версии Unity меняет способ чтения файла, но не конвертирует формат. Старые SerializedFile v17–21: только экспорт."
+ },
+ {
+  "old_en": "Audio preview unavailable. Original file can be saved in Open mode.",
+  "old_ru": "Предпросмотр аудио недоступен. Оригинал можно скачать в режиме открытия.",
+  "new_en": "Audio preview is unavailable. The original file can be saved from Open mode.",
+  "new_ru": "Предпросмотр аудио недоступен. Исходный файл можно сохранить в режиме «Открыть»."
+ },
+ {
+  "old_en": "Delete selected resources? ",
+  "old_ru": "Удалить ресурсы? ",
+  "new_en": "Delete the selected resources? ",
+  "new_ru": "Удалить выбранные ресурсы? "
+ },
+ {
+  "old_en": "Learn how to open and create SF2 bundles? You can reopen this guide with ?.",
+  "old_ru": "Открыть обучение по работе с бандлами SF2? Оно также доступно через ?.",
+  "new_en": "Would you like a quick tour of opening and creating SF2 bundles? The guide is always available under About → Workshop Guide.",
+  "new_ru": "Хотите быстро познакомиться с открытием и созданием бандлов SF2? Руководство всегда доступно в разделе «О приложении» → «Руководство Workshop»."
+ },
+ {
+  "old_en": "Hold for full path",
+  "old_ru": "Удерживайте для полного пути",
+  "new_en": "Press and hold to view the full path",
+  "new_ru": "Нажмите и удерживайте, чтобы увидеть полный путь"
+ },
+ {
+  "old_en": "; raw audio: ",
+  "old_ru": "; исходное аудио: ",
+  "new_en": "; original audio: ",
+  "new_ru": "; исходное аудио: "
+ },
+ {
+  "old_en": "Choose the already decoded XML for this exact resource. This is a read-only preview association, not automatic decryption. Original bundle bytes stay unchanged.",
+  "old_ru": "Выберите уже расшифрованный XML именно этого ресурса. Это привязка для просмотра, а не автоматическая расшифровка. Исходный бандл не изменится.",
+  "new_en": "Select the already-decoded XML for this exact resource. This is a read-only preview link, not automatic decryption. The original bundle data remains unchanged.",
+  "new_ru": "Выберите уже расшифрованный XML для этого ресурса. Это привязка только для просмотра, а не автоматическая расшифровка. Исходные данные бандла не изменяются."
+ },
+ {
+  "old_en": "Nothing yet",
+  "old_ru": "Пока пусто",
+  "new_en": "No items yet",
+  "new_ru": "Элементов пока нет"
+ },
+ {
+  "old_en": "Learn step by step, or choose a topic. No files are changed by this guide.",
+  "old_ru": "Пройдите обучение по шагам или выберите тему. Руководство не изменяет файлы.",
+  "new_en": "Follow the steps in order or jump to a topic. This guide never modifies your files.",
+  "new_ru": "Следуйте шагам по порядку или перейдите к нужной теме. Руководство никогда не изменяет ваши файлы."
+ },
+ {
+  "old_en": "Profiles saved. Reopen a bundle to refresh classification.",
+  "old_ru": "Профили сохранены. Откройте бандл заново для обновления категорий.",
+  "new_en": "Profiles saved. Reopen the bundle to apply the new classification.",
+  "new_ru": "Профили сохранены. Откройте бандл заново, чтобы применить новую классификацию."
+ },
+ {
+  "old_en": "PPU must be a positive number or blank for Auto",
+  "old_ru": "PPU: положительное число или пустое поле для Авто",
+  "new_en": "PPU must be a positive number, or left empty for Auto.",
+  "new_ru": "PPU должно быть положительным числом или оставьте поле пустым для автоматического режима."
+ },
+ {
+  "old_en": "No selected resources",
+  "old_ru": "Нет выбранных ресурсов",
+  "new_en": "No resources selected",
+  "new_ru": "Ресурсы не выбраны"
+ },
+ {
+  "old_en": "This bundle contains old partial UI atlas aliases that can hide other sprites. Recreate the standalone bundle from the source images:\n",
+  "old_ru": "Этот бандл содержит старые неполные ключи UI-атласов, которые могут скрыть другие спрайты. Создайте отдельный бандл заново из исходных изображений:\n",
+  "new_en": "This bundle contains legacy partial UI atlas aliases that may hide other sprites. Please rebuild the standalone bundle from the original source images:\n",
+  "new_ru": "Этот бандл содержит устаревшие неполные псевдонимы UI-атласов, которые могут скрывать другие спрайты. Пересоберите отдельный бандл из исходных изображений:\n"
+ },
+ {
+  "old_en": "Target: Unity 2022.3.62f2 (SF2). Older game versions require a matching template; changing the header is not conversion.",
+  "old_ru": "Цель: Unity 2022.3.62f2 (SF2). Для старых версий игры нужен соответствующий шаблон; смена заголовка не является конвертацией.",
+  "new_en": "Target: Unity 2022.3.62f2 (SF2). Older game versions need a matching template; editing the header alone does not convert the format.",
+  "new_ru": "Целевая версия: Unity 2022.3.62f2 (SF2). Для более старых версий игры нужен соответствующий шаблон; изменение одного заголовка не конвертирует формат."
+ },
+ {
+  "old_en": "Unsaved edits, selection and undo history will be cleared. Original and saved files are not changed.",
+  "old_ru": "Несохранённые изменения, выбор файлов и история отмены будут удалены. Оригиналы и сохранённые файлы не изменятся.",
+  "new_en": "Unsaved edits, the current selection and the undo history will be cleared. Your original and saved files are not affected.",
+  "new_ru": "Несохранённые изменения, текущий выбор и история отмены будут удалены. Ваши исходные и сохранённые файлы не затрагиваются."
+ },
+ {
+  "old_en": "Free application",
+  "old_ru": "Бесплатное приложение",
+  "new_en": "Free software",
+  "new_ru": "Бесплатное ПО"
+ },
+ {
+  "old_en": "SF2 TOOLS is free. If you paid for this app, you were scammed.",
+  "old_ru": "SF2 TOOLS — бесплатное приложение. Если вы заплатили за него, вас обманули.",
+  "new_en": "SF2 TOOLS is free software. If you paid for it, you were misled — please request a refund and report the seller.",
+  "new_ru": "SF2 TOOLS — бесплатное ПО. Если вы заплатили за него, вас ввели в заблуждение — запросите возврат средств и сообщите о продавце."
+ },
+ {
+  "old_en": "Optional local keys. One profile per line: name|AES-CBC/RC4/XOR|keyhex|ivhex. Leave IV empty for RC4/XOR. Unknown game keys are not included. Clear all lines to remove profiles.",
+  "old_ru": "Дополнительные локальные ключи. Одна строка: имя|AES-CBC/RC4/XOR|ключ HEX|IV HEX. Для RC4/XOR IV пустой. Неизвестные ключи игры не включены. Очистите все строки, чтобы удалить профили.",
+  "new_en": "Optional local keys, one profile per line: name|AES-CBC/RC4/XOR|keyhex|ivhex. Leave the IV empty for RC4/XOR. Game keys are not bundled with the app. Remove all lines to delete the profiles.",
+  "new_ru": "Необязательные локальные ключи, по одному профилю в строке: имя|AES-CBC/RC4/XOR|ключ hex|iv hex. Для RC4/XOR оставьте IV пустым. Игровые ключи в приложение не включены. Чтобы удалить профили, удалите все строки."
+ }
+]

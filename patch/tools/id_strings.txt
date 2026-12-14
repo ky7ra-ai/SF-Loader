@@ -2,15 +2,15 @@ Memproses…
 Data biner
 Membaca UnityFS
 Mengindeks resource
-Pemutaran tidak tersedia: 
+Pemutaran audio gagal: 
 Kredit
 SF2 TOOLS · 3 anggota tim
-Perwakilan utama tim
+Ketua proyek
 Pembuat Bundle Workshop · Anggota tim
 Anonim
 Anggota tim
 SHA-256 sertifikat penandatanganan: 
-Alat gratis tidak resmi. Tidak berafiliasi dengan Nekki.
+Alat gratis tidak resmi. Tidak berafiliasi dengan maupun didukung oleh Nekki.
 Bantuan
 Buka
 Buat
@@ -24,15 +24,15 @@ Batalkan operasi
 Impor resource
 File
 Bersihkan
-Folder gambar
-Folder audio
-Folder XML / file
-ZIP memakai path-nya sendiri
+Path gambar
+Path audio
+Path XML / file
+File ZIP memakai path aslinya
 Format tekstur
 Buat Sprite
 Otomatis
-Otomatis: lokasi/efek 1, UI/Users 100. Metadata PPU asli diprioritaskan.
-Enkripsi XML baru
+Otomatis: Locations/Effects = 1, UI/Users = 100. Metadata PPU yang sudah ada diutamakan.
+Enkripsi file XML baru
 Ganti resource yang cocok
 Tambahkan ke bundle
 Resource bundle
@@ -55,7 +55,7 @@ Urungkan
 Bangun
 Aksi lainnya
 Kosong
-Tidak ada bundle
+Belum ada bundle yang dimuat
 Bundle terbuka: 
  terurai
 Resource: 
@@ -77,7 +77,7 @@ Penyimpanan sementara
 Peringatan memori
 Perkiraan memori yang dibutuhkan: 
 Java heap tersedia: 
-Ruang kerja ditutup. Buka bundle lagi.
+Ruang kerja telah ditutup. Silakan buka kembali bundle Anda.
 Mengekspor
 Bundle lama: hanya ekspor
 Bangun ulang
@@ -86,8 +86,8 @@ Ukuran ↓
 Ukuran ↑
 Buka bundle lain? Perubahan yang belum disimpan akan hilang.
 Tutup arsip
-Pilih file UnityFS atau ZIP berisi bundle di subfolder mana pun. Beberapa file dibuka bersamaan untuk dijelajahi; ekspor ZIP dilakukan manual. Kosongkan versi untuk deteksi otomatis.
-Versi Unity yang tepat adalah penimpaan pembaca, bukan konversi format. SerializedFile lama v17–21: hanya ekspor.
+Pilih file UnityFS atau arsip ZIP yang berisi bundle di subfolder mana pun. Beberapa file dibuka bersamaan untuk dijelajahi; ekspor ZIP dilakukan secara manual. Biarkan kolom versi kosong untuk deteksi otomatis.
+Menentukan versi Unity hanya mengubah cara file dibaca, bukan mengonversi format. SerializedFile lama v17–21: hanya ekspor.
 Buka bundle / ZIP
 Pilih file
 Panduan Workshop
@@ -105,7 +105,7 @@ Belum terselesaikan:
 −
 Pas
 Pratinjau tidak tersedia
-Pratinjau audio tidak tersedia. File asli dapat disimpan di mode Buka.
+Pratinjau audio tidak tersedia. File asli dapat disimpan dari mode Buka.
 Putar
 Ulang
 Lampirkan XML yang sudah didekode
@@ -117,18 +117,18 @@ Hapus resource yang dipilih?
 Pratinjau tidak tersedia: 
 File dipilih: 
 Mulai cepat
-Pelajari cara membuka dan membuat bundle SF2? Panduan juga tersedia di Tentang → Panduan Workshop.
+Ingin melihat panduan singkat membuka dan membuat bundle SF2? Panduan selalu tersedia di Tentang → Panduan Workshop.
 Nanti
 Mulai
 Memori tidak cukup
-Tahan untuk melihat path lengkap
+Tekan lama untuk melihat path lengkap
 Detail
 Byte asli
 Dibuka: 
 Pilih resource ZIP
 Impor
 Ekspor ZIP: dilewati 
-; audio mentah: 
+; audio asli: 
 . Lihat laporan.
 File ZIP tersimpan: 
 \nBundle gagal: 
@@ -145,9 +145,9 @@ Membuka bundle
 Mengekstrak bundle yang dipilih
 Membaca ZIP
 XML eksternal
-Pilih XML yang sudah didekode untuk resource ini. Ini hanya asosiasi pratinjau baca-saja, bukan dekripsi otomatis. Byte bundle asli tidak berubah.
-Belum ada
-Pelajari langkah demi langkah, atau pilih topik. Panduan ini tidak mengubah file apa pun.
+Pilih XML yang sudah didekode untuk resource ini. Ini hanya tautan pratinjau baca-saja, bukan dekripsi otomatis. Data bundle asli tidak berubah.
+Belum ada item
+Ikuti langkah-langkahnya secara berurutan atau langsung ke topik tertentu. Panduan ini tidak pernah mengubah file Anda.
 Menyiapkan
 Memeriksa atlas lokasi
 Memeriksa referensi
@@ -158,8 +158,8 @@ Edge
 Edge serangan
 Skeleton
 Node
-Profil tersimpan. Buka ulang bundle untuk memperbarui klasifikasi.
-PPU harus berupa angka positif atau kosong untuk Otomatis
+Profil disimpan. Buka ulang bundle untuk menerapkan klasifikasi baru.
+PPU harus berupa angka positif, atau kosongkan untuk Otomatis.
 Tidak ada resource yang dipilih
 Ekspor ZIP
 Sertakan file .toml (PPU)
@@ -168,18 +168,19 @@ Ekspor bundle yang terbuka
 Pilih folder tujuan
 Membangun bundle
 Simpan
-Bundle ini berisi alias atlas UI parsial lama yang dapat menyembunyikan sprite lain. Buat ulang bundle mandiri dari gambar sumber:\n
+Bundle ini berisi alias atlas UI parsial lama yang dapat menyembunyikan sprite lain. Harap bangun ulang bundle mandiri dari gambar sumber asli:
+
 Urungkan perubahan terakhir
 Pilih resource
 Profil dekoder XML
 Pembaruan / kanal resmi
 Panduan / Bantuan
-Target: Unity 2022.3.62f2 (SF2). Versi game yang lebih lama memerlukan template yang sesuai; mengubah header bukan konversi.
+Target: Unity 2022.3.62f2 (SF2). Versi game yang lebih lama memerlukan template yang sesuai; mengubah header saja tidak mengonversi format.
 Nama bundle
 Atur ulang ruang kerja?
-Edit yang belum disimpan, pilihan, dan riwayat urungkan akan dihapus. File asli dan yang sudah disimpan tidak berubah.
-Aplikasi gratis
-SF2 TOOLS gratis. Jika kamu membayar untuk aplikasi ini, kamu telah tertipu.
+Perubahan yang belum disimpan, pilihan saat ini, dan riwayat urungkan akan dihapus. File asli dan file yang sudah disimpan tidak terpengaruh.
+Perangkat lunak gratis
+SF2 TOOLS adalah perangkat lunak gratis. Jika Anda membayar untuk aplikasi ini, Anda telah ditipu — mintalah pengembalian dana dan laporkan penjualnya.
 Bundle tersimpan
-Kunci lokal opsional. Satu profil per baris: nama|AES-CBC/RC4/XOR|keyhex|ivhex. Kosongkan IV untuk RC4/XOR. Kunci game yang tidak dikenal tidak disertakan. Hapus semua baris untuk menghapus profil.
+Kunci lokal opsional, satu profil per baris: nama|AES-CBC/RC4/XOR|keyhex|ivhex. Kosongkan IV untuk RC4/XOR. Kunci game tidak disertakan dalam aplikasi. Hapus semua baris untuk menghapus profil.
 Menyimpan file

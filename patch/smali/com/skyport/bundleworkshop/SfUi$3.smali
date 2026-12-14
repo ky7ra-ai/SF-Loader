@@ -52,9 +52,9 @@
 
     iget-object v0, p0, Lcom/skyport/bundleworkshop/SfUi$3;->val$a:Lcom/skyport/bundleworkshop/MainActivity;
 
-    const-string v1, "\u0418\u0434\u0451\u0442 \u043e\u043f\u0435\u0440\u0430\u0446\u0438\u044f"
+    const-string v1, "\u0412\u044b\u043f\u043e\u043b\u043d\u044f\u0435\u0442\u0441\u044f \u043e\u043f\u0435\u0440\u0430\u0446\u0438\u044f"
 
-    const-string v2, "Operasi sedang berjalan"
+    const-string v2, "Operasi sedang berlangsung"
 
     const-string v3, "Operation in progress"
 

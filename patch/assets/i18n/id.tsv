@@ -1,16 +1,16 @@
-Working…	Memproses…
+Processing…	Memproses…
 Binary data	Data biner
 Reading UnityFS	Membaca UnityFS
 Indexing resources	Mengindeks resource
-Playback unavailable: 	Pemutaran tidak tersedia: 
+Audio playback failed: 	Pemutaran audio gagal: 
 Credits	Kredit
 SF2 TOOLS · 3 team members	SF2 TOOLS · 3 anggota tim
-Main team representative	Perwakilan utama tim
+Project lead	Ketua proyek
 Creator of Bundle Workshop · Team member	Pembuat Bundle Workshop · Anggota tim
 Anonymous	Anonim
 Team member	Anggota tim
 Signing certificate SHA-256: 	SHA-256 sertifikat penandatanganan: 
-Free, unofficial tool. Not affiliated with Nekki.	Alat gratis tidak resmi. Tidak berafiliasi dengan Nekki.
+Free, unofficial tool. Not affiliated with or endorsed by Nekki.	Alat gratis tidak resmi. Tidak berafiliasi dengan maupun didukung oleh Nekki.
 Help	Bantuan
 Open	Buka
 Create	Buat
@@ -24,15 +24,15 @@ Cancel operation	Batalkan operasi
 Import resources	Impor resource
 Files	File
 Clear	Bersihkan
-Image folder	Folder gambar
-Audio folder	Folder audio
-XML / files folder	Folder XML / file
-ZIP uses its own paths	ZIP memakai path-nya sendiri
+Image path	Path gambar
+Audio path	Path audio
+XML / file path	Path XML / file
+ZIP files keep their own paths	File ZIP memakai path aslinya
 Texture format	Format tekstur
 Create Sprite	Buat Sprite
 Auto	Otomatis
-Auto: locations/effects 1, UI/Users 100. Original PPU metadata takes priority.	Otomatis: lokasi/efek 1, UI/Users 100. Metadata PPU asli diprioritaskan.
-Encrypt new XML	Enkripsi XML baru
+Auto: Locations/Effects = 1, UI/Users = 100. Existing PPU metadata takes precedence.	Otomatis: Locations/Effects = 1, UI/Users = 100. Metadata PPU yang sudah ada diutamakan.
+Encrypt new XML files	Enkripsi file XML baru
 Replace matching resources	Ganti resource yang cocok
 Add to bundle	Tambahkan ke bundle
 Bundle resources	Resource bundle
@@ -55,8 +55,8 @@ Undo	Urungkan
 Build	Bangun
 More actions	Aksi lainnya
 Empty	Kosong
-No bundle	Tidak ada bundle
-Open bundles: 	Bundle terbuka: 
+No bundle loaded	Belum ada bundle yang dimuat
+Bundles open: 	Bundle terbuka: 
  unpacked	 terurai
 Resources: 	Resource: 
  selected	 dipilih
@@ -77,17 +77,17 @@ Temporary storage	Penyimpanan sementara
 Memory warning	Peringatan memori
 Estimated memory required: 	Perkiraan memori yang dibutuhkan: 
 Available Java heap: 	Java heap tersedia: 
-Workspace was closed. Open the bundles again.	Ruang kerja ditutup. Buka bundle lagi.
+The workspace was closed. Please reopen your bundles.	Ruang kerja telah ditutup. Silakan buka kembali bundle Anda.
 Exporting	Mengekspor
 Legacy bundle: export only	Bundle lama: hanya ekspor
-Build again	Bangun ulang
+Rebuild	Bangun ulang
 Search name or path	Cari nama atau path
 Size ↓	Ukuran ↓
 Size ↑	Ukuran ↑
-Open another bundle? Unsaved changes will be lost.	Buka bundle lain? Perubahan yang belum disimpan akan hilang.
+Open another bundle? Any unsaved changes will be lost.	Buka bundle lain? Perubahan yang belum disimpan akan hilang.
 Close archive	Tutup arsip
-Choose UnityFS files or a ZIP with bundles in any subfolder. Multiple files open together for browsing; ZIP export is manual. Leave version blank for automatic detection.	Pilih file UnityFS atau ZIP berisi bundle di subfolder mana pun. Beberapa file dibuka bersamaan untuk dijelajahi; ekspor ZIP dilakukan manual. Kosongkan versi untuk deteksi otomatis.
-Exact Unity version is a reader override, not a format conversion. Legacy SerializedFile v17–21: export only.	Versi Unity yang tepat adalah penimpaan pembaca, bukan konversi format. SerializedFile lama v17–21: hanya ekspor.
+Select UnityFS files, or a ZIP archive containing bundles in any subfolder. Multiple files open together for browsing; ZIP export is a manual action. Leave the version field empty for automatic detection.	Pilih file UnityFS atau arsip ZIP yang berisi bundle di subfolder mana pun. Beberapa file dibuka bersamaan untuk dijelajahi; ekspor ZIP dilakukan secara manual. Biarkan kolom versi kosong untuk deteksi otomatis.
+Specifying a Unity version overrides how the file is read; it does not convert the format. Legacy SerializedFile v17–21: export only.	Menentukan versi Unity hanya mengubah cara file dibaca, bukan mengonversi format. SerializedFile lama v17–21: hanya ekspor.
 Open bundle / ZIP	Buka bundle / ZIP
 Choose file	Pilih file
 Workshop guide	Panduan Workshop
@@ -105,7 +105,7 @@ Unresolved: 	Belum terselesaikan:
 −	−
 Fit	Pas
 Preview unavailable	Pratinjau tidak tersedia
-Audio preview unavailable. Original file can be saved in Open mode.	Pratinjau audio tidak tersedia. File asli dapat disimpan di mode Buka.
+Audio preview is unavailable. The original file can be saved from Open mode.	Pratinjau audio tidak tersedia. File asli dapat disimpan dari mode Buka.
 Play	Putar
 Restart	Ulang
 Attach decoded XML	Lampirkan XML yang sudah didekode
@@ -113,22 +113,22 @@ Delete resource	Hapus resource
 Download	Unduh
 Replace	Ganti
 Copying input file	Menyalin file input
-Delete selected resources? 	Hapus resource yang dipilih? 
+Delete the selected resources? 	Hapus resource yang dipilih? 
 Preview unavailable: 	Pratinjau tidak tersedia: 
 Selected files: 	File dipilih: 
 Quick start	Mulai cepat
-Learn how to open and create SF2 bundles? You can reopen this guide with ?.	Pelajari cara membuka dan membuat bundle SF2? Panduan ini dapat dibuka lagi dengan ?.
+Would you like a quick tour of opening and creating SF2 bundles? The guide is always available under About → Workshop Guide.	Ingin melihat panduan singkat membuka dan membuat bundle SF2? Panduan selalu tersedia di Tentang → Panduan Workshop.
 Later	Nanti
 Start	Mulai
 Not enough memory	Memori tidak cukup
-Hold for full path	Tahan untuk melihat path lengkap
+Press and hold to view the full path	Tekan lama untuk melihat path lengkap
 Details	Detail
 Original bytes	Byte asli
 Opened: 	Dibuka: 
 Choose ZIP resources	Pilih resource ZIP
 Import	Impor
 ZIP export: skipped 	Ekspor ZIP: dilewati 
-; raw audio: 	; audio mentah: 
+; original audio: 	; audio asli: 
 . See report.	. Lihat laporan.
 ZIP files saved: 	File ZIP tersimpan: 
 \nFailed bundles: 	\nBundle gagal: 
@@ -145,9 +145,9 @@ Opening bundle 	Membuka bundle
 Extracting selected bundle	Mengekstrak bundle yang dipilih
 Reading ZIP	Membaca ZIP
 External XML	XML eksternal
-Choose the already decoded XML for this exact resource. This is a read-only preview association, not automatic decryption. Original bundle bytes stay unchanged.	Pilih XML yang sudah didekode untuk resource ini. Ini hanya asosiasi pratinjau baca-saja, bukan dekripsi otomatis. Byte bundle asli tidak berubah.
-Nothing yet	Belum ada
-Learn step by step, or choose a topic. No files are changed by this guide.	Pelajari langkah demi langkah, atau pilih topik. Panduan ini tidak mengubah file apa pun.
+Select the already-decoded XML for this exact resource. This is a read-only preview link, not automatic decryption. The original bundle data remains unchanged.	Pilih XML yang sudah didekode untuk resource ini. Ini hanya tautan pratinjau baca-saja, bukan dekripsi otomatis. Data bundle asli tidak berubah.
+No items yet	Belum ada item
+Follow the steps in order or jump to a topic. This guide never modifies your files.	Ikuti langkah-langkahnya secara berurutan atau langsung ke topik tertentu. Panduan ini tidak pernah mengubah file Anda.
 Preparing	Menyiapkan
 Checking location atlases	Memeriksa atlas lokasi
 Checking references	Memeriksa referensi
@@ -158,9 +158,9 @@ Edges	Edge
 Attack edges	Edge serangan
 Skeleton	Skeleton
 Nodes	Node
-Profiles saved. Reopen a bundle to refresh classification.	Profil tersimpan. Buka ulang bundle untuk memperbarui klasifikasi.
-PPU must be a positive number or blank for Auto	PPU harus berupa angka positif atau kosong untuk Otomatis
-No selected resources	Tidak ada resource yang dipilih
+Profiles saved. Reopen the bundle to apply the new classification.	Profil disimpan. Buka ulang bundle untuk menerapkan klasifikasi baru.
+PPU must be a positive number, or left empty for Auto.	PPU harus berupa angka positif, atau kosongkan untuk Otomatis.
+No resources selected	Tidak ada resource yang dipilih
 Export ZIP	Ekspor ZIP
 Include .toml files (PPU)	Sertakan file .toml (PPU)
 Export	Ekspor
@@ -168,18 +168,18 @@ Export opened bundles	Ekspor bundle yang terbuka
 Choose output folder	Pilih folder tujuan
 Build bundle	Membangun bundle
 Save	Simpan
-This bundle contains old partial UI atlas aliases that can hide other sprites. Recreate the standalone bundle from the source images:\n	Bundle ini berisi alias atlas UI parsial lama yang dapat menyembunyikan sprite lain. Buat ulang bundle mandiri dari gambar sumber:\n
+This bundle contains legacy partial UI atlas aliases that may hide other sprites. Please rebuild the standalone bundle from the original source images:\n	Bundle ini berisi alias atlas UI parsial lama yang dapat menyembunyikan sprite lain. Harap bangun ulang bundle mandiri dari gambar sumber asli:\n
 Undo last change	Urungkan perubahan terakhir
 Select resources	Pilih resource
 XML decoder profiles	Profil dekoder XML
 Updates / official channel	Pembaruan / kanal resmi
 Guide / Help	Panduan / Bantuan
-Target: Unity 2022.3.62f2 (SF2). Older game versions require a matching template; changing the header is not conversion.	Target: Unity 2022.3.62f2 (SF2). Versi game yang lebih lama memerlukan template yang sesuai; mengubah header bukan konversi.
+Target: Unity 2022.3.62f2 (SF2). Older game versions need a matching template; editing the header alone does not convert the format.	Target: Unity 2022.3.62f2 (SF2). Versi game yang lebih lama memerlukan template yang sesuai; mengubah header saja tidak mengonversi format.
 Bundle name	Nama bundle
 Reset workspace?	Atur ulang ruang kerja?
-Unsaved edits, selection and undo history will be cleared. Original and saved files are not changed.	Edit yang belum disimpan, pilihan, dan riwayat urungkan akan dihapus. File asli dan yang sudah disimpan tidak berubah.
-Free application	Aplikasi gratis
-SF2 TOOLS is free. If you paid for this app, you were scammed.	SF2 TOOLS gratis. Jika kamu membayar untuk aplikasi ini, kamu telah tertipu.
+Unsaved edits, the current selection and the undo history will be cleared. Your original and saved files are not affected.	Perubahan yang belum disimpan, pilihan saat ini, dan riwayat urungkan akan dihapus. File asli dan file yang sudah disimpan tidak terpengaruh.
+Free software	Perangkat lunak gratis
+SF2 TOOLS is free software. If you paid for it, you were misled — please request a refund and report the seller.	SF2 TOOLS adalah perangkat lunak gratis. Jika Anda membayar untuk aplikasi ini, Anda telah ditipu — mintalah pengembalian dana dan laporkan penjualnya.
 Bundle saved	Bundle tersimpan
-Optional local keys. One profile per line: name|AES-CBC/RC4/XOR|keyhex|ivhex. Leave IV empty for RC4/XOR. Unknown game keys are not included. Clear all lines to remove profiles.	Kunci lokal opsional. Satu profil per baris: nama|AES-CBC/RC4/XOR|keyhex|ivhex. Kosongkan IV untuk RC4/XOR. Kunci game yang tidak dikenal tidak disertakan. Hapus semua baris untuk menghapus profil.
+Optional local keys, one profile per line: name|AES-CBC/RC4/XOR|keyhex|ivhex. Leave the IV empty for RC4/XOR. Game keys are not bundled with the app. Remove all lines to delete the profiles.	Kunci lokal opsional, satu profil per baris: nama|AES-CBC/RC4/XOR|keyhex|ivhex. Kosongkan IV untuk RC4/XOR. Kunci game tidak disertakan dalam aplikasi. Hapus semua baris untuk menghapus profil.
 Saving file	Menyimpan file

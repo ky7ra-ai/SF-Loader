@@ -70,11 +70,11 @@
 
     iget-object v0, p0, Lcom/skyport/bundleworkshop/SfUi$10;->val$a:Lcom/skyport/bundleworkshop/MainActivity;
 
-    const-string v1, "\u0411\u0440\u0430\u0443\u0437\u0435\u0440 \u043d\u0435 \u043d\u0430\u0439\u0434\u0435\u043d"
+    const-string v1, "\u0412\u0435\u0431-\u0431\u0440\u0430\u0443\u0437\u0435\u0440 \u043d\u0435\u0434\u043e\u0441\u0442\u0443\u043f\u0435\u043d"
 
-    const-string v2, "Browser tidak ditemukan"
+    const-string v2, "Browser web tidak tersedia"
 
-    const-string v3, "No browser found"
+    const-string v3, "No web browser available"
 
     invoke-static {v0, v3, v1, v2}, Lcom/skyport/bundleworkshop/SfUi;->access$000(Lcom/skyport/bundleworkshop/MainActivity;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 

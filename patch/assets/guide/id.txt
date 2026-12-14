@@ -6,7 +6,7 @@ Buat cadangan bundle yang berfungsi terlebih dahulu. Workshop tidak mengubah APK
 2. Buka dan ekspor
 ① Buka → Buka bundle. Pilih file UnityFS dengan atau tanpa ekstensi.
 
-Untuk membuka beberapa bundle, tekan lama file pertama di pemilih file sistem, pilih file lainnya, lalu konfirmasi. Resource muncul dalam satu daftar beserta nama bundle sumbernya. Gunakan pemilih Semua bundle untuk berpindah antar file. Mengetuk item di daftar gabungan akan membuka bundle sumber dan pratinjaunya. Ekspor ZIP baru dimulai saat kamu menekan ZIP; di daftar gabungan, resource yang dipilih atau terfilter diekspor ke arsip terpisah per bundle sumber. TOML nonaktif secara default. Pilih satu bundle untuk mengedit atau membangun.
+Untuk membuka beberapa bundle, tekan lama file pertama di pemilih file sistem, pilih file lainnya, lalu konfirmasi. Resource muncul dalam satu daftar beserta nama bundle sumbernya. Gunakan pemilih Semua bundle untuk berpindah antar file. Mengetuk item di daftar gabungan akan membuka bundle sumber dan pratinjaunya. Ekspor ZIP baru dimulai saat Anda menekan ZIP; di daftar gabungan, resource yang dipilih atau terfilter diekspor ke arsip terpisah per bundle sumber. TOML nonaktif secara default. Pilih satu bundle untuk mengedit atau membangun.
 
 ② Pilih kategori atau cari. Filter menampilkan folder, urutan, dan thumbnail.
 ③ Ketuk item untuk pratinjau. ZIP mengekspor daftar terfilter saat ini.
