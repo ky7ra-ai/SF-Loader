@@ -86,8 +86,8 @@ Size ↓	Ukuran ↓
 Size ↑	Ukuran ↑
 Open another bundle? Any unsaved changes will be lost.	Buka bundle lain? Perubahan yang belum disimpan akan hilang.
 Close archive	Tutup arsip
-Select UnityFS files, or a ZIP archive containing bundles in any subfolder. Multiple files open together for browsing; ZIP export is a manual action. Leave the version field empty for automatic detection.	Pilih file UnityFS atau arsip ZIP yang berisi bundle di subfolder mana pun. Beberapa file dibuka bersamaan untuk dijelajahi; ekspor ZIP dilakukan secara manual. Biarkan kolom versi kosong untuk deteksi otomatis.
-Specifying a Unity version overrides how the file is read; it does not convert the format. Legacy SerializedFile v17–21: export only.	Menentukan versi Unity hanya mengubah cara file dibaca, bukan mengonversi format. SerializedFile lama v17–21: hanya ekspor.
+Select UnityFS files or a ZIP archive. Leave the version empty to detect it automatically.	Pilih file UnityFS atau arsip ZIP. Kosongkan versi untuk deteksi otomatis.
+Changes how the file is read. Legacy v17–21: export only.	Mengubah cara file dibaca. Versi lama v17–21: hanya ekspor.
 Open bundle / ZIP	Buka bundle / ZIP
 Choose file	Pilih file
 Workshop guide	Panduan Workshop

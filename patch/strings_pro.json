@@ -92,14 +92,14 @@
  {
   "old_en": "Choose UnityFS files or a ZIP with bundles in any subfolder. Multiple files open together for browsing; ZIP export is manual. Leave version blank for automatic detection.",
   "old_ru": "Выберите UnityFS или ZIP с бандлами в любых подпапках. Несколько файлов открываются для общего просмотра; экспорт ZIP запускается отдельно. Пустая версия — автоопределение.",
-  "new_en": "Select UnityFS files, or a ZIP archive containing bundles in any subfolder. Multiple files open together for browsing; ZIP export is a manual action. Leave the version field empty for automatic detection.",
-  "new_ru": "Выберите файлы UnityFS или ZIP-архив с бандлами в любых подпапках. Несколько файлов открываются вместе для просмотра; экспорт в ZIP выполняется вручную. Оставьте поле версии пустым для автоматического определения."
+  "new_en": "Select UnityFS files or a ZIP archive. Leave the version empty to detect it automatically.",
+  "new_ru": "Выберите файлы UnityFS или ZIP-архив. Оставьте версию пустой для автоопределения."
  },
  {
   "old_en": "Exact Unity version is a reader override, not a format conversion. Legacy SerializedFile v17–21: export only.",
   "old_ru": "Точная версия Unity задаёт режим чтения, не конвертацию. Старые SerializedFile v17–21: только просмотр и экспорт.",
-  "new_en": "Specifying a Unity version overrides how the file is read; it does not convert the format. Legacy SerializedFile v17–21: export only.",
-  "new_ru": "Указание версии Unity меняет способ чтения файла, но не конвертирует формат. Старые SerializedFile v17–21: только экспорт."
+  "new_en": "Changes how the file is read. Legacy v17–21: export only.",
+  "new_ru": "Меняет способ чтения файла. Старые v17–21: только экспорт."
  },
  {
   "old_en": "Audio preview unavailable. Original file can be saved in Open mode.",

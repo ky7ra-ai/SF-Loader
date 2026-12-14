@@ -168,6 +168,79 @@ public final class SfUi {
 
     // ---------------------------------------------------------- exit confirmation
 
+
+    // ---------------------------------------------------------- frosted-glass dialogs
+
+    /** Replacement for AlertDialog.Builder.show(): same result, but the window is frosted glass. */
+    public static android.app.AlertDialog show(android.app.AlertDialog.Builder b) {
+        android.app.AlertDialog d = b.create();
+        glass(d.getContext(), d.getWindow());
+        d.show();
+        return d;
+    }
+
+    /** Replacement for AlertDialog.Builder.create(). */
+    public static android.app.AlertDialog create(android.app.AlertDialog.Builder b) {
+        android.app.AlertDialog d = b.create();
+        glass(d.getContext(), d.getWindow());
+        return d;
+    }
+
+    private static MainActivity activityOf(android.content.Context c) {
+        while (c instanceof android.content.ContextWrapper) {
+            if (c instanceof MainActivity) {
+                return (MainActivity) c;
+            }
+            c = ((android.content.ContextWrapper) c).getBaseContext();
+        }
+        return null;
+    }
+
+    /**
+     * Translucent rounded "glass" window. On Android 12+ (when the device allows cross-window blur)
+     * the content behind the card is really blurred (window background blur + blur-behind); on older
+     * or restricted devices the card is simply a little more opaque.
+     */
+    private static void glass(android.content.Context ctx, android.view.Window w) {
+        MainActivity a = activityOf(ctx);
+        if (a == null || w == null) {
+            return;
+        }
+        boolean blur = false;
+        if (android.os.Build.VERSION.SDK_INT >= 31) {
+            try {
+                android.view.WindowManager wm = (android.view.WindowManager) a.getSystemService(android.content.Context.WINDOW_SERVICE);
+                blur = wm.isCrossWindowBlurEnabled();
+            } catch (Throwable ignored) {
+                blur = false;
+            }
+        }
+        int top, bottom, rim;
+        if (a.t0) {
+            top = blur ? 0xB8262824 : 0xF2262824;
+            bottom = blur ? 0xB80F1405 : 0xF20F1405;
+            rim = 0x40FFFFFF;
+        } else {
+            top = blur ? 0xCCFFFFFF : 0xF7FFFFFF;
+            bottom = blur ? 0xB8F1F6DA : 0xF7F1F6DA;
+            rim = 0x55FFFFFF;
+        }
+        GradientDrawable g = new GradientDrawable(GradientDrawable.Orientation.TOP_BOTTOM, new int[]{top, bottom});
+        g.setCornerRadius(dp(a, 28));
+        g.setStroke(dp(a, 1), rim);
+        w.setBackgroundDrawable(g);
+        w.setDimAmount(blur ? 0.22f : 0.5f);
+        if (blur) {
+            w.setBackgroundBlurRadius(dp(a, 30));
+            w.addFlags(android.view.WindowManager.LayoutParams.FLAG_BLUR_BEHIND);
+            android.view.WindowManager.LayoutParams lp = w.getAttributes();
+            lp.setBlurBehindRadius(dp(a, 14));
+            w.setAttributes(lp);
+        }
+        int width = Math.min(a.getResources().getDisplayMetrics().widthPixels - dp(a, 40), dp(a, 420));
+        w.setLayout(width, android.view.WindowManager.LayoutParams.WRAP_CONTENT);
+    }
+
     private static android.app.Dialog exitDialog;
 
     private static void confirmExit(final MainActivity a) {
@@ -180,12 +253,6 @@ public final class SfUi {
         LinearLayout card = new LinearLayout(a);
         card.setOrientation(LinearLayout.VERTICAL);
         card.setPadding(dp(a, 24), dp(a, 24), dp(a, 24), dp(a, 20));
-        GradientDrawable bg = new GradientDrawable();
-        bg.setColor(a.v0);
-        bg.setCornerRadius(dp(a, 28));
-        bg.setStroke(dp(a, 1), a.x0);
-        card.setBackground(bg);
-
         card.addView(text(a, t(a, "Exit the application?", "Выйти из приложения?", "Keluar dari aplikasi?"),
                 20, a.y0, Typeface.create("sans-serif-medium", Typeface.NORMAL)));
         TextView msg = text(a, t(a, "Are you sure you want to close SF2 TOOLS?",
@@ -223,11 +290,7 @@ public final class SfUi {
         row.addView(yes, l2);
 
         d.setContentView(card);
-        android.view.Window win = d.getWindow();
-        win.setBackgroundDrawable(new android.graphics.drawable.ColorDrawable(0));
-        win.setDimAmount(0.6f);
-        int width = Math.min(a.getResources().getDisplayMetrics().widthPixels - dp(a, 48), dp(a, 360));
-        win.setLayout(width, android.view.WindowManager.LayoutParams.WRAP_CONTENT);
+        glass(a, d.getWindow());
         exitDialog = d;
         d.show();
     }

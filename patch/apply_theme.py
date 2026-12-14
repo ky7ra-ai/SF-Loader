@@ -231,6 +231,18 @@ missing = [k for k in STRMAP if k not in hits]
 if missing:
     sys.exit(f"[abort] string(s) not found in smali: {missing}")
 
+# 9c) frosted-glass AlertDialogs: Builder.show()/create() -> SfUi.show()/create()
+B_SHOW = re.compile(r"invoke-virtual \{([vp]\d+)\}, Landroid/app/AlertDialog\$Builder;->(show|create)\(\)Landroid/app/AlertDialog;")
+glass_sites = 0
+for sf in SMALI.rglob("*.smali"):
+    s0 = read(sf)
+    s1, n = B_SHOW.subn(lambda m: f"invoke-static {{{m.group(1)}}}, Lcom/skyport/bundleworkshop/SfUi;->{m.group(2)}(Landroid/app/AlertDialog$Builder;)Landroid/app/AlertDialog;", s0)
+    if n:
+        write(sf, s1)
+        glass_sites += n
+if glass_sites != 20:
+    sys.exit(f"[abort] AlertDialog.Builder show/create sites: expected 20, found {glass_sites}")
+
 # ---------------------------------------------------------- other smali files
 u = SMALI / "a/u.smali"
 t = read(u)
