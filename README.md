@@ -1,6 +1,6 @@
 # SF Loader – SF2 TOOLS (tema "Lime Glass")
 
-Patch **tampilan** untuk *SF2 Bundle Workshop* v0.16.13-rc (kini bernama **SF2 TOOLS**) (`com.skyport.bundleworkshop`), editor offline bundle UnityFS Shadow Fight 2.
+Patch **tampilan** untuk **SF2 TOOLS**, editor offline bundle UnityFS Shadow Fight 2.
 Repo ini tidak menyimpan APK asli maupun kode hasil dekompilasi; skrip menerapkan perubahan ke salinan APK milikmu.
 
 ## Hasil analisis singkat APK
