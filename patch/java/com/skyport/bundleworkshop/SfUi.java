@@ -276,9 +276,8 @@ public final class SfUi {
     }
 
     /**
-     * Translucent rounded "glass" window. On Android 12+ (when the device allows cross-window blur)
-     * the content behind the card is really blurred (window background blur + blur-behind); on older
-     * or restricted devices the card is simply a little more opaque.
+     * Rounded frosted-glass window: translucent tint over a software-blurred copy of the screen
+     * behind it, so it looks the same on every Android version and ROM.
      */
     private static void glass(android.content.Context ctx, android.view.Window w) {
         try {
@@ -293,41 +292,9 @@ public final class SfUi {
         if (a == null || w == null) {
             return;
         }
-        boolean blur = false;
-        if (android.os.Build.VERSION.SDK_INT >= 31) {
-            try {
-                android.view.WindowManager wm = (android.view.WindowManager) a.getSystemService(android.content.Context.WINDOW_SERVICE);
-                blur = wm.isCrossWindowBlurEnabled();
-            } catch (Throwable ignored) {
-                blur = false;
-            }
-        }
-        int top, bottom, rim;
-        if (a.t0) {
-            top = blur ? 0xB8262824 : 0xF2262824;
-            bottom = blur ? 0xB80F1405 : 0xF20F1405;
-            rim = 0x40FFFFFF;
-        } else {
-            top = blur ? 0xCCFFFFFF : 0xF7FFFFFF;
-            bottom = blur ? 0xB8F1F6DA : 0xF7F1F6DA;
-            rim = 0x55FFFFFF;
-        }
-        GradientDrawable g = new GradientDrawable(GradientDrawable.Orientation.TOP_BOTTOM, new int[]{top, bottom});
-        g.setCornerRadius(dp(a, 28));
-        g.setStroke(dp(a, 1), rim);
-        w.setBackgroundDrawable(g);
-        w.setDimAmount(blur ? 0.22f : 0.5f);
-        if (blur) {
-            try {
-                w.setBackgroundBlurRadius(dp(a, 30));
-                w.addFlags(android.view.WindowManager.LayoutParams.FLAG_BLUR_BEHIND);
-                android.view.WindowManager.LayoutParams lp = w.getAttributes();
-                lp.setBlurBehindRadius(dp(a, 14));
-                w.setAttributes(lp);
-            } catch (Throwable ignored) {
-                // blur is optional
-            }
-        }
+        // frosted glass: the screen behind the dialog, blurred in software (see SfFrost)
+        w.setBackgroundDrawable(new SfFrost(a.getWindow().getDecorView(), dp(a, 28), dp(a, 1), a.t0));
+        w.setDimAmount(0.25f);
         int width = Math.min(a.getResources().getDisplayMetrics().widthPixels - dp(a, 40), dp(a, 420));
         w.setLayout(width, android.view.WindowManager.LayoutParams.WRAP_CONTENT);
     }

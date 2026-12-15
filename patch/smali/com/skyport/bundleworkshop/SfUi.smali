@@ -1478,185 +1478,55 @@
 .end method
 
 .method private static glassUnsafe(Landroid/content/Context;Landroid/view/Window;)V
-    .locals 6
+    .locals 5
 
     invoke-static {p0}, Lcom/skyport/bundleworkshop/SfUi;->activityOf(Landroid/content/Context;)Lcom/skyport/bundleworkshop/MainActivity;
 
     move-result-object p0
 
-    if-eqz p0, :cond_9
+    if-eqz p0, :cond_1
 
     if-nez p1, :cond_0
 
-    goto/16 :goto_8
-
-    :cond_0
-    nop
-
-    sget v0, Landroid/os/Build$VERSION;->SDK_INT:I
-
-    const/16 v1, 0x1f
-
-    const/4 v2, 0x0
-
-    if-lt v0, v1, :cond_1
-
-    :try_start_0
-    const-string v0, "window"
-
-    invoke-virtual {p0, v0}, Lcom/skyport/bundleworkshop/MainActivity;->getSystemService(Ljava/lang/String;)Ljava/lang/Object;
-
-    move-result-object v0
-
-    check-cast v0, Landroid/view/WindowManager;
-
-    invoke-interface {v0}, Landroid/view/WindowManager;->isCrossWindowBlurEnabled()Z
-
-    move-result v2
-    :try_end_0
-    .catchall {:try_start_0 .. :try_end_0} :catchall_0
-
     goto :goto_0
 
-    :catchall_0
-    move-exception v0
+    :cond_0
+    new-instance v0, Lcom/skyport/bundleworkshop/SfFrost;
 
-    nop
+    invoke-virtual {p0}, Lcom/skyport/bundleworkshop/MainActivity;->getWindow()Landroid/view/Window;
 
-    :cond_1
-    :goto_0
-    iget-boolean v0, p0, Lcom/skyport/bundleworkshop/MainActivity;->t0:Z
+    move-result-object v1
 
-    if-eqz v0, :cond_4
+    invoke-virtual {v1}, Landroid/view/Window;->getDecorView()Landroid/view/View;
 
-    if-eqz v2, :cond_2
+    move-result-object v1
 
-    const v0, -0x47d9d7dc
+    const/high16 v2, 0x41e00000    # 28.0f
 
-    goto :goto_1
+    invoke-static {p0, v2}, Lcom/skyport/bundleworkshop/SfUi;->dp(Lcom/skyport/bundleworkshop/MainActivity;F)I
 
-    :cond_2
-    const v0, -0xdd9d7dc
+    move-result v2
 
-    :goto_1
-    if-eqz v2, :cond_3
+    int-to-float v2, v2
 
-    const v1, -0x47f0ebfb
+    const/high16 v3, 0x3f800000    # 1.0f
 
-    goto :goto_2
+    invoke-static {p0, v3}, Lcom/skyport/bundleworkshop/SfUi;->dp(Lcom/skyport/bundleworkshop/MainActivity;F)I
 
-    :cond_3
-    const v1, -0xdf0ebfb
+    move-result v3
 
-    :goto_2
-    const v3, 0x40ffffff    # 7.9999995f
+    int-to-float v3, v3
 
-    goto :goto_5
+    iget-boolean v4, p0, Lcom/skyport/bundleworkshop/MainActivity;->t0:Z
 
-    :cond_4
-    if-eqz v2, :cond_5
+    invoke-direct {v0, v1, v2, v3, v4}, Lcom/skyport/bundleworkshop/SfFrost;-><init>(Landroid/view/View;FFZ)V
 
-    const v0, -0x33000001    # -1.3421772E8f
+    invoke-virtual {p1, v0}, Landroid/view/Window;->setBackgroundDrawable(Landroid/graphics/drawable/Drawable;)V
 
-    goto :goto_3
+    const/high16 v0, 0x3e800000    # 0.25f
 
-    :cond_5
-    const v0, -0x8000001
-
-    :goto_3
-    if-eqz v2, :cond_6
-
-    const v1, -0x470e0926
-
-    goto :goto_4
-
-    :cond_6
-    const v1, -0x80e0926
-
-    :goto_4
-    const v3, 0x55ffffff    # 3.518437E13f
-
-    :goto_5
-    new-instance v4, Landroid/graphics/drawable/GradientDrawable;
-
-    sget-object v5, Landroid/graphics/drawable/GradientDrawable$Orientation;->TOP_BOTTOM:Landroid/graphics/drawable/GradientDrawable$Orientation;
-
-    filled-new-array {v0, v1}, [I
-
-    move-result-object v0
-
-    invoke-direct {v4, v5, v0}, Landroid/graphics/drawable/GradientDrawable;-><init>(Landroid/graphics/drawable/GradientDrawable$Orientation;[I)V
-
-    const/high16 v0, 0x41e00000    # 28.0f
-
-    invoke-static {p0, v0}, Lcom/skyport/bundleworkshop/SfUi;->dp(Lcom/skyport/bundleworkshop/MainActivity;F)I
-
-    move-result v0
-
-    int-to-float v0, v0
-
-    invoke-virtual {v4, v0}, Landroid/graphics/drawable/GradientDrawable;->setCornerRadius(F)V
-
-    const/high16 v0, 0x3f800000    # 1.0f
-
-    invoke-static {p0, v0}, Lcom/skyport/bundleworkshop/SfUi;->dp(Lcom/skyport/bundleworkshop/MainActivity;F)I
-
-    move-result v0
-
-    invoke-virtual {v4, v0, v3}, Landroid/graphics/drawable/GradientDrawable;->setStroke(II)V
-
-    invoke-virtual {p1, v4}, Landroid/view/Window;->setBackgroundDrawable(Landroid/graphics/drawable/Drawable;)V
-
-    if-eqz v2, :cond_7
-
-    const v0, 0x3e6147ae    # 0.22f
-
-    goto :goto_6
-
-    :cond_7
-    const/high16 v0, 0x3f000000    # 0.5f
-
-    :goto_6
     invoke-virtual {p1, v0}, Landroid/view/Window;->setDimAmount(F)V
 
-    if-eqz v2, :cond_8
-
-    const/high16 v0, 0x41f00000    # 30.0f
-
-    :try_start_1
-    invoke-static {p0, v0}, Lcom/skyport/bundleworkshop/SfUi;->dp(Lcom/skyport/bundleworkshop/MainActivity;F)I
-
-    move-result v0
-
-    invoke-virtual {p1, v0}, Landroid/view/Window;->setBackgroundBlurRadius(I)V
-
-    const/4 v0, 0x4
-
-    invoke-virtual {p1, v0}, Landroid/view/Window;->addFlags(I)V
-
-    invoke-virtual {p1}, Landroid/view/Window;->getAttributes()Landroid/view/WindowManager$LayoutParams;
-
-    move-result-object v0
-
-    const/high16 v1, 0x41600000    # 14.0f
-
-    invoke-static {p0, v1}, Lcom/skyport/bundleworkshop/SfUi;->dp(Lcom/skyport/bundleworkshop/MainActivity;F)I
-
-    move-result v1
-
-    invoke-virtual {v0, v1}, Landroid/view/WindowManager$LayoutParams;->setBlurBehindRadius(I)V
-
-    invoke-virtual {p1, v0}, Landroid/view/Window;->setAttributes(Landroid/view/WindowManager$LayoutParams;)V
-    :try_end_1
-    .catchall {:try_start_1 .. :try_end_1} :catchall_1
-
-    goto :goto_7
-
-    :catchall_1
-    move-exception v0
-
-    :cond_8
-    :goto_7
     invoke-virtual {p0}, Lcom/skyport/bundleworkshop/MainActivity;->getResources()Landroid/content/res/Resources;
 
     move-result-object v0
@@ -1691,8 +1561,8 @@
 
     return-void
 
-    :cond_9
-    :goto_8
+    :cond_1
+    :goto_0
     return-void
 .end method
 
